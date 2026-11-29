@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.IO;
+using System.Reflection;
 using System.Text;
 using System.Windows.Forms;
 using Eplan.EplApi.ApplicationFramework;
@@ -43,12 +44,17 @@ public class ProjectAutomation
         return c.TryGetValue(key, out v) ? v : "";
     }
 
+    private static string CfgDef(Dictionary<string, string> c, string key, string def)
+    {
+        string v = CfgOpt(c, key);
+        return v == "" ? def : v;
+    }
+
     private static string ReadState()
     {
         return File.Exists(StateFile) ? File.ReadAllText(StateFile).Trim() : "";
     }
 
-    // withProject=false: global template only. true: template + current project's values.
     private static Dictionary<string, string> LoadCfg(bool withProject)
     {
         if (!File.Exists(GlobalCfg)) throw new Exception("Config template not found: " + GlobalCfg);
@@ -89,6 +95,27 @@ public class ProjectAutomation
             throw new Exception("Action '" + action + "' did not succeed.");
     }
 
+    // paramString format:  Key=Value|Key=Value   (tokens like {file} are replaced)
+    private static void RunConfigured(string action, string paramString, Dictionary<string, string> tokens)
+    {
+        List<string> kv = new List<string>();
+        if (paramString != "")
+        {
+            foreach (string part in paramString.Split('|'))
+            {
+                int eq = part.IndexOf('=');
+                if (eq <= 0) continue;
+                string k = part.Substring(0, eq).Trim();
+                string v = part.Substring(eq + 1).Trim();
+                foreach (KeyValuePair<string, string> t in tokens)
+                    v = v.Replace("{" + t.Key + "}", t.Value);
+                kv.Add(k);
+                kv.Add(v);
+            }
+        }
+        Run(action, kv.ToArray());
+    }
+
     // spec: "10014" or "10901:6" (id:index)
     private static void SetProp(string spec, string value)
     {
@@ -97,6 +124,59 @@ public class ProjectAutomation
         int p = spec.IndexOf(':');
         if (p >= 0) { id = spec.Substring(0, p); idx = spec.Substring(p + 1); }
         Run("XEsSetProjectPropertyAction", "PropertyId", id, "PropertyIndex", idx, "PropertyValue", value);
+    }
+
+    // True if the current (focused) project is this one. Best effort: false if unsure.
+    private static bool IsProjectOpen(string elk)
+    {
+        try
+        {
+            Assembly he = Assembly.Load("Eplan.EplApi.HEServicesu");
+            Type selType = null;
+            foreach (Type t in he.GetTypes())
+                if (t.Name == "SelectionSet") { selType = t; break; }
+            if (selType == null) return false;
+
+            object sel = Activator.CreateInstance(selType);
+            MethodInfo gcp = null;
+            foreach (MethodInfo m in selType.GetMethods())
+                if (m.Name == "GetCurrentProject" && m.GetParameters().Length == 1) gcp = m;
+            if (gcp == null) return false;
+
+            object prj = gcp.Invoke(sel, new object[] { false });
+            if (prj == null) return false;
+
+            string nameNoExt = Path.GetFileNameWithoutExtension(elk);
+            foreach (PropertyInfo p in prj.GetType().GetProperties())
+            {
+                if (p.GetIndexParameters().Length > 0) continue;
+                if (p.Name != "ProjectFullName" && p.Name != "ProjectName") continue;
+                object val = p.GetValue(prj, null);
+                if (val == null) continue;
+                string s = val.ToString();
+                if (string.Equals(s, elk, StringComparison.OrdinalIgnoreCase)) return true;
+                if (string.Equals(s, nameNoExt, StringComparison.OrdinalIgnoreCase)) return true;
+            }
+        }
+        catch { }
+        return false;
+    }
+
+    // Opens the project unless it is already open. Returns a short status text.
+    private static string OpenProject(string elk)
+    {
+        if (IsProjectOpen(elk)) return "already open (not opened again)";
+        try
+        {
+            Run("ProjectOpen", "Project", elk);
+            return "opened";
+        }
+        catch (Exception ex)
+        {
+            if (ex.Message.IndexOf("already open", StringComparison.OrdinalIgnoreCase) >= 0)
+                return "already open (not opened again)";
+            throw;
+        }
     }
 
     // =================== dialogs ===================
@@ -192,8 +272,7 @@ public class ProjectAutomation
             sb.AppendLine(name + ": project already exists, not restored again.");
         }
 
-        Run("ProjectOpen", "Project", elk);
-        sb.AppendLine(name + ": opened.");
+        sb.AppendLine(name + ": " + OpenProject(elk) + ".");
 
         if (!File.Exists(marker))
         {
@@ -272,60 +351,96 @@ public class ProjectAutomation
         return sb.ToString();
     }
 
+    private static string FileState(string pathNoExt)
+    {
+        return (File.Exists(pathNoExt + ".pdf") || File.Exists(pathNoExt)) ? "" : "   (file not found!)";
+    }
+
     private static string DoRelease()
     {
         Dictionary<string, string> c = LoadCfg(true);
-        string which = CfgOpt(c, "ReleaseTarget");
-        if (which == "") which = "Main";
+        string which = CfgDef(c, "ReleaseTarget", "Main");
         string name, backupSrc, elk;
         ProjInfo(c, which, out name, out backupSrc, out elk);
         if (!File.Exists(elk))
             throw new Exception("Project not found:\n" + elk + "\n\nRun the restore action first.");
 
+        string reportsAction = CfgDef(c, "ReportsAction", "XFgEvaluateProjectAction");
+        string reportsParams = CfgOpt(c, "ReportsParams");
+        string pdfAction = CfgDef(c, "PdfAction", "XPdfExportAction");
+        string pdfParams = Cfg(c, "PdfParams");
         string pdfScheme = Cfg(c, "PdfExportScheme");   // required
         string root = Cfg(c, "ProjectFolder");
-        string fmt = CfgOpt(c, "TimestampFormat");
-        if (fmt == "") fmt = "yyyyMMdd_HHmmss";
-        string prefix = CfgOpt(c, "FilePrefix");
-        if (prefix == "") prefix = "Project";
-        string ts = DateTime.Now.ToString(fmt);
+        string ts = DateTime.Now.ToString(CfgDef(c, "TimestampFormat", "yyyyMMdd_HHmmss"));
+        string prefix = CfgDef(c, "FilePrefix", "Project");
         StringBuilder sb = new StringBuilder();
+        string step = "start";
 
-        Run("ProjectOpen", "Project", elk);
-
-        // 1. reports
-        Run("reports", "TYPE", "PROJECT", "PROJECTNAME", elk);
-        sb.AppendLine("Reports updated.");
-
-        // 1b. optional: report pages as PDF into Reports\Reports_<ts>
-        string repScheme = CfgOpt(c, "ReportPdfScheme");
-        if (repScheme != "")
+        try
         {
-            string rdir = Path.Combine(Path.Combine(root, Cfg(c, "ReportsFolder")), "Reports_" + ts);
-            Directory.CreateDirectory(rdir);
-            string rfile = Path.Combine(rdir, "Reports_" + ts + ".pdf");
-            Run("export", "TYPE", "PDFPROJECTSCHEME", "PROJECTNAME", elk, "EXPORTFILE", rfile, "EXPORTSCHEME", repScheme);
-            sb.AppendLine("Report PDF: " + rfile + (File.Exists(rfile) ? "" : "   (file not found!)"));
+            // The project is NOT opened by the script (set ReleaseOpenProject=1 in the config to change this)
+            if (CfgOpt(c, "ReleaseOpenProject") == "1")
+            {
+                step = "open project";
+                sb.AppendLine("Project: " + OpenProject(elk) + ".");
+            }
+            else
+            {
+                sb.AppendLine("Project: not opened by the script (the already open project is used).");
+            }
+
+            // 1. reports (optional: ReleaseReports=0 skips this step)
+            if (CfgOpt(c, "ReleaseReports") != "0")
+            {
+                step = "reports (" + reportsAction + ")";
+                Dictionary<string, string> tok = new Dictionary<string, string>();
+                tok["project"] = elk;
+                RunConfigured(reportsAction, reportsParams, tok);
+                sb.AppendLine("Reports updated.");
+            }
+
+            // 1b. optional: report pages as PDF into Reports\Reports_<ts>
+            string repScheme = CfgOpt(c, "ReportPdfScheme");
+            if (repScheme != "")
+            {
+                step = "report PDF (" + pdfAction + ")";
+                string rdir = Path.Combine(Path.Combine(root, Cfg(c, "ReportsFolder")), "Reports_" + ts);
+                Directory.CreateDirectory(rdir);
+                string rfile = Path.Combine(rdir, "Reports_" + ts);   // no extension, EPLAN adds .pdf
+                Dictionary<string, string> t2 = new Dictionary<string, string>();
+                t2["project"] = elk; t2["file"] = rfile; t2["scheme"] = repScheme;
+                RunConfigured(pdfAction, pdfParams, t2);
+                sb.AppendLine("Report PDF: " + rfile + ".pdf" + FileState(rfile));
+            }
+
+            // 2. PDF
+            step = "PDF export (" + pdfAction + ")";
+            string pdfDir = Path.Combine(root, Cfg(c, "PdfFolder"));
+            Directory.CreateDirectory(pdfDir);
+            string pdfFile = Path.Combine(pdfDir, prefix + "_" + ts);   // no extension, EPLAN adds .pdf
+            Dictionary<string, string> t3 = new Dictionary<string, string>();
+            t3["project"] = elk; t3["file"] = pdfFile; t3["scheme"] = pdfScheme;
+            RunConfigured(pdfAction, pdfParams, t3);
+            sb.AppendLine("PDF: " + pdfFile + ".pdf" + FileState(pdfFile));
+
+            // 3. backup
+            step = "backup";
+            string bdir = Path.Combine(root, Cfg(c, "BackupFolder"));
+            Directory.CreateDirectory(bdir);
+            string archive = prefix + "_" + ts + CfgDef(c, "BackupArchiveExtension", ".zw1");
+            Run("backup", "TYPE", "PROJECT", "PROJECTNAME", elk, "DESTINATIONPATH", bdir,
+                "ARCHIVENAME", archive, "BACKUPMETHOD", "BACKUP", "BACKUPAMOUNT", "BACKUPAMOUNT_ALL",
+                "COMPRESSPRJ", "0", "INCLEXTDOCS", "1");
+            string bfile = Path.Combine(bdir, archive);
+            sb.AppendLine("Backup: " + bfile + (File.Exists(bfile) ? "" : "   (file not found!)"));
         }
-
-        // 2. PDF
-        string pdfDir = Path.Combine(root, Cfg(c, "PdfFolder"));
-        Directory.CreateDirectory(pdfDir);
-        string pdf = Path.Combine(pdfDir, prefix + "_" + ts + ".pdf");
-        Run("export", "TYPE", "PDFPROJECTSCHEME", "PROJECTNAME", elk, "EXPORTFILE", pdf, "EXPORTSCHEME", pdfScheme);
-        sb.AppendLine("PDF: " + pdf + (File.Exists(pdf) ? "" : "   (file not found!)"));
-
-        // 3. backup
-        string bdir = Path.Combine(root, Cfg(c, "BackupFolder"));
-        Directory.CreateDirectory(bdir);
-        string ext = CfgOpt(c, "BackupArchiveExtension");
-        if (ext == "") ext = ".zw1";
-        string archive = prefix + "_" + ts + ext;
-        Run("backup", "TYPE", "PROJECT", "PROJECTNAME", elk, "DESTINATIONPATH", bdir,
-            "ARCHIVENAME", archive, "BACKUPMETHOD", "BACKUP", "BACKUPAMOUNT", "BACKUPAMOUNT_ALL",
-            "COMPRESSPRJ", "0", "INCLEXTDOCS", "1");
-        string bfile = Path.Combine(bdir, archive);
-        sb.AppendLine("Backup: " + bfile + (File.Exists(bfile) ? "" : "   (file not found!)"));
+        catch (Exception ex)
+        {
+            string done = sb.ToString();
+            Log(c, "RELEASE FAILED at '" + step + "': " + ex.Message + "\r\n" + done);
+            throw new Exception("Failed at step '" + step + "':\n" + ex.Message +
+                                (done != "" ? "\n\nCompleted before that:\n" + done : ""));
+        }
 
         Log(c, "RELEASE " + sb.ToString().Trim());
         return sb.ToString();
