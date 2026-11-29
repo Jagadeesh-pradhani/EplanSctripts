@@ -50,11 +50,20 @@ public class ProjectAutomation
         return v == "" ? def : v;
     }
 
+    // 1 / true / yes = on, 0 / false / no = off, missing = default
+    private static bool On(Dictionary<string, string> c, string key, bool def)
+    {
+        string v = CfgOpt(c, key).ToLowerInvariant();
+        if (v == "") return def;
+        return v == "1" || v == "true" || v == "yes" || v == "on";
+    }
+
     private static string ReadState()
     {
         return File.Exists(StateFile) ? File.ReadAllText(StateFile).Trim() : "";
     }
 
+    // template + (optionally) the current project's own config on top
     private static Dictionary<string, string> LoadCfg(bool withProject)
     {
         if (!File.Exists(GlobalCfg)) throw new Exception("Config template not found: " + GlobalCfg);
@@ -95,23 +104,23 @@ public class ProjectAutomation
             throw new Exception("Action '" + action + "' did not succeed.");
     }
 
-    // paramString format:  Key=Value|Key=Value   (tokens like {file} are replaced)
-    private static void RunConfigured(string action, string paramString, Dictionary<string, string> tokens)
+    // Runs the action named in "<prefix>.Action" with every "<prefix>.Param.<NAME>" as a parameter.
+    // Tokens like {file} in the values are replaced. Empty values are skipped.
+    private static void RunStep(Dictionary<string, string> c, string prefix, Dictionary<string, string> tokens)
     {
+        string action = Cfg(c, prefix + ".Action");
+        string paramPrefix = prefix + ".Param.";
         List<string> kv = new List<string>();
-        if (paramString != "")
+        foreach (KeyValuePair<string, string> e in c)
         {
-            foreach (string part in paramString.Split('|'))
-            {
-                int eq = part.IndexOf('=');
-                if (eq <= 0) continue;
-                string k = part.Substring(0, eq).Trim();
-                string v = part.Substring(eq + 1).Trim();
-                foreach (KeyValuePair<string, string> t in tokens)
-                    v = v.Replace("{" + t.Key + "}", t.Value);
-                kv.Add(k);
-                kv.Add(v);
-            }
+            if (!e.Key.StartsWith(paramPrefix, StringComparison.OrdinalIgnoreCase)) continue;
+            string name = e.Key.Substring(paramPrefix.Length);
+            string val = e.Value;
+            foreach (KeyValuePair<string, string> t in tokens)
+                val = val.Replace("{" + t.Key + "}", t.Value);
+            if (val == "") continue;
+            kv.Add(name);
+            kv.Add(val);
         }
         Run(action, kv.ToArray());
     }
@@ -162,7 +171,7 @@ public class ProjectAutomation
         return false;
     }
 
-    // Opens the project unless it is already open. Returns a short status text.
+    // Opens the project unless it is already open
     private static string OpenProject(string elk)
     {
         if (IsProjectOpen(elk)) return "already open (not opened again)";
@@ -334,18 +343,19 @@ public class ProjectAutomation
         if (File.Exists(preDst)) sb.AppendLine("Preorder backup already in Releases, kept.");
         else { File.Copy(preSrc, preDst); sb.AppendLine("Preorder backup copied to Releases."); }
 
-        c["ProjectFolder"] = root;
-        c["ProjectName"] = v[0];
-        c["ProjectNumber"] = v[1];
-        c["MachineNumber"] = v[2];
-
+        // The project config holds only this project's values.
+        // Everything else comes from the template. Add any key here to override it for this project.
         StringBuilder cfg = new StringBuilder();
-        cfg.AppendLine("# Project config, created " + DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss"));
-        cfg.AppendLine("# Copy of the template plus this project's values. Edit here for this project.");
-        foreach (KeyValuePair<string, string> kv in c) cfg.AppendLine(kv.Key + "=" + kv.Value);
+        cfg.AppendLine("# Project config, written " + DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss"));
+        cfg.AppendLine("# Only project values here. Add other keys below to override the template for this project.");
+        cfg.AppendLine("ProjectFolder=" + root);
+        cfg.AppendLine("ProjectName=" + v[0]);
+        cfg.AppendLine("ProjectNumber=" + v[1]);
+        cfg.AppendLine("MachineNumber=" + v[2]);
         File.WriteAllText(Path.Combine(cfgDir, ProjectCfgName), cfg.ToString());
         File.WriteAllText(StateFile, root);
 
+        c["ProjectFolder"] = root;
         sb.AppendLine("Project config written: " + Path.Combine(cfgDir, ProjectCfgName));
         Log(c, "INIT " + sb.ToString().Trim());
         return sb.ToString();
@@ -359,80 +369,82 @@ public class ProjectAutomation
     private static string DoRelease()
     {
         Dictionary<string, string> c = LoadCfg(true);
-        string which = CfgDef(c, "ReleaseTarget", "Main");
+        string which = CfgDef(c, "Release.Target", "Main");
         string name, backupSrc, elk;
         ProjInfo(c, which, out name, out backupSrc, out elk);
         if (!File.Exists(elk))
             throw new Exception("Project not found:\n" + elk + "\n\nRun the restore action first.");
 
-        string reportsAction = CfgDef(c, "ReportsAction", "XFgEvaluateProjectAction");
-        string reportsParams = CfgOpt(c, "ReportsParams");
-        string pdfAction = CfgDef(c, "PdfAction", "XPdfExportAction");
-        string pdfParams = Cfg(c, "PdfParams");
-        string pdfScheme = Cfg(c, "PdfExportScheme");   // required
         string root = Cfg(c, "ProjectFolder");
-        string ts = DateTime.Now.ToString(CfgDef(c, "TimestampFormat", "yyyyMMdd_HHmmss"));
-        string prefix = CfgDef(c, "FilePrefix", "Project");
+        string ts = DateTime.Now.ToString(CfgDef(c, "Release.Timestamp", "yyyyMMdd_HHmmss"));
+        string baseName = CfgDef(c, "Release.FileName", "Project_{ts}")
+                            .Replace("{ts}", ts).Replace("{projectname}", name);
+
+        Dictionary<string, string> tok = new Dictionary<string, string>();
+        tok["project"] = elk;
+        tok["projectname"] = name;
+        tok["ts"] = ts;
+        tok["comment"] = CfgOpt(c, "Backup.Comment");
+
         StringBuilder sb = new StringBuilder();
         string step = "start";
-
         try
         {
-            // The project is NOT opened by the script (set ReleaseOpenProject=1 in the config to change this)
-            if (CfgOpt(c, "ReleaseOpenProject") == "1")
+            if (On(c, "Release.OpenProject", false))
             {
                 step = "open project";
                 sb.AppendLine("Project: " + OpenProject(elk) + ".");
             }
             else
             {
-                sb.AppendLine("Project: not opened by the script (the already open project is used).");
+                sb.AppendLine("Project: not opened by the script (the open project is used).");
             }
 
-            // 1. reports (optional: ReleaseReports=0 skips this step)
-            if (CfgOpt(c, "ReleaseReports") != "0")
+            if (On(c, "Release.Reports", true))
             {
-                step = "reports (" + reportsAction + ")";
-                Dictionary<string, string> tok = new Dictionary<string, string>();
-                tok["project"] = elk;
-                RunConfigured(reportsAction, reportsParams, tok);
+                step = "reports";
+                RunStep(c, "Reports", tok);
                 sb.AppendLine("Reports updated.");
             }
 
-            // 1b. optional: report pages as PDF into Reports\Reports_<ts>
-            string repScheme = CfgOpt(c, "ReportPdfScheme");
-            if (repScheme != "")
+            if (On(c, "Release.ReportPdf", false))
             {
-                step = "report PDF (" + pdfAction + ")";
+                step = "report PDF";
                 string rdir = Path.Combine(Path.Combine(root, Cfg(c, "ReportsFolder")), "Reports_" + ts);
                 Directory.CreateDirectory(rdir);
-                string rfile = Path.Combine(rdir, "Reports_" + ts);   // no extension, EPLAN adds .pdf
-                Dictionary<string, string> t2 = new Dictionary<string, string>();
-                t2["project"] = elk; t2["file"] = rfile; t2["scheme"] = repScheme;
-                RunConfigured(pdfAction, pdfParams, t2);
+                string rfile = Path.Combine(rdir, "Reports_" + ts);
+                tok["dir"] = rdir;
+                tok["file"] = rfile;
+                tok["scheme"] = Cfg(c, "ReportPdf.Scheme");
+                RunStep(c, "Pdf", tok);
                 sb.AppendLine("Report PDF: " + rfile + ".pdf" + FileState(rfile));
             }
 
-            // 2. PDF
-            step = "PDF export (" + pdfAction + ")";
-            string pdfDir = Path.Combine(root, Cfg(c, "PdfFolder"));
-            Directory.CreateDirectory(pdfDir);
-            string pdfFile = Path.Combine(pdfDir, prefix + "_" + ts);   // no extension, EPLAN adds .pdf
-            Dictionary<string, string> t3 = new Dictionary<string, string>();
-            t3["project"] = elk; t3["file"] = pdfFile; t3["scheme"] = pdfScheme;
-            RunConfigured(pdfAction, pdfParams, t3);
-            sb.AppendLine("PDF: " + pdfFile + ".pdf" + FileState(pdfFile));
+            if (On(c, "Release.Pdf", true))
+            {
+                step = "PDF export";
+                string pdfDir = Path.Combine(root, Cfg(c, "PdfFolder"));
+                Directory.CreateDirectory(pdfDir);
+                string pdfFile = Path.Combine(pdfDir, baseName);
+                tok["dir"] = pdfDir;
+                tok["file"] = pdfFile;
+                tok["scheme"] = Cfg(c, "Pdf.Scheme");
+                RunStep(c, "Pdf", tok);
+                sb.AppendLine("PDF: " + pdfFile + ".pdf" + FileState(pdfFile));
+            }
 
-            // 3. backup
-            step = "backup";
-            string bdir = Path.Combine(root, Cfg(c, "BackupFolder"));
-            Directory.CreateDirectory(bdir);
-            string archive = prefix + "_" + ts + CfgDef(c, "BackupArchiveExtension", ".zw1");
-            Run("backup", "TYPE", "PROJECT", "PROJECTNAME", elk, "DESTINATIONPATH", bdir,
-                "ARCHIVENAME", archive, "BACKUPMETHOD", "BACKUP", "BACKUPAMOUNT", "BACKUPAMOUNT_ALL",
-                "COMPRESSPRJ", "0", "INCLEXTDOCS", "1");
-            string bfile = Path.Combine(bdir, archive);
-            sb.AppendLine("Backup: " + bfile + (File.Exists(bfile) ? "" : "   (file not found!)"));
+            if (On(c, "Release.Backup", true))
+            {
+                step = "backup";
+                string bdir = Path.Combine(root, Cfg(c, "BackupFolder"));
+                Directory.CreateDirectory(bdir);
+                string archive = baseName + CfgDef(c, "Backup.Extension", ".zw1");
+                tok["dir"] = bdir;
+                tok["archive"] = archive;
+                RunStep(c, "Backup", tok);
+                string bfile = Path.Combine(bdir, archive);
+                sb.AppendLine("Backup: " + bfile + (File.Exists(bfile) ? "" : "   (file not found!)"));
+            }
         }
         catch (Exception ex)
         {
