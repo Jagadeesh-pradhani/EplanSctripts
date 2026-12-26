@@ -655,7 +655,7 @@ namespace EplanExcelAutomation
             try
             {
                 string dllPath =
-                    @"C:\Program Files\Eplan\Platform\2025.0.3\Bin\Eplan.EplApi.DataModelu.dll";
+                    @"E:\Eplan\Platform\2026.0.3\Bin\Eplan.EplApi.DataModelu.dll";
 
                 Assembly assembly = Assembly.LoadFrom(dllPath);
 
@@ -767,7 +767,7 @@ namespace EplanExcelAutomation
             try
             {
                 Assembly asm = Assembly.LoadFrom(
-                    @"C:\Program Files\Eplan\Platform\2025.0.3\Bin\Eplan.EplApi.DataModelu.dll"
+                    @"E:\Eplan\Platform\2026.0.3\Bin\Eplan.EplApi.DataModelu.dll"
                 );
 
                 Type managerType = asm.GetType(
@@ -831,7 +831,7 @@ namespace EplanExcelAutomation
                     sb.AppendLine("CurrentProject error: " + ex);
                 }
 
-                string path = @"C:\Temp\EPLAN_ProjectManager_Test.txt";
+                string path = @"E:\Temp\EPLAN_ProjectManager_Test.txt";
 
                 File.WriteAllText(path, sb.ToString());
 
@@ -849,7 +849,7 @@ namespace EplanExcelAutomation
             try
             {
                 Assembly asm = Assembly.LoadFrom(
-                    @"C:\Program Files\Eplan\Platform\2025.0.3\Bin\Eplan.EplApi.DataModelu.dll"
+                    @"E:\Eplan\Platform\2026.0.3\Bin\Eplan.EplApi.DataModelu.dll"
                 );
 
                 Type managerType = asm.GetType(
@@ -938,7 +938,7 @@ namespace EplanExcelAutomation
                     }
                 }
 
-                string path = @"C:\Temp\EPLAN_CurrentProject.txt";
+                string path = @"E:\Temp\EPLAN_CurrentProject.txt";
 
                 File.WriteAllText(path, sb.ToString());
 
@@ -955,7 +955,7 @@ namespace EplanExcelAutomation
             try
             {
                 Assembly asm = Assembly.LoadFrom(
-                    @"C:\Program Files\Eplan\Platform\2025.0.3\Bin\Eplan.EplApi.DataModelu.dll"
+                    @"E:\Eplan\Platform\2026.0.3\Bin\Eplan.EplApi.DataModelu.dll"
                 );
 
                 Type managerType = asm.GetType(
@@ -1095,7 +1095,7 @@ namespace EplanExcelAutomation
                     }
                 }
 
-                string path = @"C:\Temp\EPLAN_ExistingPageProperties.txt";
+                string path = @"E:\Temp\EPLAN_ExistingPageProperties.txt";
 
                 File.WriteAllText(path, sb.ToString());
 
@@ -1143,10 +1143,10 @@ namespace EplanExcelAutomation
             try
             {
                 string dllPath =
-                    @"C:\Program Files\Eplan\Platform\2025.0.3\Bin\Eplan.EplApi.DataModelu.dll";
+                    @"E:\Eplan\Platform\2026.0.3\Bin\Eplan.EplApi.DataModelu.dll";
 
                 string outputPath =
-                    @"C:\Temp\EPLAN_PageProperty_Mapping.txt";
+                    @"E:\Temp\EPLAN_PageProperty_Mapping.txt";
 
                 System.Text.StringBuilder report =
                     new System.Text.StringBuilder();
@@ -1430,7 +1430,7 @@ namespace EplanExcelAutomation
         //     try
         //     {
         //         string dllPath =
-        //             @"C:\Program Files\Eplan\Platform\2025.0.3\Bin\Eplan.EplApi.DataModelu.dll";
+        //             @"E:\Eplan\Platform\2026.0.3\Bin\Eplan.EplApi.DataModelu.dll";
 
         //         StringBuilder report = new StringBuilder();
 
@@ -1509,7 +1509,7 @@ namespace EplanExcelAutomation
         //         }
 
         //         string outputPath =
-        //             @"C:\Temp\EPLAN_PageCreationTypes.txt";
+        //             @"E:\Temp\EPLAN_PageCreationTypes.txt";
 
         //         File.WriteAllText(outputPath, report.ToString());
 
@@ -1528,7 +1528,7 @@ namespace EplanExcelAutomation
         //     try
         //     {
         //         string dllPath =
-        //             @"C:\Program Files\Eplan\Platform\2025.0.3\Bin\Eplan.EplApi.DataModelu.dll";
+        //             @"E:\Eplan\Platform\2026.0.3\Bin\Eplan.EplApi.DataModelu.dll";
 
         //         Assembly asm = Assembly.LoadFrom(dllPath);
 
@@ -1630,7 +1630,7 @@ namespace EplanExcelAutomation
         //         }
 
         //         string outputPath =
-        //             @"C:\Temp\EPLAN_PageCreateParameters.txt";
+        //             @"E:\Temp\EPLAN_PageCreateParameters.txt";
 
         //         File.WriteAllText(outputPath, report.ToString());
 
@@ -1646,7 +1646,7 @@ namespace EplanExcelAutomation
 
         public static string TestPagePropertyList()
         {
-            string path = @"C:\Temp\EPLAN_PagePropertyList_Test.txt";
+            string path = @"E:\Temp\EPLAN_PagePropertyList_Test.txt";
             StringBuilder log = new StringBuilder();
 
             Action<string> WriteLog = delegate(string message)
@@ -1658,7 +1658,7 @@ namespace EplanExcelAutomation
             try
             {
                 Assembly asm = Assembly.LoadFrom(
-                    @"C:\Program Files\Eplan\Platform\2025.0.3\Bin\Eplan.EplApi.DataModelu.dll"
+                    @"E:\Eplan\Platform\2026.0.3\Bin\Eplan.EplApi.DataModelu.dll"
                 );
 
                 WriteLog("1. Assembly loaded");
@@ -1776,7 +1776,7 @@ namespace EplanExcelAutomation
 
         // public static string TestPageCreation()
         // {
-        //     string logPath = @"C:\Temp\EPLAN_PageCreation_Test.txt";
+        //     string logPath = @"E:\Temp\EPLAN_PageCreation_Test.txt";
         //     StringBuilder log = new StringBuilder();
 
         //     Action<string> WriteLog = delegate(string message)
@@ -1789,7 +1789,7 @@ namespace EplanExcelAutomation
         //     {
         //         // STEP 1: Load assembly
         //         Assembly asm = Assembly.LoadFrom(
-        //             @"C:\Program Files\Eplan\Platform\2025.0.3\Bin\Eplan.EplApi.DataModelu.dll"
+        //             @"E:\Eplan\Platform\2026.0.3\Bin\Eplan.EplApi.DataModelu.dll"
         //         );
 
         //         WriteLog("1. Assembly loaded SUCCESS");
@@ -1952,13 +1952,13 @@ namespace EplanExcelAutomation
 
         public static string InspectStructurePropertyAccess()
         {
-            string path = @"C:\Temp\EPLAN_StructurePropertyAccess.txt";
+            string path = @"E:\Temp\EPLAN_StructurePropertyAccess.txt";
             StringBuilder log = new StringBuilder();
 
             try
             {
                 Assembly asm = Assembly.LoadFrom(
-                    @"C:\Program Files\Eplan\Platform\2025.0.3\Bin\Eplan.EplApi.DataModelu.dll"
+                    @"E:\Eplan\Platform\2026.0.3\Bin\Eplan.EplApi.DataModelu.dll"
                 );
 
                 Type idType = asm.GetType(
@@ -2053,7 +2053,7 @@ namespace EplanExcelAutomation
             try
             {
                 Assembly asm = Assembly.LoadFrom(
-                    @"C:\Program Files\Eplan\Platform\2025.0.3\Bin\Eplan.EplApi.DataModelu.dll"
+                    @"E:\Eplan\Platform\2026.0.3\Bin\Eplan.EplApi.DataModelu.dll"
                 );
 
                 Type pageType = asm.GetType(
@@ -2106,7 +2106,7 @@ namespace EplanExcelAutomation
             }
 
             File.WriteAllText(
-                @"C:\Temp\EPLAN_NameParts_Inspection.txt",
+                @"E:\Temp\EPLAN_NameParts_Inspection.txt",
                 log.ToString()
             );
 
@@ -2116,7 +2116,7 @@ namespace EplanExcelAutomation
 
         public static string TestPageCreation()
         {
-            string logPath = @"C:\Temp\EPLAN_PageCreation_Test.txt";
+            string logPath = @"E:\Temp\EPLAN_PageCreation_Test.txt";
             StringBuilder log = new StringBuilder();
 
             Action<string> WriteLog = delegate(string message)
@@ -2129,7 +2129,7 @@ namespace EplanExcelAutomation
             {
                 // STEP 1: Load DataModel assembly
                 Assembly asm = Assembly.LoadFrom(
-                    @"C:\Program Files\Eplan\Platform\2025.0.3\Bin\Eplan.EplApi.DataModelu.dll"
+                    @"E:\Eplan\Platform\2026.0.3\Bin\Eplan.EplApi.DataModelu.dll"
                 );
 
                 WriteLog("1. Assembly loaded SUCCESS");
@@ -2386,7 +2386,7 @@ namespace EplanExcelAutomation
             try
             {
                 Assembly asm = Assembly.LoadFrom(
-                    @"C:\Program Files\Eplan\Platform\2025.0.3\Bin\Eplan.EplApi.DataModelu.dll"
+                    @"E:\Eplan\Platform\2026.0.3\Bin\Eplan.EplApi.DataModelu.dll"
                 );
 
                 Type type = null;
@@ -2439,7 +2439,7 @@ namespace EplanExcelAutomation
             try
             {
                 Assembly asm = Assembly.LoadFrom(
-                    @"C:\Program Files\Eplan\Platform\2025.0.3\Bin\Eplan.EplApi.DataModelu.dll"
+                    @"E:\Eplan\Platform\2026.0.3\Bin\Eplan.EplApi.DataModelu.dll"
                 );
 
                 Type type = asm.GetType(
@@ -2469,7 +2469,7 @@ namespace EplanExcelAutomation
             try
             {
                 Assembly.LoadFrom(
-                    @"C:\Program Files\Eplan\Platform\2025.0.3\Bin\Eplan.EplApi.DataModelu.dll"
+                    @"E:\Eplan\Platform\2026.0.3\Bin\Eplan.EplApi.DataModelu.dll"
                 );
 
                 Type multiLangType = null;
@@ -2538,7 +2538,7 @@ namespace EplanExcelAutomation
             try
             {
                 Assembly asm = Assembly.LoadFrom(
-                    @"C:\Program Files\Eplan\Platform\2025.0.3\Bin\Eplan.EplApi.DataModelu.dll"
+                    @"E:\Eplan\Platform\2026.0.3\Bin\Eplan.EplApi.DataModelu.dll"
                 );
 
                 Type managerType = asm.GetType(
@@ -2646,13 +2646,13 @@ namespace EplanExcelAutomation
     public class PageCreationService
     {
         private const string DataModelPath =
-            @"C:\Program Files\Eplan\Platform\2025.0.3\Bin\Eplan.EplApi.DataModelu.dll";
+            @"E:\Eplan\Platform\2026.0.3\Bin\Eplan.EplApi.DataModelu.dll";
 
         // private const string ExpectedProject =
         //     "EPLAN_PAGE_CREATE_TEST";
 
         private const string ReportPath =
-            @"C:\Temp\EPLAN_BulkPageCreation_Report.txt";
+            @"E:\Temp\EPLAN_BulkPageCreation_Report.txt";
 
 
         public static string CreatePages(string excelPath)
