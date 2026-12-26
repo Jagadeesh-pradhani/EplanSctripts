@@ -680,6 +680,40 @@ namespace EplanExcelAutomation
 }
 
 
+// ===== Core/ApiAssemblyChecker.cs =====
+
+namespace EplanExcelAutomation
+{
+    public static class ApiAssemblyChecker
+    {
+        public static string CheckDataModel()
+        {
+            string assemblyName =
+                "Eplan.EplApi.DataModelu";
+
+            try
+            {
+                System.Reflection.Assembly assembly =
+                    System.Reflection.Assembly.Load(
+                        assemblyName
+                    );
+
+                return
+                    "DATAMODEL ASSEMBLY LOADED SUCCESSFULLY\n\n" +
+                    "Assembly: " + assembly.FullName + "\n" +
+                    "Location: " + assembly.Location;
+            }
+            catch (Exception ex)
+            {
+                return
+                    "DATAMODEL ASSEMBLY LOAD FAILED\n\n" +
+                    ex.ToString();
+            }
+        }
+    }
+}
+
+
 // ===== Main.cs =====
 
 
@@ -799,6 +833,30 @@ namespace EplanExcelAutomation
                 );
             }
         }
+
+
+        [DeclareAction("CheckDataModelAssembly")]
+        public void CheckDataModelAssembly()
+        {
+            try
+            {
+                string result =
+                    ApiAssemblyChecker.CheckDataModel();
+
+                MessageBox.Show(
+                    result,
+                    "EPLAN DataModel Assembly Check",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Information
+                );
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.ToString());
+            }
+        }
+
+
 
 
     }

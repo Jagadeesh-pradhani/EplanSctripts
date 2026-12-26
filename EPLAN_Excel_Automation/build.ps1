@@ -36,6 +36,7 @@ $sourceFiles = @(
     "Pages/PageListReader.cs",
     "Pages/PageListService.cs",
     "Pages/PageDataModelService.cs",
+    "Core/ApiAssemblyChecker.cs",
     "Main.cs"
 )
 

@@ -118,5 +118,29 @@ namespace EplanExcelAutomation
         }
 
 
+        [DeclareAction("CheckDataModelAssembly")]
+        public void CheckDataModelAssembly()
+        {
+            try
+            {
+                string result =
+                    ApiAssemblyChecker.CheckDataModel();
+
+                MessageBox.Show(
+                    result,
+                    "EPLAN DataModel Assembly Check",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Information
+                );
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.ToString());
+            }
+        }
+
+
+
+
     }
 }
