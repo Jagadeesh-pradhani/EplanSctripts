@@ -1,0 +1,7927 @@
+EPLAN PAGE PROPERTY ID REPORT
+============================
+
+Assembly loaded: Eplan.EplApi.DataModelu, Version=1.0.0.0, Culture=neutral, PublicKeyToken=57aaa27e22f7b107
+Project: EPLAN_PAGE_CREATE_TEST
+Target page found: =000+S1/320
+
+Existing IDs: 481
+Existing Values: 481
+
+PROPERTY MAPPING
+----------------
+
+Array Index: 0
+Property ID: 1100
+Numeric ID: 1100
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.PropertyDefinition
+  IsPropertyLicensed = True
+  IsDeprecated = False
+  IsInternal = False
+  IsNamePart = True
+  IsReadOnly = True
+  Type = String
+  MaxIndex = 0
+  IsIndexed = False
+  Name = Function designation (main identifier)
+
+Array Index: 1
+Property ID: 1101
+Numeric ID: 1101
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.PropertyDefinition
+  Name = Function designation (sub-identifier 1)
+  IsReadOnly = True
+  IsIndexed = False
+  Type = String
+  MaxIndex = 0
+  IsPropertyLicensed = True
+  IsDeprecated = False
+  IsInternal = False
+  IsNamePart = True
+
+Array Index: 2
+Property ID: 1102
+Numeric ID: 1102
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.PropertyDefinition
+  Name = Function designation (sub-identifier 2)
+  IsReadOnly = True
+  IsIndexed = False
+  Type = String
+  MaxIndex = 0
+  IsPropertyLicensed = True
+  IsDeprecated = False
+  IsInternal = False
+  IsNamePart = True
+
+Array Index: 3
+Property ID: 1103
+Numeric ID: 1103
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.PropertyDefinition
+  Name = Function designation (sub-identifier 3)
+  IsReadOnly = True
+  IsIndexed = False
+  Type = String
+  MaxIndex = 0
+  IsPropertyLicensed = True
+  IsDeprecated = False
+  IsInternal = False
+  IsNamePart = True
+
+Array Index: 4
+Property ID: 1104
+Numeric ID: 1104
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.PropertyDefinition
+  Name = Function designation (sub-identifier 4)
+  IsReadOnly = True
+  IsIndexed = False
+  Type = String
+  MaxIndex = 0
+  IsPropertyLicensed = True
+  IsDeprecated = False
+  IsInternal = False
+  IsNamePart = True
+
+Array Index: 5
+Property ID: 1105
+Numeric ID: 1105
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.PropertyDefinition
+  Name = Function designation (sub-identifier 5)
+  IsReadOnly = True
+  IsIndexed = False
+  Type = String
+  MaxIndex = 0
+  IsPropertyLicensed = True
+  IsDeprecated = False
+  IsInternal = False
+  IsNamePart = True
+
+Array Index: 6
+Property ID: 1106
+Numeric ID: 1106
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.PropertyDefinition
+  Name = Function designation (sub-identifier 6)
+  IsReadOnly = True
+  IsIndexed = False
+  Type = String
+  MaxIndex = 0
+  IsPropertyLicensed = True
+  IsDeprecated = False
+  IsInternal = False
+  IsNamePart = True
+
+Array Index: 7
+Property ID: 1107
+Numeric ID: 1107
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.PropertyDefinition
+  Name = Function designation (sub-identifier 7)
+  IsReadOnly = True
+  IsIndexed = False
+  Type = String
+  MaxIndex = 0
+  IsPropertyLicensed = True
+  IsDeprecated = False
+  IsInternal = False
+  IsNamePart = True
+
+Array Index: 8
+Property ID: 1108
+Numeric ID: 1108
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.PropertyDefinition
+  Name = Function designation (sub-identifier 8)
+  IsReadOnly = True
+  IsIndexed = False
+  Type = String
+  MaxIndex = 0
+  IsPropertyLicensed = True
+  IsDeprecated = False
+  IsInternal = False
+  IsNamePart = True
+
+Array Index: 9
+Property ID: 1109
+Numeric ID: 1109
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.PropertyDefinition
+  Name = Function designation (sub-identifier 9)
+  IsReadOnly = True
+  IsIndexed = False
+  Type = String
+  MaxIndex = 0
+  IsPropertyLicensed = True
+  IsDeprecated = False
+  IsInternal = False
+  IsNamePart = True
+
+Array Index: 10
+Property ID: 1120
+Numeric ID: 1120
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.PropertyDefinition
+  Name = Function designation
+  IsReadOnly = True
+  IsIndexed = False
+  Type = String
+  MaxIndex = 0
+  IsPropertyLicensed = True
+  IsDeprecated = False
+  IsInternal = False
+  IsNamePart = False
+
+Array Index: 11
+Property ID: 1121
+Numeric ID: 1121
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.PropertyDefinition
+  Name = Function designation (sub-identifier, complete)
+  IsReadOnly = True
+  IsIndexed = False
+  Type = String
+  MaxIndex = 0
+  IsPropertyLicensed = True
+  IsDeprecated = False
+  IsInternal = False
+  IsNamePart = False
+
+Array Index: 12
+Property ID: 1122
+Numeric ID: 1122
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.PropertyDefinition
+  Name = Function designation (leading identifiers)
+  IsReadOnly = True
+  IsIndexed = True
+  Type = String
+  MaxIndex = 10
+  IsPropertyLicensed = True
+  IsDeprecated = False
+  IsInternal = False
+  IsNamePart = False
+
+Array Index: 13
+Property ID: 1130
+Numeric ID: 1130
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.PropertyDefinition
+  Name = Function designation (main identifier): Description
+  IsReadOnly = True
+  IsIndexed = False
+  Type = MultilangString
+  MaxIndex = 0
+  IsPropertyLicensed = True
+  IsDeprecated = False
+  IsInternal = False
+  IsNamePart = False
+
+Array Index: 14
+Property ID: 1131
+Numeric ID: 1131
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.PropertyDefinition
+  Name = Function designation (sub-identifier 1): Description
+  IsReadOnly = True
+  IsIndexed = False
+  Type = MultilangString
+  MaxIndex = 0
+  IsPropertyLicensed = True
+  IsDeprecated = False
+  IsInternal = False
+  IsNamePart = False
+
+Array Index: 15
+Property ID: 1132
+Numeric ID: 1132
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.PropertyDefinition
+  Name = Function designation (sub-identifier 2): Description
+  IsReadOnly = True
+  IsIndexed = False
+  Type = MultilangString
+  MaxIndex = 0
+  IsPropertyLicensed = True
+  IsDeprecated = False
+  IsInternal = False
+  IsNamePart = False
+
+Array Index: 16
+Property ID: 1133
+Numeric ID: 1133
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.PropertyDefinition
+  Name = Function designation (sub-identifier 3): Description
+  IsReadOnly = True
+  IsIndexed = False
+  Type = MultilangString
+  MaxIndex = 0
+  IsPropertyLicensed = True
+  IsDeprecated = False
+  IsInternal = False
+  IsNamePart = False
+
+Array Index: 17
+Property ID: 1134
+Numeric ID: 1134
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.PropertyDefinition
+  Name = Function designation (sub-identifier 4): Description
+  IsReadOnly = True
+  IsIndexed = False
+  Type = MultilangString
+  MaxIndex = 0
+  IsPropertyLicensed = True
+  IsDeprecated = False
+  IsInternal = False
+  IsNamePart = False
+
+Array Index: 18
+Property ID: 1135
+Numeric ID: 1135
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.PropertyDefinition
+  Name = Function designation (sub-identifier 5): Description
+  IsReadOnly = True
+  IsIndexed = False
+  Type = MultilangString
+  MaxIndex = 0
+  IsPropertyLicensed = True
+  IsDeprecated = False
+  IsInternal = False
+  IsNamePart = False
+
+Array Index: 19
+Property ID: 1136
+Numeric ID: 1136
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.PropertyDefinition
+  Name = Function designation (sub-identifier 6): Description
+  IsReadOnly = True
+  IsIndexed = False
+  Type = MultilangString
+  MaxIndex = 0
+  IsPropertyLicensed = True
+  IsDeprecated = False
+  IsInternal = False
+  IsNamePart = False
+
+Array Index: 20
+Property ID: 1137
+Numeric ID: 1137
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.PropertyDefinition
+  Name = Function designation (sub-identifier 7): Description
+  IsReadOnly = True
+  IsIndexed = False
+  Type = MultilangString
+  MaxIndex = 0
+  IsPropertyLicensed = True
+  IsDeprecated = False
+  IsInternal = False
+  IsNamePart = False
+
+Array Index: 21
+Property ID: 1138
+Numeric ID: 1138
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.PropertyDefinition
+  Name = Function designation (sub-identifier 8): Description
+  IsReadOnly = True
+  IsIndexed = False
+  Type = MultilangString
+  MaxIndex = 0
+  IsPropertyLicensed = True
+  IsDeprecated = False
+  IsInternal = False
+  IsNamePart = False
+
+Array Index: 22
+Property ID: 1139
+Numeric ID: 1139
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.PropertyDefinition
+  Name = Function designation (sub-identifier 9): Description
+  IsReadOnly = True
+  IsIndexed = False
+  Type = MultilangString
+  MaxIndex = 0
+  IsPropertyLicensed = True
+  IsDeprecated = False
+  IsInternal = False
+  IsNamePart = False
+
+Array Index: 23
+Property ID: 1140
+Numeric ID: 1140
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.PropertyDefinition
+  Name = Function designation with preceding sign
+  IsReadOnly = True
+  IsIndexed = False
+  Type = String
+  MaxIndex = 0
+  IsPropertyLicensed = True
+  IsDeprecated = False
+  IsInternal = False
+  IsNamePart = False
+
+Array Index: 24
+Property ID: 1150
+Numeric ID: 1150
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.PropertyDefinition
+  Name = Function designation: Description
+  IsReadOnly = True
+  IsIndexed = False
+  Type = MultilangString
+  MaxIndex = 0
+  IsPropertyLicensed = True
+  IsDeprecated = False
+  IsInternal = False
+  IsNamePart = False
+
+Array Index: 25
+Property ID: 1200
+Numeric ID: 1200
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.PropertyDefinition
+  Name = Location designation (main identifier)
+  IsReadOnly = True
+  IsIndexed = False
+  Type = String
+  MaxIndex = 0
+  IsPropertyLicensed = True
+  IsDeprecated = False
+  IsInternal = False
+  IsNamePart = True
+
+Array Index: 26
+Property ID: 1201
+Numeric ID: 1201
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.PropertyDefinition
+  Name = Location designation (sub-identifier 1)
+  IsReadOnly = True
+  IsIndexed = False
+  Type = String
+  MaxIndex = 0
+  IsPropertyLicensed = True
+  IsDeprecated = False
+  IsInternal = False
+  IsNamePart = True
+
+Array Index: 27
+Property ID: 1202
+Numeric ID: 1202
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.PropertyDefinition
+  Name = Location designation (sub-identifier 2)
+  IsReadOnly = True
+  IsIndexed = False
+  Type = String
+  MaxIndex = 0
+  IsPropertyLicensed = True
+  IsDeprecated = False
+  IsInternal = False
+  IsNamePart = True
+
+Array Index: 28
+Property ID: 1203
+Numeric ID: 1203
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.PropertyDefinition
+  Name = Location designation (sub-identifier 3)
+  IsReadOnly = True
+  IsIndexed = False
+  Type = String
+  MaxIndex = 0
+  IsPropertyLicensed = True
+  IsDeprecated = False
+  IsInternal = False
+  IsNamePart = True
+
+Array Index: 29
+Property ID: 1204
+Numeric ID: 1204
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.PropertyDefinition
+  Name = Location designation (sub-identifier 4)
+  IsReadOnly = True
+  IsIndexed = False
+  Type = String
+  MaxIndex = 0
+  IsPropertyLicensed = True
+  IsDeprecated = False
+  IsInternal = False
+  IsNamePart = True
+
+Array Index: 30
+Property ID: 1205
+Numeric ID: 1205
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.PropertyDefinition
+  Name = Location designation (sub-identifier 5)
+  IsReadOnly = True
+  IsIndexed = False
+  Type = String
+  MaxIndex = 0
+  IsPropertyLicensed = True
+  IsDeprecated = False
+  IsInternal = False
+  IsNamePart = True
+
+Array Index: 31
+Property ID: 1206
+Numeric ID: 1206
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.PropertyDefinition
+  Name = Location designation (sub-identifier 6)
+  IsReadOnly = True
+  IsIndexed = False
+  Type = String
+  MaxIndex = 0
+  IsPropertyLicensed = True
+  IsDeprecated = False
+  IsInternal = False
+  IsNamePart = True
+
+Array Index: 32
+Property ID: 1207
+Numeric ID: 1207
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.PropertyDefinition
+  Name = Location designation (sub-identifier 7)
+  IsReadOnly = True
+  IsIndexed = False
+  Type = String
+  MaxIndex = 0
+  IsPropertyLicensed = True
+  IsDeprecated = False
+  IsInternal = False
+  IsNamePart = True
+
+Array Index: 33
+Property ID: 1208
+Numeric ID: 1208
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.PropertyDefinition
+  Name = Location designation (sub-identifier 8)
+  IsReadOnly = True
+  IsIndexed = False
+  Type = String
+  MaxIndex = 0
+  IsPropertyLicensed = True
+  IsDeprecated = False
+  IsInternal = False
+  IsNamePart = True
+
+Array Index: 34
+Property ID: 1209
+Numeric ID: 1209
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.PropertyDefinition
+  Name = Location designation (sub-identifier 9)
+  IsReadOnly = True
+  IsIndexed = False
+  Type = String
+  MaxIndex = 0
+  IsPropertyLicensed = True
+  IsDeprecated = False
+  IsInternal = False
+  IsNamePart = True
+
+Array Index: 35
+Property ID: 1220
+Numeric ID: 1220
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.PropertyDefinition
+  Name = Location designation
+  IsReadOnly = True
+  IsIndexed = False
+  Type = String
+  MaxIndex = 0
+  IsPropertyLicensed = True
+  IsDeprecated = False
+  IsInternal = False
+  IsNamePart = False
+
+Array Index: 36
+Property ID: 1221
+Numeric ID: 1221
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.PropertyDefinition
+  Name = Location designation (sub-identifier, complete)
+  IsReadOnly = True
+  IsIndexed = False
+  Type = String
+  MaxIndex = 0
+  IsPropertyLicensed = True
+  IsDeprecated = False
+  IsInternal = False
+  IsNamePart = False
+
+Array Index: 37
+Property ID: 1222
+Numeric ID: 1222
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.PropertyDefinition
+  Name = Location designation (leading identifiers)
+  IsReadOnly = True
+  IsIndexed = True
+  Type = String
+  MaxIndex = 10
+  IsPropertyLicensed = True
+  IsDeprecated = False
+  IsInternal = False
+  IsNamePart = False
+
+Array Index: 38
+Property ID: 1230
+Numeric ID: 1230
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.PropertyDefinition
+  Name = Location designation (main identifier): Description
+  IsReadOnly = True
+  IsIndexed = False
+  Type = MultilangString
+  MaxIndex = 0
+  IsPropertyLicensed = True
+  IsDeprecated = False
+  IsInternal = False
+  IsNamePart = False
+
+Array Index: 39
+Property ID: 1231
+Numeric ID: 1231
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.PropertyDefinition
+  Name = Location designation (sub-identifier 1): Description
+  IsReadOnly = True
+  IsIndexed = False
+  Type = MultilangString
+  MaxIndex = 0
+  IsPropertyLicensed = True
+  IsDeprecated = False
+  IsInternal = False
+  IsNamePart = False
+
+Array Index: 40
+Property ID: 1232
+Numeric ID: 1232
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.PropertyDefinition
+  Name = Location designation (sub-identifier 2): Description
+  IsReadOnly = True
+  IsIndexed = False
+  Type = MultilangString
+  MaxIndex = 0
+  IsPropertyLicensed = True
+  IsDeprecated = False
+  IsInternal = False
+  IsNamePart = False
+
+Array Index: 41
+Property ID: 1233
+Numeric ID: 1233
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.PropertyDefinition
+  Name = Location designation (sub-identifier 3): Description
+  IsReadOnly = True
+  IsIndexed = False
+  Type = MultilangString
+  MaxIndex = 0
+  IsPropertyLicensed = True
+  IsDeprecated = False
+  IsInternal = False
+  IsNamePart = False
+
+Array Index: 42
+Property ID: 1234
+Numeric ID: 1234
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.PropertyDefinition
+  Name = Location designation (sub-identifier 4): Description
+  IsReadOnly = True
+  IsIndexed = False
+  Type = MultilangString
+  MaxIndex = 0
+  IsPropertyLicensed = True
+  IsDeprecated = False
+  IsInternal = False
+  IsNamePart = False
+
+Array Index: 43
+Property ID: 1235
+Numeric ID: 1235
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.PropertyDefinition
+  Name = Location designation (sub-identifier 5): Description
+  IsReadOnly = True
+  IsIndexed = False
+  Type = MultilangString
+  MaxIndex = 0
+  IsPropertyLicensed = True
+  IsDeprecated = False
+  IsInternal = False
+  IsNamePart = False
+
+Array Index: 44
+Property ID: 1236
+Numeric ID: 1236
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.PropertyDefinition
+  Name = Location designation (sub-identifier 6): Description
+  IsReadOnly = True
+  IsIndexed = False
+  Type = MultilangString
+  MaxIndex = 0
+  IsPropertyLicensed = True
+  IsDeprecated = False
+  IsInternal = False
+  IsNamePart = False
+
+Array Index: 45
+Property ID: 1237
+Numeric ID: 1237
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.PropertyDefinition
+  Name = Location designation (sub-identifier 7): Description
+  IsReadOnly = True
+  IsIndexed = False
+  Type = MultilangString
+  MaxIndex = 0
+  IsPropertyLicensed = True
+  IsDeprecated = False
+  IsInternal = False
+  IsNamePart = False
+
+Array Index: 46
+Property ID: 1238
+Numeric ID: 1238
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.PropertyDefinition
+  Name = Location designation (sub-identifier 8): Description
+  IsReadOnly = True
+  IsIndexed = False
+  Type = MultilangString
+  MaxIndex = 0
+  IsPropertyLicensed = True
+  IsDeprecated = False
+  IsInternal = False
+  IsNamePart = False
+
+Array Index: 47
+Property ID: 1239
+Numeric ID: 1239
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.PropertyDefinition
+  Name = Location designation (sub-identifier 9): Description
+  IsReadOnly = True
+  IsIndexed = False
+  Type = MultilangString
+  MaxIndex = 0
+  IsPropertyLicensed = True
+  IsDeprecated = False
+  IsInternal = False
+  IsNamePart = False
+
+Array Index: 48
+Property ID: 1240
+Numeric ID: 1240
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.PropertyDefinition
+  Name = Location designation with preceding sign
+  IsReadOnly = True
+  IsIndexed = False
+  Type = String
+  MaxIndex = 0
+  IsPropertyLicensed = True
+  IsDeprecated = False
+  IsInternal = False
+  IsNamePart = False
+
+Array Index: 49
+Property ID: 1250
+Numeric ID: 1250
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.PropertyDefinition
+  Name = Location designation: Description
+  IsReadOnly = True
+  IsIndexed = False
+  Type = MultilangString
+  MaxIndex = 0
+  IsPropertyLicensed = True
+  IsDeprecated = False
+  IsInternal = False
+  IsNamePart = False
+
+Array Index: 50
+Property ID: 1300
+Numeric ID: 1300
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.PropertyDefinition
+  Name = Functional assignment (main identifier)
+  IsReadOnly = True
+  IsIndexed = False
+  Type = String
+  MaxIndex = 0
+  IsPropertyLicensed = True
+  IsDeprecated = False
+  IsInternal = False
+  IsNamePart = True
+
+Array Index: 51
+Property ID: 1301
+Numeric ID: 1301
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.PropertyDefinition
+  Name = Functional assignment (sub-identifier 1)
+  IsReadOnly = True
+  IsIndexed = False
+  Type = String
+  MaxIndex = 0
+  IsPropertyLicensed = True
+  IsDeprecated = False
+  IsInternal = False
+  IsNamePart = True
+
+Array Index: 52
+Property ID: 1302
+Numeric ID: 1302
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.PropertyDefinition
+  Name = Functional assignment (sub-identifier 2)
+  IsReadOnly = True
+  IsIndexed = False
+  Type = String
+  MaxIndex = 0
+  IsPropertyLicensed = True
+  IsDeprecated = False
+  IsInternal = False
+  IsNamePart = True
+
+Array Index: 53
+Property ID: 1303
+Numeric ID: 1303
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.PropertyDefinition
+  Name = Functional assignment (sub-identifier 3)
+  IsReadOnly = True
+  IsIndexed = False
+  Type = String
+  MaxIndex = 0
+  IsPropertyLicensed = True
+  IsDeprecated = False
+  IsInternal = False
+  IsNamePart = True
+
+Array Index: 54
+Property ID: 1304
+Numeric ID: 1304
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.PropertyDefinition
+  Name = Functional assignment (sub-identifier 4)
+  IsReadOnly = True
+  IsIndexed = False
+  Type = String
+  MaxIndex = 0
+  IsPropertyLicensed = True
+  IsDeprecated = False
+  IsInternal = False
+  IsNamePart = True
+
+Array Index: 55
+Property ID: 1305
+Numeric ID: 1305
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.PropertyDefinition
+  Name = Functional assignment (sub-identifier 5)
+  IsReadOnly = True
+  IsIndexed = False
+  Type = String
+  MaxIndex = 0
+  IsPropertyLicensed = True
+  IsDeprecated = False
+  IsInternal = False
+  IsNamePart = True
+
+Array Index: 56
+Property ID: 1306
+Numeric ID: 1306
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.PropertyDefinition
+  Name = Functional assignment (sub-identifier 6)
+  IsReadOnly = True
+  IsIndexed = False
+  Type = String
+  MaxIndex = 0
+  IsPropertyLicensed = True
+  IsDeprecated = False
+  IsInternal = False
+  IsNamePart = True
+
+Array Index: 57
+Property ID: 1307
+Numeric ID: 1307
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.PropertyDefinition
+  Name = Functional assignment (sub-identifier 7)
+  IsReadOnly = True
+  IsIndexed = False
+  Type = String
+  MaxIndex = 0
+  IsPropertyLicensed = True
+  IsDeprecated = False
+  IsInternal = False
+  IsNamePart = True
+
+Array Index: 58
+Property ID: 1308
+Numeric ID: 1308
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.PropertyDefinition
+  Name = Functional assignment (sub-identifier 8)
+  IsReadOnly = True
+  IsIndexed = False
+  Type = String
+  MaxIndex = 0
+  IsPropertyLicensed = True
+  IsDeprecated = False
+  IsInternal = False
+  IsNamePart = True
+
+Array Index: 59
+Property ID: 1309
+Numeric ID: 1309
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.PropertyDefinition
+  Name = Functional assignment (sub-identifier 9)
+  IsReadOnly = True
+  IsIndexed = False
+  Type = String
+  MaxIndex = 0
+  IsPropertyLicensed = True
+  IsDeprecated = False
+  IsInternal = False
+  IsNamePart = True
+
+Array Index: 60
+Property ID: 1320
+Numeric ID: 1320
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.PropertyDefinition
+  Name = Functional assignment
+  IsReadOnly = True
+  IsIndexed = False
+  Type = String
+  MaxIndex = 0
+  IsPropertyLicensed = True
+  IsDeprecated = False
+  IsInternal = False
+  IsNamePart = False
+
+Array Index: 61
+Property ID: 1321
+Numeric ID: 1321
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.PropertyDefinition
+  Name = Functional assignment (sub-identifier, complete)
+  IsReadOnly = True
+  IsIndexed = False
+  Type = String
+  MaxIndex = 0
+  IsPropertyLicensed = True
+  IsDeprecated = False
+  IsInternal = False
+  IsNamePart = False
+
+Array Index: 62
+Property ID: 1322
+Numeric ID: 1322
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.PropertyDefinition
+  Name = Functional assignment (leading identifiers)
+  IsReadOnly = True
+  IsIndexed = True
+  Type = String
+  MaxIndex = 10
+  IsPropertyLicensed = True
+  IsDeprecated = False
+  IsInternal = False
+  IsNamePart = False
+
+Array Index: 63
+Property ID: 1330
+Numeric ID: 1330
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.PropertyDefinition
+  Name = Functional assignment (main identifier): Description
+  IsReadOnly = True
+  IsIndexed = False
+  Type = MultilangString
+  MaxIndex = 0
+  IsPropertyLicensed = True
+  IsDeprecated = False
+  IsInternal = False
+  IsNamePart = False
+
+Array Index: 64
+Property ID: 1331
+Numeric ID: 1331
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.PropertyDefinition
+  Name = Functional assignment (sub-identifier 1): Description
+  IsReadOnly = True
+  IsIndexed = False
+  Type = MultilangString
+  MaxIndex = 0
+  IsPropertyLicensed = True
+  IsDeprecated = False
+  IsInternal = False
+  IsNamePart = False
+
+Array Index: 65
+Property ID: 1332
+Numeric ID: 1332
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.PropertyDefinition
+  Name = Functional assignment (sub-identifier 2): Description
+  IsReadOnly = True
+  IsIndexed = False
+  Type = MultilangString
+  MaxIndex = 0
+  IsPropertyLicensed = True
+  IsDeprecated = False
+  IsInternal = False
+  IsNamePart = False
+
+Array Index: 66
+Property ID: 1333
+Numeric ID: 1333
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.PropertyDefinition
+  Name = Functional assignment (sub-identifier 3): Description
+  IsReadOnly = True
+  IsIndexed = False
+  Type = MultilangString
+  MaxIndex = 0
+  IsPropertyLicensed = True
+  IsDeprecated = False
+  IsInternal = False
+  IsNamePart = False
+
+Array Index: 67
+Property ID: 1334
+Numeric ID: 1334
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.PropertyDefinition
+  Name = Functional assignment (sub-identifier 4): Description
+  IsReadOnly = True
+  IsIndexed = False
+  Type = MultilangString
+  MaxIndex = 0
+  IsPropertyLicensed = True
+  IsDeprecated = False
+  IsInternal = False
+  IsNamePart = False
+
+Array Index: 68
+Property ID: 1335
+Numeric ID: 1335
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.PropertyDefinition
+  Name = Functional assignment (sub-identifier 5): Description
+  IsReadOnly = True
+  IsIndexed = False
+  Type = MultilangString
+  MaxIndex = 0
+  IsPropertyLicensed = True
+  IsDeprecated = False
+  IsInternal = False
+  IsNamePart = False
+
+Array Index: 69
+Property ID: 1336
+Numeric ID: 1336
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.PropertyDefinition
+  Name = Functional assignment (sub-identifier 6): Description
+  IsReadOnly = True
+  IsIndexed = False
+  Type = MultilangString
+  MaxIndex = 0
+  IsPropertyLicensed = True
+  IsDeprecated = False
+  IsInternal = False
+  IsNamePart = False
+
+Array Index: 70
+Property ID: 1337
+Numeric ID: 1337
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.PropertyDefinition
+  Name = Functional assignment (sub-identifier 7): Description
+  IsReadOnly = True
+  IsIndexed = False
+  Type = MultilangString
+  MaxIndex = 0
+  IsPropertyLicensed = True
+  IsDeprecated = False
+  IsInternal = False
+  IsNamePart = False
+
+Array Index: 71
+Property ID: 1338
+Numeric ID: 1338
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.PropertyDefinition
+  Name = Functional assignment (sub-identifier 8): Description
+  IsReadOnly = True
+  IsIndexed = False
+  Type = MultilangString
+  MaxIndex = 0
+  IsPropertyLicensed = True
+  IsDeprecated = False
+  IsInternal = False
+  IsNamePart = False
+
+Array Index: 72
+Property ID: 1339
+Numeric ID: 1339
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.PropertyDefinition
+  Name = Functional assignment (sub-identifier 9): Description
+  IsReadOnly = True
+  IsIndexed = False
+  Type = MultilangString
+  MaxIndex = 0
+  IsPropertyLicensed = True
+  IsDeprecated = False
+  IsInternal = False
+  IsNamePart = False
+
+Array Index: 73
+Property ID: 1340
+Numeric ID: 1340
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.PropertyDefinition
+  Name = Functional assignment with preceding sign
+  IsReadOnly = True
+  IsIndexed = False
+  Type = String
+  MaxIndex = 0
+  IsPropertyLicensed = True
+  IsDeprecated = False
+  IsInternal = False
+  IsNamePart = False
+
+Array Index: 74
+Property ID: 1350
+Numeric ID: 1350
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.PropertyDefinition
+  Name = Functional assignment: Description
+  IsReadOnly = True
+  IsIndexed = False
+  Type = MultilangString
+  MaxIndex = 0
+  IsPropertyLicensed = True
+  IsDeprecated = False
+  IsInternal = False
+  IsNamePart = False
+
+Array Index: 75
+Property ID: 1400
+Numeric ID: 1400
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.PropertyDefinition
+  Name = Installation site (main identifier)
+  IsReadOnly = True
+  IsIndexed = False
+  Type = String
+  MaxIndex = 0
+  IsPropertyLicensed = True
+  IsDeprecated = False
+  IsInternal = False
+  IsNamePart = True
+
+Array Index: 76
+Property ID: 1401
+Numeric ID: 1401
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.PropertyDefinition
+  Name = Installation site (sub-identifier 1)
+  IsReadOnly = True
+  IsIndexed = False
+  Type = String
+  MaxIndex = 0
+  IsPropertyLicensed = True
+  IsDeprecated = False
+  IsInternal = False
+  IsNamePart = True
+
+Array Index: 77
+Property ID: 1402
+Numeric ID: 1402
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.PropertyDefinition
+  Name = Installation site (sub-identifier 2)
+  IsReadOnly = True
+  IsIndexed = False
+  Type = String
+  MaxIndex = 0
+  IsPropertyLicensed = True
+  IsDeprecated = False
+  IsInternal = False
+  IsNamePart = True
+
+Array Index: 78
+Property ID: 1403
+Numeric ID: 1403
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.PropertyDefinition
+  Name = Installation site (sub-identifier 3)
+  IsReadOnly = True
+  IsIndexed = False
+  Type = String
+  MaxIndex = 0
+  IsPropertyLicensed = True
+  IsDeprecated = False
+  IsInternal = False
+  IsNamePart = True
+
+Array Index: 79
+Property ID: 1404
+Numeric ID: 1404
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.PropertyDefinition
+  Name = Installation site (sub-identifier 4)
+  IsReadOnly = True
+  IsIndexed = False
+  Type = String
+  MaxIndex = 0
+  IsPropertyLicensed = True
+  IsDeprecated = False
+  IsInternal = False
+  IsNamePart = True
+
+Array Index: 80
+Property ID: 1405
+Numeric ID: 1405
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.PropertyDefinition
+  Name = Installation site (sub-identifier 5)
+  IsReadOnly = True
+  IsIndexed = False
+  Type = String
+  MaxIndex = 0
+  IsPropertyLicensed = True
+  IsDeprecated = False
+  IsInternal = False
+  IsNamePart = True
+
+Array Index: 81
+Property ID: 1406
+Numeric ID: 1406
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.PropertyDefinition
+  Name = Installation site (sub-identifier 6)
+  IsReadOnly = True
+  IsIndexed = False
+  Type = String
+  MaxIndex = 0
+  IsPropertyLicensed = True
+  IsDeprecated = False
+  IsInternal = False
+  IsNamePart = True
+
+Array Index: 82
+Property ID: 1407
+Numeric ID: 1407
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.PropertyDefinition
+  Name = Installation site (sub-identifier 7)
+  IsReadOnly = True
+  IsIndexed = False
+  Type = String
+  MaxIndex = 0
+  IsPropertyLicensed = True
+  IsDeprecated = False
+  IsInternal = False
+  IsNamePart = True
+
+Array Index: 83
+Property ID: 1408
+Numeric ID: 1408
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.PropertyDefinition
+  Name = Installation site (sub-identifier 8)
+  IsReadOnly = True
+  IsIndexed = False
+  Type = String
+  MaxIndex = 0
+  IsPropertyLicensed = True
+  IsDeprecated = False
+  IsInternal = False
+  IsNamePart = True
+
+Array Index: 84
+Property ID: 1409
+Numeric ID: 1409
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.PropertyDefinition
+  Name = Installation site (sub-identifier 9)
+  IsReadOnly = True
+  IsIndexed = False
+  Type = String
+  MaxIndex = 0
+  IsPropertyLicensed = True
+  IsDeprecated = False
+  IsInternal = False
+  IsNamePart = True
+
+Array Index: 85
+Property ID: 1420
+Numeric ID: 1420
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.PropertyDefinition
+  Name = Installation site
+  IsReadOnly = True
+  IsIndexed = False
+  Type = String
+  MaxIndex = 0
+  IsPropertyLicensed = True
+  IsDeprecated = False
+  IsInternal = False
+  IsNamePart = False
+
+Array Index: 86
+Property ID: 1421
+Numeric ID: 1421
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.PropertyDefinition
+  Name = Installation site (sub-identifier, complete)
+  IsReadOnly = True
+  IsIndexed = False
+  Type = String
+  MaxIndex = 0
+  IsPropertyLicensed = True
+  IsDeprecated = False
+  IsInternal = False
+  IsNamePart = False
+
+Array Index: 87
+Property ID: 1422
+Numeric ID: 1422
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.PropertyDefinition
+  Name = Installation site (leading identifiers)
+  IsReadOnly = True
+  IsIndexed = True
+  Type = String
+  MaxIndex = 10
+  IsPropertyLicensed = True
+  IsDeprecated = False
+  IsInternal = False
+  IsNamePart = False
+
+Array Index: 88
+Property ID: 1430
+Numeric ID: 1430
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.PropertyDefinition
+  Name = Installation site (main identifier): Description
+  IsReadOnly = True
+  IsIndexed = False
+  Type = MultilangString
+  MaxIndex = 0
+  IsPropertyLicensed = True
+  IsDeprecated = False
+  IsInternal = False
+  IsNamePart = False
+
+Array Index: 89
+Property ID: 1431
+Numeric ID: 1431
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.PropertyDefinition
+  Name = Installation site (sub-identifier 1): Description
+  IsReadOnly = True
+  IsIndexed = False
+  Type = MultilangString
+  MaxIndex = 0
+  IsPropertyLicensed = True
+  IsDeprecated = False
+  IsInternal = False
+  IsNamePart = False
+
+Array Index: 90
+Property ID: 1432
+Numeric ID: 1432
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.PropertyDefinition
+  Name = Installation site (sub-identifier 2): Description
+  IsReadOnly = True
+  IsIndexed = False
+  Type = MultilangString
+  MaxIndex = 0
+  IsPropertyLicensed = True
+  IsDeprecated = False
+  IsInternal = False
+  IsNamePart = False
+
+Array Index: 91
+Property ID: 1433
+Numeric ID: 1433
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.PropertyDefinition
+  Name = Installation site (sub-identifier 3): Description
+  IsReadOnly = True
+  IsIndexed = False
+  Type = MultilangString
+  MaxIndex = 0
+  IsPropertyLicensed = True
+  IsDeprecated = False
+  IsInternal = False
+  IsNamePart = False
+
+Array Index: 92
+Property ID: 1434
+Numeric ID: 1434
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.PropertyDefinition
+  Name = Installation site (sub-identifier 4): Description
+  IsReadOnly = True
+  IsIndexed = False
+  Type = MultilangString
+  MaxIndex = 0
+  IsPropertyLicensed = True
+  IsDeprecated = False
+  IsInternal = False
+  IsNamePart = False
+
+Array Index: 93
+Property ID: 1435
+Numeric ID: 1435
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.PropertyDefinition
+  Name = Installation site (sub-identifier 5): Description
+  IsReadOnly = True
+  IsIndexed = False
+  Type = MultilangString
+  MaxIndex = 0
+  IsPropertyLicensed = True
+  IsDeprecated = False
+  IsInternal = False
+  IsNamePart = False
+
+Array Index: 94
+Property ID: 1436
+Numeric ID: 1436
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.PropertyDefinition
+  Name = Installation site (sub-identifier 6): Description
+  IsReadOnly = True
+  IsIndexed = False
+  Type = MultilangString
+  MaxIndex = 0
+  IsPropertyLicensed = True
+  IsDeprecated = False
+  IsInternal = False
+  IsNamePart = False
+
+Array Index: 95
+Property ID: 1437
+Numeric ID: 1437
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.PropertyDefinition
+  Name = Installation site (sub-identifier 7): Description
+  IsReadOnly = True
+  IsIndexed = False
+  Type = MultilangString
+  MaxIndex = 0
+  IsPropertyLicensed = True
+  IsDeprecated = False
+  IsInternal = False
+  IsNamePart = False
+
+Array Index: 96
+Property ID: 1438
+Numeric ID: 1438
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.PropertyDefinition
+  Name = Installation site (sub-identifier 8): Description
+  IsReadOnly = True
+  IsIndexed = False
+  Type = MultilangString
+  MaxIndex = 0
+  IsPropertyLicensed = True
+  IsDeprecated = False
+  IsInternal = False
+  IsNamePart = False
+
+Array Index: 97
+Property ID: 1439
+Numeric ID: 1439
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.PropertyDefinition
+  Name = Installation site (sub-identifier 9): Description
+  IsReadOnly = True
+  IsIndexed = False
+  Type = MultilangString
+  MaxIndex = 0
+  IsPropertyLicensed = True
+  IsDeprecated = False
+  IsInternal = False
+  IsNamePart = False
+
+Array Index: 98
+Property ID: 1440
+Numeric ID: 1440
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.PropertyDefinition
+  Name = Installation site with preceding sign
+  IsReadOnly = True
+  IsIndexed = False
+  Type = String
+  MaxIndex = 0
+  IsPropertyLicensed = True
+  IsDeprecated = False
+  IsInternal = False
+  IsNamePart = False
+
+Array Index: 99
+Property ID: 1450
+Numeric ID: 1450
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.PropertyDefinition
+  Name = Installation site: Description
+  IsReadOnly = True
+  IsIndexed = False
+  Type = MultilangString
+  MaxIndex = 0
+  IsPropertyLicensed = True
+  IsDeprecated = False
+  IsInternal = False
+  IsNamePart = False
+
+Array Index: 100
+Property ID: 1500
+Numeric ID: 1500
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.PropertyDefinition
+  Name = Document type (main identifier)
+  IsReadOnly = True
+  IsIndexed = False
+  Type = String
+  MaxIndex = 0
+  IsPropertyLicensed = True
+  IsDeprecated = False
+  IsInternal = False
+  IsNamePart = True
+
+Array Index: 101
+Property ID: 1520
+Numeric ID: 1520
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.PropertyDefinition
+  Name = Document type
+  IsReadOnly = True
+  IsIndexed = False
+  Type = String
+  MaxIndex = 0
+  IsPropertyLicensed = True
+  IsDeprecated = False
+  IsInternal = False
+  IsNamePart = False
+
+Array Index: 102
+Property ID: 1521
+Numeric ID: 1521
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.PropertyDefinition
+  Name = Document type (sub-identifier, complete)
+  IsReadOnly = True
+  IsIndexed = False
+  Type = String
+  MaxIndex = 0
+  IsPropertyLicensed = True
+  IsDeprecated = False
+  IsInternal = False
+  IsNamePart = False
+
+Array Index: 103
+Property ID: 1522
+Numeric ID: 1522
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.PropertyDefinition
+  Name = Document type (leading identifiers)
+  IsReadOnly = True
+  IsIndexed = True
+  Type = String
+  MaxIndex = 10
+  IsPropertyLicensed = True
+  IsDeprecated = False
+  IsInternal = False
+  IsNamePart = False
+
+Array Index: 104
+Property ID: 1530
+Numeric ID: 1530
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.PropertyDefinition
+  Name = Document type (main identifier): Description
+  IsReadOnly = True
+  IsIndexed = False
+  Type = MultilangString
+  MaxIndex = 0
+  IsPropertyLicensed = True
+  IsDeprecated = False
+  IsInternal = False
+  IsNamePart = False
+
+Array Index: 105
+Property ID: 1540
+Numeric ID: 1540
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.PropertyDefinition
+  Name = Document type with preceding sign
+  IsReadOnly = True
+  IsIndexed = False
+  Type = String
+  MaxIndex = 0
+  IsPropertyLicensed = True
+  IsDeprecated = False
+  IsInternal = False
+  IsNamePart = False
+
+Array Index: 106
+Property ID: 1550
+Numeric ID: 1550
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.PropertyDefinition
+  Name = Document type: Description
+  IsReadOnly = True
+  IsIndexed = False
+  Type = MultilangString
+  MaxIndex = 0
+  IsPropertyLicensed = True
+  IsDeprecated = False
+  IsInternal = False
+  IsNamePart = False
+
+Array Index: 107
+Property ID: 1600
+Numeric ID: 1600
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.PropertyDefinition
+  Name = User-defined structure (main identifier)
+  IsReadOnly = True
+  IsIndexed = False
+  Type = String
+  MaxIndex = 0
+  IsPropertyLicensed = True
+  IsDeprecated = False
+  IsInternal = False
+  IsNamePart = True
+
+Array Index: 108
+Property ID: 1601
+Numeric ID: 1601
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.PropertyDefinition
+  Name = User-defined structure (sub-identifier 1)
+  IsReadOnly = True
+  IsIndexed = False
+  Type = String
+  MaxIndex = 0
+  IsPropertyLicensed = True
+  IsDeprecated = False
+  IsInternal = False
+  IsNamePart = True
+
+Array Index: 109
+Property ID: 1602
+Numeric ID: 1602
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.PropertyDefinition
+  Name = User-defined structure (sub-identifier 2)
+  IsReadOnly = True
+  IsIndexed = False
+  Type = String
+  MaxIndex = 0
+  IsPropertyLicensed = True
+  IsDeprecated = False
+  IsInternal = False
+  IsNamePart = True
+
+Array Index: 110
+Property ID: 1603
+Numeric ID: 1603
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.PropertyDefinition
+  Name = User-defined structure (sub-identifier 3)
+  IsReadOnly = True
+  IsIndexed = False
+  Type = String
+  MaxIndex = 0
+  IsPropertyLicensed = True
+  IsDeprecated = False
+  IsInternal = False
+  IsNamePart = True
+
+Array Index: 111
+Property ID: 1604
+Numeric ID: 1604
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.PropertyDefinition
+  Name = User-defined structure (sub-identifier 4)
+  IsReadOnly = True
+  IsIndexed = False
+  Type = String
+  MaxIndex = 0
+  IsPropertyLicensed = True
+  IsDeprecated = False
+  IsInternal = False
+  IsNamePart = True
+
+Array Index: 112
+Property ID: 1605
+Numeric ID: 1605
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.PropertyDefinition
+  Name = User-defined structure (sub-identifier 5)
+  IsReadOnly = True
+  IsIndexed = False
+  Type = String
+  MaxIndex = 0
+  IsPropertyLicensed = True
+  IsDeprecated = False
+  IsInternal = False
+  IsNamePart = True
+
+Array Index: 113
+Property ID: 1606
+Numeric ID: 1606
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.PropertyDefinition
+  Name = User-defined structure (sub-identifier 6)
+  IsReadOnly = True
+  IsIndexed = False
+  Type = String
+  MaxIndex = 0
+  IsPropertyLicensed = True
+  IsDeprecated = False
+  IsInternal = False
+  IsNamePart = True
+
+Array Index: 114
+Property ID: 1607
+Numeric ID: 1607
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.PropertyDefinition
+  Name = User-defined structure (sub-identifier 7)
+  IsReadOnly = True
+  IsIndexed = False
+  Type = String
+  MaxIndex = 0
+  IsPropertyLicensed = True
+  IsDeprecated = False
+  IsInternal = False
+  IsNamePart = True
+
+Array Index: 115
+Property ID: 1608
+Numeric ID: 1608
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.PropertyDefinition
+  Name = User-defined structure (sub-identifier 8)
+  IsReadOnly = True
+  IsIndexed = False
+  Type = String
+  MaxIndex = 0
+  IsPropertyLicensed = True
+  IsDeprecated = False
+  IsInternal = False
+  IsNamePart = True
+
+Array Index: 116
+Property ID: 1609
+Numeric ID: 1609
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.PropertyDefinition
+  Name = User-defined structure (sub-identifier 9)
+  IsReadOnly = True
+  IsIndexed = False
+  Type = String
+  MaxIndex = 0
+  IsPropertyLicensed = True
+  IsDeprecated = False
+  IsInternal = False
+  IsNamePart = True
+
+Array Index: 117
+Property ID: 1620
+Numeric ID: 1620
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.PropertyDefinition
+  Name = User-defined structure
+  IsReadOnly = True
+  IsIndexed = False
+  Type = String
+  MaxIndex = 0
+  IsPropertyLicensed = True
+  IsDeprecated = False
+  IsInternal = False
+  IsNamePart = False
+
+Array Index: 118
+Property ID: 1621
+Numeric ID: 1621
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.PropertyDefinition
+  Name = User-defined structure (sub-identifier, complete)
+  IsReadOnly = True
+  IsIndexed = False
+  Type = String
+  MaxIndex = 0
+  IsPropertyLicensed = True
+  IsDeprecated = False
+  IsInternal = False
+  IsNamePart = False
+
+Array Index: 119
+Property ID: 1622
+Numeric ID: 1622
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.PropertyDefinition
+  Name = User-defined structure (leading identifiers)
+  IsReadOnly = True
+  IsIndexed = True
+  Type = String
+  MaxIndex = 10
+  IsPropertyLicensed = True
+  IsDeprecated = False
+  IsInternal = False
+  IsNamePart = False
+
+Array Index: 120
+Property ID: 1630
+Numeric ID: 1630
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.PropertyDefinition
+  Name = User-defined structure (main identifier): Description
+  IsReadOnly = True
+  IsIndexed = False
+  Type = MultilangString
+  MaxIndex = 0
+  IsPropertyLicensed = True
+  IsDeprecated = False
+  IsInternal = False
+  IsNamePart = False
+
+Array Index: 121
+Property ID: 1631
+Numeric ID: 1631
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.PropertyDefinition
+  Name = User-defined structure (sub-identifier 1): Description
+  IsReadOnly = True
+  IsIndexed = False
+  Type = MultilangString
+  MaxIndex = 0
+  IsPropertyLicensed = True
+  IsDeprecated = False
+  IsInternal = False
+  IsNamePart = False
+
+Array Index: 122
+Property ID: 1632
+Numeric ID: 1632
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.PropertyDefinition
+  Name = User-defined structure (sub-identifier 2): Description
+  IsReadOnly = True
+  IsIndexed = False
+  Type = MultilangString
+  MaxIndex = 0
+  IsPropertyLicensed = True
+  IsDeprecated = False
+  IsInternal = False
+  IsNamePart = False
+
+Array Index: 123
+Property ID: 1633
+Numeric ID: 1633
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.PropertyDefinition
+  Name = User-defined structure (sub-identifier 3): Description
+  IsReadOnly = True
+  IsIndexed = False
+  Type = MultilangString
+  MaxIndex = 0
+  IsPropertyLicensed = True
+  IsDeprecated = False
+  IsInternal = False
+  IsNamePart = False
+
+Array Index: 124
+Property ID: 1634
+Numeric ID: 1634
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.PropertyDefinition
+  Name = User-defined structure (sub-identifier 4): Description
+  IsReadOnly = True
+  IsIndexed = False
+  Type = MultilangString
+  MaxIndex = 0
+  IsPropertyLicensed = True
+  IsDeprecated = False
+  IsInternal = False
+  IsNamePart = False
+
+Array Index: 125
+Property ID: 1635
+Numeric ID: 1635
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.PropertyDefinition
+  Name = User-defined structure (sub-identifier 5): Description
+  IsReadOnly = True
+  IsIndexed = False
+  Type = MultilangString
+  MaxIndex = 0
+  IsPropertyLicensed = True
+  IsDeprecated = False
+  IsInternal = False
+  IsNamePart = False
+
+Array Index: 126
+Property ID: 1636
+Numeric ID: 1636
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.PropertyDefinition
+  Name = User-defined structure (sub-identifier 6): Description
+  IsReadOnly = True
+  IsIndexed = False
+  Type = MultilangString
+  MaxIndex = 0
+  IsPropertyLicensed = True
+  IsDeprecated = False
+  IsInternal = False
+  IsNamePart = False
+
+Array Index: 127
+Property ID: 1637
+Numeric ID: 1637
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.PropertyDefinition
+  Name = User-defined structure (sub-identifier 7): Description
+  IsReadOnly = True
+  IsIndexed = False
+  Type = MultilangString
+  MaxIndex = 0
+  IsPropertyLicensed = True
+  IsDeprecated = False
+  IsInternal = False
+  IsNamePart = False
+
+Array Index: 128
+Property ID: 1638
+Numeric ID: 1638
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.PropertyDefinition
+  Name = User-defined structure (sub-identifier 8): Description
+  IsReadOnly = True
+  IsIndexed = False
+  Type = MultilangString
+  MaxIndex = 0
+  IsPropertyLicensed = True
+  IsDeprecated = False
+  IsInternal = False
+  IsNamePart = False
+
+Array Index: 129
+Property ID: 1639
+Numeric ID: 1639
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.PropertyDefinition
+  Name = User-defined structure (sub-identifier 9): Description
+  IsReadOnly = True
+  IsIndexed = False
+  Type = MultilangString
+  MaxIndex = 0
+  IsPropertyLicensed = True
+  IsDeprecated = False
+  IsInternal = False
+  IsNamePart = False
+
+Array Index: 130
+Property ID: 1640
+Numeric ID: 1640
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.PropertyDefinition
+  Name = User-defined structure with preceding sign
+  IsReadOnly = True
+  IsIndexed = False
+  Type = String
+  MaxIndex = 0
+  IsPropertyLicensed = True
+  IsDeprecated = False
+  IsInternal = False
+  IsNamePart = False
+
+Array Index: 131
+Property ID: 1650
+Numeric ID: 1650
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.PropertyDefinition
+  Name = User-defined structure: Description
+  IsReadOnly = True
+  IsIndexed = False
+  Type = MultilangString
+  MaxIndex = 0
+  IsPropertyLicensed = True
+  IsDeprecated = False
+  IsInternal = False
+  IsNamePart = False
+
+Array Index: 132
+Property ID: 1700
+Numeric ID: 1700
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.PropertyDefinition
+  Name = Higher-level function number (main identifier)
+  IsReadOnly = True
+  IsIndexed = False
+  Type = String
+  MaxIndex = 0
+  IsPropertyLicensed = True
+  IsDeprecated = False
+  IsInternal = False
+  IsNamePart = True
+
+Array Index: 133
+Property ID: 1720
+Numeric ID: 1720
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.PropertyDefinition
+  Name = Higher-level function number
+  IsReadOnly = True
+  IsIndexed = False
+  Type = String
+  MaxIndex = 0
+  IsPropertyLicensed = True
+  IsDeprecated = False
+  IsInternal = False
+  IsNamePart = False
+
+Array Index: 134
+Property ID: 1721
+Numeric ID: 1721
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.PropertyDefinition
+  Name = Higher-level function number (sub-identifier, complete)
+  IsReadOnly = True
+  IsIndexed = False
+  Type = String
+  MaxIndex = 0
+  IsPropertyLicensed = True
+  IsDeprecated = False
+  IsInternal = False
+  IsNamePart = False
+
+Array Index: 135
+Property ID: 1722
+Numeric ID: 1722
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.PropertyDefinition
+  Name = Higher-level function number (leading identifiers)
+  IsReadOnly = True
+  IsIndexed = True
+  Type = String
+  MaxIndex = 10
+  IsPropertyLicensed = True
+  IsDeprecated = False
+  IsInternal = False
+  IsNamePart = False
+
+Array Index: 136
+Property ID: 1730
+Numeric ID: 1730
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.PropertyDefinition
+  Name = Higher-level function number (main identifier): Description
+  IsReadOnly = True
+  IsIndexed = False
+  Type = MultilangString
+  MaxIndex = 0
+  IsPropertyLicensed = True
+  IsDeprecated = False
+  IsInternal = False
+  IsNamePart = False
+
+Array Index: 137
+Property ID: 1740
+Numeric ID: 1740
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.PropertyDefinition
+  Name = Higher-level function number with preceding sign
+  IsReadOnly = True
+  IsIndexed = False
+  Type = String
+  MaxIndex = 0
+  IsPropertyLicensed = True
+  IsDeprecated = False
+  IsInternal = False
+  IsNamePart = False
+
+Array Index: 138
+Property ID: 1750
+Numeric ID: 1750
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.PropertyDefinition
+  Name = Higher-level function number: Description
+  IsReadOnly = True
+  IsIndexed = False
+  Type = MultilangString
+  MaxIndex = 0
+  IsPropertyLicensed = True
+  IsDeprecated = False
+  IsInternal = False
+  IsNamePart = False
+
+Array Index: 139
+Property ID: 1800
+Numeric ID: 1800
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.PropertyDefinition
+  Name = Product (main identifier)
+  IsReadOnly = True
+  IsIndexed = False
+  Type = String
+  MaxIndex = 0
+  IsPropertyLicensed = True
+  IsDeprecated = False
+  IsInternal = False
+  IsNamePart = False
+
+Array Index: 140
+Property ID: 1801
+Numeric ID: 1801
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.PropertyDefinition
+  Name = Product (sub-identifier 1)
+  IsReadOnly = True
+  IsIndexed = False
+  Type = String
+  MaxIndex = 0
+  IsPropertyLicensed = True
+  IsDeprecated = False
+  IsInternal = False
+  IsNamePart = False
+
+Array Index: 141
+Property ID: 1802
+Numeric ID: 1802
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.PropertyDefinition
+  Name = Product (sub-identifier 2)
+  IsReadOnly = True
+  IsIndexed = False
+  Type = String
+  MaxIndex = 0
+  IsPropertyLicensed = True
+  IsDeprecated = False
+  IsInternal = False
+  IsNamePart = False
+
+Array Index: 142
+Property ID: 1803
+Numeric ID: 1803
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.PropertyDefinition
+  Name = Product (sub-identifier 3)
+  IsReadOnly = True
+  IsIndexed = False
+  Type = String
+  MaxIndex = 0
+  IsPropertyLicensed = True
+  IsDeprecated = False
+  IsInternal = False
+  IsNamePart = False
+
+Array Index: 143
+Property ID: 1804
+Numeric ID: 1804
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.PropertyDefinition
+  Name = Product (sub-identifier 4)
+  IsReadOnly = True
+  IsIndexed = False
+  Type = String
+  MaxIndex = 0
+  IsPropertyLicensed = True
+  IsDeprecated = False
+  IsInternal = False
+  IsNamePart = False
+
+Array Index: 144
+Property ID: 1805
+Numeric ID: 1805
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.PropertyDefinition
+  Name = Product (sub-identifier 5)
+  IsReadOnly = True
+  IsIndexed = False
+  Type = String
+  MaxIndex = 0
+  IsPropertyLicensed = True
+  IsDeprecated = False
+  IsInternal = False
+  IsNamePart = False
+
+Array Index: 145
+Property ID: 1806
+Numeric ID: 1806
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.PropertyDefinition
+  Name = Product (sub-identifier 6)
+  IsReadOnly = True
+  IsIndexed = False
+  Type = String
+  MaxIndex = 0
+  IsPropertyLicensed = True
+  IsDeprecated = False
+  IsInternal = False
+  IsNamePart = False
+
+Array Index: 146
+Property ID: 1807
+Numeric ID: 1807
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.PropertyDefinition
+  Name = Product (sub-identifier 7)
+  IsReadOnly = True
+  IsIndexed = False
+  Type = String
+  MaxIndex = 0
+  IsPropertyLicensed = True
+  IsDeprecated = False
+  IsInternal = False
+  IsNamePart = False
+
+Array Index: 147
+Property ID: 1808
+Numeric ID: 1808
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.PropertyDefinition
+  Name = Product (sub-identifier 8)
+  IsReadOnly = True
+  IsIndexed = False
+  Type = String
+  MaxIndex = 0
+  IsPropertyLicensed = True
+  IsDeprecated = False
+  IsInternal = False
+  IsNamePart = False
+
+Array Index: 148
+Property ID: 1809
+Numeric ID: 1809
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.PropertyDefinition
+  Name = Product (sub-identifier 9)
+  IsReadOnly = True
+  IsIndexed = False
+  Type = String
+  MaxIndex = 0
+  IsPropertyLicensed = True
+  IsDeprecated = False
+  IsInternal = False
+  IsNamePart = False
+
+Array Index: 149
+Property ID: 1820
+Numeric ID: 1820
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.PropertyDefinition
+  Name = Product
+  IsReadOnly = True
+  IsIndexed = False
+  Type = String
+  MaxIndex = 0
+  IsPropertyLicensed = True
+  IsDeprecated = False
+  IsInternal = False
+  IsNamePart = False
+
+Array Index: 150
+Property ID: 1821
+Numeric ID: 1821
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.PropertyDefinition
+  Name = Product (sub-identifier, complete)
+  IsReadOnly = True
+  IsIndexed = False
+  Type = String
+  MaxIndex = 0
+  IsPropertyLicensed = True
+  IsDeprecated = False
+  IsInternal = False
+  IsNamePart = False
+
+Array Index: 151
+Property ID: 1822
+Numeric ID: 1822
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.PropertyDefinition
+  Name = Product (leading identifiers)
+  IsReadOnly = True
+  IsIndexed = True
+  Type = String
+  MaxIndex = 10
+  IsPropertyLicensed = True
+  IsDeprecated = False
+  IsInternal = False
+  IsNamePart = False
+
+Array Index: 152
+Property ID: 1830
+Numeric ID: 1830
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.PropertyDefinition
+  Name = Product (main identifier): Description
+  IsReadOnly = True
+  IsIndexed = False
+  Type = MultilangString
+  MaxIndex = 0
+  IsPropertyLicensed = True
+  IsDeprecated = False
+  IsInternal = False
+  IsNamePart = False
+
+Array Index: 153
+Property ID: 1831
+Numeric ID: 1831
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.PropertyDefinition
+  Name = Product (sub-identifier 1): Description
+  IsReadOnly = True
+  IsIndexed = False
+  Type = MultilangString
+  MaxIndex = 0
+  IsPropertyLicensed = True
+  IsDeprecated = False
+  IsInternal = False
+  IsNamePart = False
+
+Array Index: 154
+Property ID: 1832
+Numeric ID: 1832
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.PropertyDefinition
+  Name = Product (sub-identifier 2): Description
+  IsReadOnly = True
+  IsIndexed = False
+  Type = MultilangString
+  MaxIndex = 0
+  IsPropertyLicensed = True
+  IsDeprecated = False
+  IsInternal = False
+  IsNamePart = False
+
+Array Index: 155
+Property ID: 1833
+Numeric ID: 1833
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.PropertyDefinition
+  Name = Product (sub-identifier 3): Description
+  IsReadOnly = True
+  IsIndexed = False
+  Type = MultilangString
+  MaxIndex = 0
+  IsPropertyLicensed = True
+  IsDeprecated = False
+  IsInternal = False
+  IsNamePart = False
+
+Array Index: 156
+Property ID: 1834
+Numeric ID: 1834
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.PropertyDefinition
+  Name = Product (sub-identifier 4): Description
+  IsReadOnly = True
+  IsIndexed = False
+  Type = MultilangString
+  MaxIndex = 0
+  IsPropertyLicensed = True
+  IsDeprecated = False
+  IsInternal = False
+  IsNamePart = False
+
+Array Index: 157
+Property ID: 1835
+Numeric ID: 1835
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.PropertyDefinition
+  Name = Product (sub-identifier 5): Description
+  IsReadOnly = True
+  IsIndexed = False
+  Type = MultilangString
+  MaxIndex = 0
+  IsPropertyLicensed = True
+  IsDeprecated = False
+  IsInternal = False
+  IsNamePart = False
+
+Array Index: 158
+Property ID: 1836
+Numeric ID: 1836
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.PropertyDefinition
+  Name = Product (sub-identifier 6): Description
+  IsReadOnly = True
+  IsIndexed = False
+  Type = MultilangString
+  MaxIndex = 0
+  IsPropertyLicensed = True
+  IsDeprecated = False
+  IsInternal = False
+  IsNamePart = False
+
+Array Index: 159
+Property ID: 1837
+Numeric ID: 1837
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.PropertyDefinition
+  Name = Product (sub-identifier 7): Description
+  IsReadOnly = True
+  IsIndexed = False
+  Type = MultilangString
+  MaxIndex = 0
+  IsPropertyLicensed = True
+  IsDeprecated = False
+  IsInternal = False
+  IsNamePart = False
+
+Array Index: 160
+Property ID: 1838
+Numeric ID: 1838
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.PropertyDefinition
+  Name = Product (sub-identifier 8): Description
+  IsReadOnly = True
+  IsIndexed = False
+  Type = MultilangString
+  MaxIndex = 0
+  IsPropertyLicensed = True
+  IsDeprecated = False
+  IsInternal = False
+  IsNamePart = False
+
+Array Index: 161
+Property ID: 1839
+Numeric ID: 1839
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.PropertyDefinition
+  Name = Product (sub-identifier 9): Description
+  IsReadOnly = True
+  IsIndexed = False
+  Type = MultilangString
+  MaxIndex = 0
+  IsPropertyLicensed = True
+  IsDeprecated = False
+  IsInternal = False
+  IsNamePart = False
+
+Array Index: 162
+Property ID: 1840
+Numeric ID: 1840
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.PropertyDefinition
+  Name = Product with preceding sign
+  IsReadOnly = True
+  IsIndexed = False
+  Type = String
+  MaxIndex = 0
+  IsPropertyLicensed = True
+  IsDeprecated = False
+  IsInternal = False
+  IsNamePart = False
+
+Array Index: 163
+Property ID: 1850
+Numeric ID: 1850
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.PropertyDefinition
+  Name = Product: Description
+  IsReadOnly = True
+  IsIndexed = False
+  Type = MultilangString
+  MaxIndex = 0
+  IsPropertyLicensed = True
+  IsDeprecated = False
+  IsInternal = False
+  IsNamePart = False
+
+Array Index: 164
+Property ID: 2000
+Numeric ID: 2000
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.PropertyDefinition
+  Name = Object identification
+  IsReadOnly = True
+  IsIndexed = False
+  Type = String
+  MaxIndex = 0
+  IsPropertyLicensed = True
+  IsDeprecated = False
+  IsInternal = False
+  IsNamePart = False
+
+Array Index: 165
+Property ID: 2001
+Numeric ID: 2001
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.PropertyDefinition
+  Name = Internal: Projekt-Zusatzfeld
+  IsReadOnly = False
+  IsIndexed = True
+  Type = String
+  MaxIndex = 10
+  IsPropertyLicensed = True
+  IsDeprecated = False
+  IsInternal = True
+  IsNamePart = False
+
+Array Index: 166
+Property ID: 2002
+Numeric ID: 2002
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.PropertyDefinition
+  Name = Internal: Last modification time (automatic)
+  IsReadOnly = False
+  IsIndexed = False
+  Type = String
+  MaxIndex = 0
+  IsPropertyLicensed = True
+  IsDeprecated = False
+  IsInternal = True
+  IsNamePart = False
+
+Array Index: 167
+Property ID: 3010
+Numeric ID: 3010
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.PropertyDefinition
+  Name = Last editor: ID
+  IsReadOnly = True
+  IsIndexed = False
+  Type = String
+  MaxIndex = 0
+  IsPropertyLicensed = True
+  IsDeprecated = False
+  IsInternal = False
+  IsNamePart = False
+
+Array Index: 168
+Property ID: 3011
+Numeric ID: 3011
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.PropertyDefinition
+  Name = Last editor: Name
+  IsReadOnly = True
+  IsIndexed = False
+  Type = String
+  MaxIndex = 0
+  IsPropertyLicensed = True
+  IsDeprecated = False
+  IsInternal = False
+  IsNamePart = False
+
+Array Index: 169
+Property ID: 3012
+Numeric ID: 3012
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.PropertyDefinition
+  Name = Last editor: Phone
+  IsReadOnly = True
+  IsIndexed = False
+  Type = String
+  MaxIndex = 0
+  IsPropertyLicensed = True
+  IsDeprecated = False
+  IsInternal = False
+  IsNamePart = False
+
+Array Index: 170
+Property ID: 3013
+Numeric ID: 3013
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.PropertyDefinition
+  Name = Last editor: E-mail
+  IsReadOnly = True
+  IsIndexed = False
+  Type = String
+  MaxIndex = 0
+  IsPropertyLicensed = True
+  IsDeprecated = False
+  IsInternal = False
+  IsNamePart = False
+
+Array Index: 171
+Property ID: 3014
+Numeric ID: 3014
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.PropertyDefinition
+  Name = Change protection
+  IsReadOnly = True
+  IsIndexed = False
+  Type = Bool
+  MaxIndex = 0
+  IsPropertyLicensed = True
+  IsDeprecated = False
+  IsInternal = False
+  IsNamePart = False
+
+Array Index: 172
+Property ID: 3015
+Numeric ID: 3015
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.PropertyDefinition
+  Name = Change protection (hierarchical)
+  IsReadOnly = True
+  IsIndexed = False
+  Type = Bool
+  MaxIndex = 0
+  IsPropertyLicensed = True
+  IsDeprecated = False
+  IsInternal = False
+  IsNamePart = False
+
+Array Index: 173
+Property ID: 10152
+Numeric ID: 10152
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.PropertyDefinition
+  Name = Revision marker (from property comparison)
+  IsReadOnly = False
+  IsIndexed = False
+  Type = String
+  MaxIndex = 0
+  IsPropertyLicensed = True
+  IsDeprecated = False
+  IsInternal = False
+  IsNamePart = False
+
+Array Index: 174
+Property ID: 10153
+Numeric ID: 10153
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.PropertyDefinition
+  Name = Revision change marker (from property comparison)
+  IsReadOnly = False
+  IsIndexed = False
+  Type = String
+  MaxIndex = 0
+  IsPropertyLicensed = True
+  IsDeprecated = False
+  IsInternal = False
+  IsNamePart = False
+
+Array Index: 175
+Property ID: 10170
+Numeric ID: 10170
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.PropertyDefinition
+  Name = Internal: Revision change marker (project comparison and project logging)
+  IsReadOnly = False
+  IsIndexed = False
+  Type = Long
+  MaxIndex = 0
+  IsPropertyLicensed = True
+  IsDeprecated = False
+  IsInternal = True
+  IsNamePart = False
+
+Array Index: 176
+Property ID: 10185
+Numeric ID: 10185
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.PropertyDefinition
+  Name = License number of dongle
+  IsReadOnly = True
+  IsIndexed = False
+  Type = String
+  MaxIndex = 0
+  IsPropertyLicensed = True
+  IsDeprecated = False
+  IsInternal = False
+  IsNamePart = False
+
+Array Index: 177
+Property ID: 10190
+Numeric ID: 10190
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.PropertyDefinition
+  Name = User code (change tracking)
+  IsReadOnly = False
+  IsIndexed = True
+  Type = String
+  MaxIndex = 1000
+  IsPropertyLicensed = True
+  IsDeprecated = False
+  IsInternal = False
+  IsNamePart = False
+
+Array Index: 178
+Property ID: 10191
+Numeric ID: 10191
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.PropertyDefinition
+  Name = User name (change tracking)
+  IsReadOnly = False
+  IsIndexed = True
+  Type = String
+  MaxIndex = 1000
+  IsPropertyLicensed = True
+  IsDeprecated = False
+  IsInternal = False
+  IsNamePart = False
+
+Array Index: 179
+Property ID: 10192
+Numeric ID: 10192
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.PropertyDefinition
+  Name = User: Phone number (change tracking)
+  IsReadOnly = False
+  IsIndexed = True
+  Type = String
+  MaxIndex = 1000
+  IsPropertyLicensed = True
+  IsDeprecated = False
+  IsInternal = False
+  IsNamePart = False
+
+Array Index: 180
+Property ID: 10193
+Numeric ID: 10193
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.PropertyDefinition
+  Name = User: E-mail address (change tracking)
+  IsReadOnly = False
+  IsIndexed = True
+  Type = String
+  MaxIndex = 1000
+  IsPropertyLicensed = True
+  IsDeprecated = False
+  IsInternal = False
+  IsNamePart = False
+
+Array Index: 181
+Property ID: 11000
+Numeric ID: 11000
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.PropertyDefinition
+  Name = Page name
+  IsReadOnly = False
+  IsIndexed = False
+  Type = String
+  MaxIndex = 0
+  IsPropertyLicensed = True
+  IsDeprecated = False
+  IsInternal = False
+  IsNamePart = False
+
+Array Index: 182
+Property ID: 11001
+Numeric ID: 11001
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.PropertyDefinition
+  Name = Modification time (automatic)
+  IsReadOnly = True
+  IsIndexed = False
+  Type = String
+  MaxIndex = 0
+  IsPropertyLicensed = True
+  IsDeprecated = False
+  IsInternal = False
+  IsNamePart = False
+
+Array Index: 183
+Property ID: 11002
+Numeric ID: 11002
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.PropertyDefinition
+  Name = Creation time
+  IsReadOnly = True
+  IsIndexed = False
+  Type = String
+  MaxIndex = 0
+  IsPropertyLicensed = True
+  IsDeprecated = False
+  IsInternal = False
+  IsNamePart = False
+
+Array Index: 184
+Property ID: 11003
+Numeric ID: 11003
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.PropertyDefinition
+  Name = Watermark (revision)
+  IsReadOnly = True
+  IsIndexed = False
+  Type = String
+  MaxIndex = 0
+  IsPropertyLicensed = True
+  IsDeprecated = False
+  IsInternal = False
+  IsNamePart = False
+
+Array Index: 185
+Property ID: 11004
+Numeric ID: 11004
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.PropertyDefinition
+  Name = Number of pages per structure
+  IsReadOnly = True
+  IsIndexed = False
+  Type = Long
+  MaxIndex = 0
+  IsPropertyLicensed = True
+  IsDeprecated = False
+  IsInternal = False
+  IsNamePart = False
+
+Array Index: 186
+Property ID: 11005
+Numeric ID: 11005
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.PropertyDefinition
+  Name = At least one object with revision marker (from property comparison)
+  IsReadOnly = False
+  IsIndexed = False
+  Type = Bool
+  MaxIndex = 0
+  IsPropertyLicensed = True
+  IsDeprecated = False
+  IsInternal = False
+  IsNamePart = False
+
+Array Index: 187
+Property ID: 11006
+Numeric ID: 11006
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.PropertyDefinition
+  Name = Automatically generated
+  IsReadOnly = False
+  IsIndexed = False
+  Type = Long
+  MaxIndex = 0
+  IsPropertyLicensed = True
+  IsDeprecated = False
+  IsInternal = False
+  IsNamePart = False
+
+Array Index: 188
+Property ID: 11007
+Numeric ID: 11007
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.PropertyDefinition
+  Name = At least one object or page with revision marker (from property comparison)
+  IsReadOnly = False
+  IsIndexed = False
+  Type = Bool
+  MaxIndex = 0
+  IsPropertyLicensed = True
+  IsDeprecated = False
+  IsInternal = False
+  IsNamePart = False
+
+Array Index: 189
+Property ID: 11008
+Numeric ID: 11008
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.PropertyDefinition
+  Name = Macro: Name
+  IsReadOnly = False
+  IsIndexed = True
+  Type = String
+  MaxIndex = 100
+  IsPropertyLicensed = True
+  IsDeprecated = False
+  IsInternal = False
+  IsNamePart = False
+
+Array Index: 190
+Property ID: 11009
+Numeric ID: 11009
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.PropertyDefinition
+  Name = Page name (full)
+  IsReadOnly = True
+  IsIndexed = False
+  Type = String
+  MaxIndex = 0
+  IsPropertyLicensed = True
+  IsDeprecated = False
+  IsInternal = False
+  IsNamePart = False
+
+Array Index: 191
+Property ID: 11010
+Numeric ID: 11010
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.PropertyDefinition
+  Name = Page name (identifying)
+  IsReadOnly = True
+  IsIndexed = False
+  Type = String
+  MaxIndex = 0
+  IsPropertyLicensed = True
+  IsDeprecated = False
+  IsInternal = False
+  IsNamePart = False
+
+Array Index: 192
+Property ID: 11011
+Numeric ID: 11011
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.PropertyDefinition
+  Name = Page description
+  IsReadOnly = False
+  IsIndexed = False
+  Type = MultilangString
+  MaxIndex = 0
+  IsPropertyLicensed = True
+  IsDeprecated = False
+  IsInternal = False
+  IsNamePart = False
+
+Array Index: 193
+Property ID: 11012
+Numeric ID: 11012
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.PropertyDefinition
+  Name = Page counter
+  IsReadOnly = True
+  IsIndexed = False
+  Type = String
+  MaxIndex = 0
+  IsPropertyLicensed = True
+  IsDeprecated = False
+  IsInternal = False
+  IsNamePart = True
+
+Array Index: 194
+Property ID: 11013
+Numeric ID: 11013
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.PropertyDefinition
+  Name = Page subcounter
+  IsReadOnly = True
+  IsIndexed = False
+  Type = String
+  MaxIndex = 0
+  IsPropertyLicensed = True
+  IsDeprecated = False
+  IsInternal = False
+  IsNamePart = True
+
+Array Index: 195
+Property ID: 11014
+Numeric ID: 11014
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.PropertyDefinition
+  Name = Macro: Description
+  IsReadOnly = False
+  IsIndexed = True
+  Type = MultilangString
+  MaxIndex = 100
+  IsPropertyLicensed = True
+  IsDeprecated = False
+  IsInternal = False
+  IsNamePart = False
+
+Array Index: 196
+Property ID: 11015
+Numeric ID: 11015
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.PropertyDefinition
+  Name = Form name
+  IsReadOnly = False
+  IsIndexed = False
+  Type = String
+  MaxIndex = 0
+  IsPropertyLicensed = True
+  IsDeprecated = False
+  IsInternal = False
+  IsNamePart = False
+
+Array Index: 197
+Property ID: 11016
+Numeric ID: 11016
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.PropertyDefinition
+  Name = Plot frame name
+  IsReadOnly = False
+  IsIndexed = False
+  Type = String
+  MaxIndex = 0
+  IsPropertyLicensed = True
+  IsDeprecated = False
+  IsInternal = False
+  IsNamePart = False
+
+Array Index: 198
+Property ID: 11017
+Numeric ID: 11017
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.PropertyDefinition
+  Name = Page type
+  IsReadOnly = True
+  IsIndexed = False
+  Type = String
+  MaxIndex = 0
+  IsPropertyLicensed = True
+  IsDeprecated = False
+  IsInternal = False
+  IsNamePart = False
+
+Array Index: 199
+Property ID: 11020
+Numeric ID: 11020
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.PropertyDefinition
+  Name = Creator
+  IsReadOnly = False
+  IsIndexed = False
+  Type = String
+  MaxIndex = 0
+  IsPropertyLicensed = True
+  IsDeprecated = False
+  IsInternal = False
+  IsNamePart = False
+
+Array Index: 200
+Property ID: 11021
+Numeric ID: 11021
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.PropertyDefinition
+  Name = Creation date
+  IsReadOnly = False
+  IsIndexed = False
+  Type = Time
+  MaxIndex = 0
+  IsPropertyLicensed = True
+  IsDeprecated = False
+  IsInternal = False
+  IsNamePart = False
+
+Array Index: 201
+Property ID: 11022
+Numeric ID: 11022
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.PropertyDefinition
+  Name = Last editor: Sign-in name
+  IsReadOnly = True
+  IsIndexed = False
+  Type = String
+  MaxIndex = 0
+  IsPropertyLicensed = True
+  IsDeprecated = False
+  IsInternal = False
+  IsNamePart = False
+
+Array Index: 202
+Property ID: 11023
+Numeric ID: 11023
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.PropertyDefinition
+  Name = Modification date (manual)
+  IsReadOnly = False
+  IsIndexed = False
+  Type = Time
+  MaxIndex = 0
+  IsPropertyLicensed = True
+  IsDeprecated = False
+  IsInternal = False
+  IsNamePart = False
+
+Array Index: 203
+Property ID: 11024
+Numeric ID: 11024
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.PropertyDefinition
+  Name = Modification date (automatic)
+  IsReadOnly = False
+  IsIndexed = False
+  Type = Time
+  MaxIndex = 0
+  IsPropertyLicensed = True
+  IsDeprecated = False
+  IsInternal = False
+  IsNamePart = False
+
+Array Index: 204
+Property ID: 11029
+Numeric ID: 11029
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.PropertyDefinition
+  Name = Page type (ID)
+  IsReadOnly = True
+  IsIndexed = False
+  Type = Long
+  MaxIndex = 0
+  IsPropertyLicensed = True
+  IsDeprecated = False
+  IsInternal = False
+  IsNamePart = False
+
+Array Index: 205
+Property ID: 11030
+Numeric ID: 11030
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.PropertyDefinition
+  Name = Drawing number
+  IsReadOnly = False
+  IsIndexed = False
+  Type = MultilangString
+  MaxIndex = 0
+  IsPropertyLicensed = True
+  IsDeprecated = False
+  IsInternal = False
+  IsNamePart = False
+
+Array Index: 206
+Property ID: 11031
+Numeric ID: 11031
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.PropertyDefinition
+  Name = Suppl. field: Page
+  IsReadOnly = False
+  IsIndexed = False
+  Type = MultilangString
+  MaxIndex = 0
+  IsPropertyLicensed = True
+  IsDeprecated = False
+  IsInternal = False
+  IsNamePart = False
+
+Array Index: 207
+Property ID: 11032
+Numeric ID: 11032
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.PropertyDefinition
+  Name = Suppl. field: Group
+  IsReadOnly = False
+  IsIndexed = False
+  Type = MultilangString
+  MaxIndex = 0
+  IsPropertyLicensed = True
+  IsDeprecated = False
+  IsInternal = False
+  IsNamePart = False
+
+Array Index: 208
+Property ID: 11033
+Numeric ID: 11033
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.PropertyDefinition
+  Name = Suppl. field: Sheet no.
+  IsReadOnly = False
+  IsIndexed = False
+  Type = String
+  MaxIndex = 0
+  IsPropertyLicensed = True
+  IsDeprecated = False
+  IsInternal = False
+  IsNamePart = False
+
+Array Index: 209
+Property ID: 11034
+Numeric ID: 11034
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.PropertyDefinition
+  Name = Macro: Source / reference
+  IsReadOnly = False
+  IsIndexed = False
+  Type = String
+  MaxIndex = 0
+  IsPropertyLicensed = True
+  IsDeprecated = False
+  IsInternal = False
+  IsNamePart = False
+
+Array Index: 210
+Property ID: 11035
+Numeric ID: 11035
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.PropertyDefinition
+  Name = Keep parts at placement
+  IsReadOnly = False
+  IsIndexed = False
+  Type = Bool
+  MaxIndex = 0
+  IsPropertyLicensed = True
+  IsDeprecated = False
+  IsInternal = False
+  IsNamePart = False
+
+Array Index: 211
+Property ID: 11036
+Numeric ID: 11036
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.PropertyDefinition
+  Name = Object identifier
+  IsReadOnly = True
+  IsIndexed = False
+  Type = String
+  MaxIndex = 0
+  IsPropertyLicensed = True
+  IsDeprecated = False
+  IsInternal = False
+  IsNamePart = True
+
+Array Index: 212
+Property ID: 11037
+Numeric ID: 11037
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.PropertyDefinition
+  Name = Trade
+  IsReadOnly = False
+  IsIndexed = False
+  Type = Long
+  MaxIndex = 0
+  IsPropertyLicensed = True
+  IsDeprecated = False
+  IsInternal = False
+  IsNamePart = False
+
+Array Index: 213
+Property ID: 11038
+Numeric ID: 11038
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.PropertyDefinition
+  Name = Structure identifier with separators stored in the object identifier
+  IsReadOnly = True
+  IsIndexed = False
+  Type = String
+  MaxIndex = 0
+  IsPropertyLicensed = True
+  IsDeprecated = False
+  IsInternal = False
+  IsNamePart = False
+
+Array Index: 214
+Property ID: 11039
+Numeric ID: 11039
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.PropertyDefinition
+  Name = Part of the structure identifier without separators stored in the object identifier
+  IsReadOnly = True
+  IsIndexed = True
+  Type = String
+  MaxIndex = 10
+  IsPropertyLicensed = True
+  IsDeprecated = False
+  IsInternal = False
+  IsNamePart = False
+
+Array Index: 215
+Property ID: 11040
+Numeric ID: 11040
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.PropertyDefinition
+  Name = Next page
+  IsReadOnly = True
+  IsIndexed = False
+  Type = String
+  MaxIndex = 0
+  IsPropertyLicensed = True
+  IsDeprecated = False
+  IsInternal = False
+  IsNamePart = False
+
+Array Index: 216
+Property ID: 11041
+Numeric ID: 11041
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.PropertyDefinition
+  Name = Previous page
+  IsReadOnly = True
+  IsIndexed = False
+  Type = String
+  MaxIndex = 0
+  IsPropertyLicensed = True
+  IsDeprecated = False
+  IsInternal = False
+  IsNamePart = False
+
+Array Index: 217
+Property ID: 11042
+Numeric ID: 11042
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.PropertyDefinition
+  Name = Page number
+  IsReadOnly = True
+  IsIndexed = False
+  Type = String
+  MaxIndex = 0
+  IsPropertyLicensed = True
+  IsDeprecated = False
+  IsInternal = False
+  IsNamePart = False
+
+Array Index: 218
+Property ID: 11043
+Numeric ID: 11043
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.PropertyDefinition
+  Name = Highest page number per structure
+  IsReadOnly = True
+  IsIndexed = False
+  Type = String
+  MaxIndex = 0
+  IsPropertyLicensed = True
+  IsDeprecated = False
+  IsInternal = False
+  IsNamePart = False
+
+Array Index: 219
+Property ID: 11044
+Numeric ID: 11044
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.PropertyDefinition
+  Name = Scale (ratio)
+  IsReadOnly = True
+  IsIndexed = False
+  Type = String
+  MaxIndex = 0
+  IsPropertyLicensed = True
+  IsDeprecated = False
+  IsInternal = False
+  IsNamePart = False
+
+Array Index: 220
+Property ID: 11045
+Numeric ID: 11045
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.PropertyDefinition
+  Name = Contains results in the search results list
+  IsReadOnly = True
+  IsIndexed = False
+  Type = Bool
+  MaxIndex = 0
+  IsPropertyLicensed = True
+  IsDeprecated = False
+  IsInternal = False
+  IsNamePart = False
+
+Array Index: 221
+Property ID: 11046
+Numeric ID: 11046
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.PropertyDefinition
+  Name = Internal: Top schematic position
+  IsReadOnly = False
+  IsIndexed = False
+  Type = Point
+  MaxIndex = 0
+  IsPropertyLicensed = True
+  IsDeprecated = False
+  IsInternal = True
+  IsNamePart = False
+
+Array Index: 222
+Property ID: 11048
+Numeric ID: 11048
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.PropertyDefinition
+  Name = Scale
+  IsReadOnly = False
+  IsIndexed = False
+  Type = Double
+  MaxIndex = 0
+  IsPropertyLicensed = True
+  IsDeprecated = False
+  IsInternal = False
+  IsNamePart = False
+
+Array Index: 223
+Property ID: 11049
+Numeric ID: 11049
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.PropertyDefinition
+  Name = Frozen report page
+  IsReadOnly = True
+  IsIndexed = False
+  Type = Bool
+  MaxIndex = 0
+  IsPropertyLicensed = True
+  IsDeprecated = False
+  IsInternal = False
+  IsNamePart = False
+
+Array Index: 224
+Property ID: 11050
+Numeric ID: 11050
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.PropertyDefinition
+  Name = Automatic page modified
+  IsReadOnly = False
+  IsIndexed = False
+  Type = Bool
+  MaxIndex = 0
+  IsPropertyLicensed = True
+  IsDeprecated = False
+  IsInternal = False
+  IsNamePart = False
+
+Array Index: 225
+Property ID: 11051
+Numeric ID: 11051
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.PropertyDefinition
+  Name = Grid
+  IsReadOnly = False
+  IsIndexed = False
+  Type = Coord
+  MaxIndex = 0
+  IsPropertyLicensed = True
+  IsDeprecated = False
+  IsInternal = False
+  IsNamePart = False
+
+Array Index: 226
+Property ID: 11056
+Numeric ID: 11056
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.PropertyDefinition
+  Name = Macro: Source project
+  IsReadOnly = False
+  IsIndexed = False
+  Type = String
+  MaxIndex = 0
+  IsPropertyLicensed = True
+  IsDeprecated = False
+  IsInternal = False
+  IsNamePart = False
+
+Array Index: 227
+Property ID: 11057
+Numeric ID: 11057
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.PropertyDefinition
+  Name = Macro: Description
+  IsReadOnly = False
+  IsIndexed = False
+  Type = MultilangString
+  MaxIndex = 0
+  IsPropertyLicensed = True
+  IsDeprecated = False
+  IsInternal = False
+  IsNamePart = False
+
+Array Index: 228
+Property ID: 11058
+Numeric ID: 11058
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.PropertyDefinition
+  Name = External document
+  IsReadOnly = False
+  IsIndexed = False
+  Type = String
+  MaxIndex = 0
+  IsPropertyLicensed = True
+  IsDeprecated = False
+  IsInternal = False
+  IsNamePart = False
+
+Array Index: 229
+Property ID: 11059
+Numeric ID: 11059
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.PropertyDefinition
+  Name = Special remarks of creator
+  IsReadOnly = False
+  IsIndexed = False
+  Type = MultilangString
+  MaxIndex = 0
+  IsPropertyLicensed = True
+  IsDeprecated = False
+  IsInternal = False
+  IsNamePart = False
+
+Array Index: 230
+Property ID: 11060
+Numeric ID: 11060
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.PropertyDefinition
+  Name = Change of standard: Do not rotate and flip
+  IsReadOnly = False
+  IsIndexed = False
+  Type = Bool
+  MaxIndex = 0
+  IsPropertyLicensed = True
+  IsDeprecated = False
+  IsInternal = False
+  IsNamePart = False
+
+Array Index: 231
+Property ID: 11062
+Numeric ID: 11062
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.PropertyDefinition
+  Name = Number of pages per property
+  IsReadOnly = False
+  IsIndexed = False
+  Type = Long
+  MaxIndex = 0
+  IsPropertyLicensed = True
+  IsDeprecated = False
+  IsInternal = False
+  IsNamePart = False
+
+Array Index: 232
+Property ID: 11063
+Numeric ID: 11063
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.PropertyDefinition
+  Name = Page names per property
+  IsReadOnly = False
+  IsIndexed = False
+  Type = String
+  MaxIndex = 0
+  IsPropertyLicensed = True
+  IsDeprecated = False
+  IsInternal = False
+  IsNamePart = False
+
+Array Index: 233
+Property ID: 11064
+Numeric ID: 11064
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.PropertyDefinition
+  Name = Page counter per property
+  IsReadOnly = False
+  IsIndexed = False
+  Type = Long
+  MaxIndex = 0
+  IsPropertyLicensed = True
+  IsDeprecated = False
+  IsInternal = False
+  IsNamePart = False
+
+Array Index: 234
+Property ID: 11066
+Numeric ID: 11066
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.PropertyDefinition
+  Name = Source
+  IsReadOnly = False
+  IsIndexed = False
+  Type = String
+  MaxIndex = 0
+  IsPropertyLicensed = True
+  IsDeprecated = False
+  IsInternal = False
+  IsNamePart = False
+
+Array Index: 235
+Property ID: 11067
+Numeric ID: 11067
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.PropertyDefinition
+  Name = Report: Source project
+  IsReadOnly = False
+  IsIndexed = False
+  Type = String
+  MaxIndex = 0
+  IsPropertyLicensed = True
+  IsDeprecated = False
+  IsInternal = False
+  IsNamePart = False
+
+Array Index: 236
+Property ID: 11070
+Numeric ID: 11070
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.PropertyDefinition
+  Name = Revision created by (change tracking)
+  IsReadOnly = False
+  IsIndexed = True
+  Type = String
+  MaxIndex = 1000
+  IsPropertyLicensed = True
+  IsDeprecated = False
+  IsInternal = False
+  IsNamePart = False
+
+Array Index: 237
+Property ID: 11071
+Numeric ID: 11071
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.PropertyDefinition
+  Name = Revision index (change tracking)
+  IsReadOnly = False
+  IsIndexed = True
+  Type = String
+  MaxIndex = 1000
+  IsPropertyLicensed = True
+  IsDeprecated = False
+  IsInternal = False
+  IsNamePart = False
+
+Array Index: 238
+Property ID: 11072
+Numeric ID: 11072
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.PropertyDefinition
+  Name = Revision description (change tracking)
+  IsReadOnly = False
+  IsIndexed = True
+  Type = MultilangString
+  MaxIndex = 1000
+  IsPropertyLicensed = True
+  IsDeprecated = False
+  IsInternal = False
+  IsNamePart = False
+
+Array Index: 239
+Property ID: 11073
+Numeric ID: 11073
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.PropertyDefinition
+  Name = Reason for revision change (change tracking)
+  IsReadOnly = False
+  IsIndexed = True
+  Type = MultilangString
+  MaxIndex = 1000
+  IsPropertyLicensed = True
+  IsDeprecated = False
+  IsInternal = False
+  IsNamePart = False
+
+Array Index: 240
+Property ID: 11074
+Numeric ID: 11074
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.PropertyDefinition
+  Name = Revision date (change tracking)
+  IsReadOnly = False
+  IsIndexed = True
+  Type = Time
+  MaxIndex = 1000
+  IsPropertyLicensed = True
+  IsDeprecated = False
+  IsInternal = False
+  IsNamePart = False
+
+Array Index: 241
+Property ID: 11075
+Numeric ID: 11075
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.PropertyDefinition
+  Name = Associated project revision (change tracking)
+  IsReadOnly = False
+  IsIndexed = True
+  Type = String
+  MaxIndex = 1000
+  IsPropertyLicensed = True
+  IsDeprecated = False
+  IsInternal = False
+  IsNamePart = False
+
+Array Index: 242
+Property ID: 11076
+Numeric ID: 11076
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.PropertyDefinition
+  Name = Page in draft mode
+  IsReadOnly = False
+  IsIndexed = False
+  Type = Bool
+  MaxIndex = 0
+  IsPropertyLicensed = True
+  IsDeprecated = False
+  IsInternal = False
+  IsNamePart = False
+
+Array Index: 243
+Property ID: 11077
+Numeric ID: 11077
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.PropertyDefinition
+  Name = Associated revision name (change tracking)
+  IsReadOnly = True
+  IsIndexed = True
+  Type = String
+  MaxIndex = 1000
+  IsPropertyLicensed = True
+  IsDeprecated = False
+  IsInternal = False
+  IsNamePart = False
+
+Array Index: 244
+Property ID: 11078
+Numeric ID: 11078
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.PropertyDefinition
+  Name = Revision time (change tracking)
+  IsReadOnly = True
+  IsIndexed = True
+  Type = String
+  MaxIndex = 1000
+  IsPropertyLicensed = True
+  IsDeprecated = False
+  IsInternal = False
+  IsNamePart = False
+
+Array Index: 245
+Property ID: 11079
+Numeric ID: 11079
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.PropertyDefinition
+  Name = Defined working section (from change tracking)
+  IsReadOnly = False
+  IsIndexed = True
+  Type = MultilangString
+  MaxIndex = 1000
+  IsPropertyLicensed = True
+  IsDeprecated = False
+  IsInternal = False
+  IsNamePart = False
+
+Array Index: 246
+Property ID: 11080
+Numeric ID: 11080
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.PropertyDefinition
+  Name = Approved by
+  IsReadOnly = False
+  IsIndexed = False
+  Type = String
+  MaxIndex = 0
+  IsPropertyLicensed = True
+  IsDeprecated = False
+  IsInternal = False
+  IsNamePart = False
+
+Array Index: 247
+Property ID: 11081
+Numeric ID: 11081
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.PropertyDefinition
+  Name = Approved date
+  IsReadOnly = False
+  IsIndexed = False
+  Type = Time
+  MaxIndex = 0
+  IsPropertyLicensed = True
+  IsDeprecated = False
+  IsInternal = False
+  IsNamePart = False
+
+Array Index: 248
+Property ID: 11082
+Numeric ID: 11082
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.PropertyDefinition
+  Name = Checked by
+  IsReadOnly = False
+  IsIndexed = False
+  Type = String
+  MaxIndex = 0
+  IsPropertyLicensed = True
+  IsDeprecated = False
+  IsInternal = False
+  IsNamePart = False
+
+Array Index: 249
+Property ID: 11083
+Numeric ID: 11083
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.PropertyDefinition
+  Name = Checked date
+  IsReadOnly = False
+  IsIndexed = False
+  Type = Time
+  MaxIndex = 0
+  IsPropertyLicensed = True
+  IsDeprecated = False
+  IsInternal = False
+  IsNamePart = False
+
+Array Index: 250
+Property ID: 11084
+Numeric ID: 11084
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.PropertyDefinition
+  Name = Origin
+  IsReadOnly = False
+  IsIndexed = False
+  Type = String
+  MaxIndex = 0
+  IsPropertyLicensed = True
+  IsDeprecated = False
+  IsInternal = False
+  IsNamePart = False
+
+Array Index: 251
+Property ID: 11085
+Numeric ID: 11085
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.PropertyDefinition
+  Name = Replacement of
+  IsReadOnly = False
+  IsIndexed = False
+  Type = String
+  MaxIndex = 0
+  IsPropertyLicensed = True
+  IsDeprecated = False
+  IsInternal = False
+  IsNamePart = False
+
+Array Index: 252
+Property ID: 11086
+Numeric ID: 11086
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.PropertyDefinition
+  Name = Replaced by
+  IsReadOnly = False
+  IsIndexed = False
+  Type = String
+  MaxIndex = 0
+  IsPropertyLicensed = True
+  IsDeprecated = False
+  IsInternal = False
+  IsNamePart = False
+
+Array Index: 253
+Property ID: 11087
+Numeric ID: 11087
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.PropertyDefinition
+  Name = Revision: Approved by (change tracking)
+  IsReadOnly = False
+  IsIndexed = True
+  Type = String
+  MaxIndex = 1000
+  IsPropertyLicensed = True
+  IsDeprecated = False
+  IsInternal = False
+  IsNamePart = False
+
+Array Index: 254
+Property ID: 11088
+Numeric ID: 11088
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.PropertyDefinition
+  Name = Revision: Approved date (change tracking)
+  IsReadOnly = False
+  IsIndexed = True
+  Type = Time
+  MaxIndex = 1000
+  IsPropertyLicensed = True
+  IsDeprecated = False
+  IsInternal = False
+  IsNamePart = False
+
+Array Index: 255
+Property ID: 11090
+Numeric ID: 11090
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.PropertyDefinition
+  Name = Block property
+  IsReadOnly = True
+  IsIndexed = True
+  Type = String
+  MaxIndex = 100
+  IsPropertyLicensed = True
+  IsDeprecated = False
+  IsInternal = False
+  IsNamePart = False
+
+Array Index: 256
+Property ID: 11091
+Numeric ID: 11091
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.PropertyDefinition
+  Name = Block property: Format
+  IsReadOnly = False
+  IsIndexed = True
+  Type = String
+  MaxIndex = 100
+  IsPropertyLicensed = True
+  IsDeprecated = False
+  IsInternal = False
+  IsNamePart = False
+
+Array Index: 257
+Property ID: 11901
+Numeric ID: 11901
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.PropertyDefinition
+  Name = Supplementary field
+  IsReadOnly = False
+  IsIndexed = True
+  Type = MultilangString
+  MaxIndex = 1000
+  IsPropertyLicensed = True
+  IsDeprecated = False
+  IsInternal = False
+  IsNamePart = False
+
+Array Index: 258
+Property ID: 11910
+Numeric ID: 11910
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.PropertyDefinition
+  Name = Macro: Name
+  IsReadOnly = False
+  IsIndexed = False
+  Type = String
+  MaxIndex = 0
+  IsPropertyLicensed = True
+  IsDeprecated = False
+  IsInternal = False
+  IsNamePart = False
+
+Array Index: 259
+Property ID: 11911
+Numeric ID: 11911
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.PropertyDefinition
+  Name = Macro: Version
+  IsReadOnly = False
+  IsIndexed = False
+  Type = String
+  MaxIndex = 0
+  IsPropertyLicensed = True
+  IsDeprecated = False
+  IsInternal = False
+  IsNamePart = False
+
+Array Index: 260
+Property ID: 12025
+Numeric ID: 12025
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.PropertyDefinition
+  Name = Start value (column)
+  IsReadOnly = False
+  IsIndexed = False
+  Type = Long
+  MaxIndex = 0
+  IsPropertyLicensed = True
+  IsDeprecated = False
+  IsInternal = False
+  IsNamePart = False
+
+Array Index: 261
+Property ID: 12026
+Numeric ID: 12026
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.PropertyDefinition
+  Name = Start value (row)
+  IsReadOnly = False
+  IsIndexed = False
+  Type = Long
+  MaxIndex = 0
+  IsPropertyLicensed = True
+  IsDeprecated = False
+  IsInternal = False
+  IsNamePart = False
+
+Array Index: 262
+Property ID: 12027
+Numeric ID: 12027
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.PropertyDefinition
+  Name = String for column designation
+  IsReadOnly = False
+  IsIndexed = True
+  Type = String
+  MaxIndex = 1000
+  IsPropertyLicensed = True
+  IsDeprecated = False
+  IsInternal = False
+  IsNamePart = False
+
+Array Index: 263
+Property ID: 12028
+Numeric ID: 12028
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.PropertyDefinition
+  Name = String for row designation
+  IsReadOnly = False
+  IsIndexed = True
+  Type = String
+  MaxIndex = 1000
+  IsPropertyLicensed = True
+  IsDeprecated = False
+  IsInternal = False
+  IsNamePart = False
+
+Array Index: 264
+Property ID: 12029
+Numeric ID: 12029
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.PropertyDefinition
+  Name = Number of characters for column / row
+  IsReadOnly = False
+  IsIndexed = False
+  Type = Long
+  MaxIndex = 0
+  IsPropertyLicensed = True
+  IsDeprecated = False
+  IsInternal = False
+  IsNamePart = False
+
+Array Index: 265
+Property ID: 12059
+Numeric ID: 12059
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.PropertyDefinition
+  Name = Contact image margin (on component)
+  IsReadOnly = False
+  IsIndexed = False
+  Type = Coord
+  MaxIndex = 0
+  IsPropertyLicensed = True
+  IsDeprecated = False
+  IsInternal = False
+  IsNamePart = False
+
+Array Index: 266
+Property ID: 12060
+Numeric ID: 12060
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.PropertyDefinition
+  Name = Contact image margin (in path)
+  IsReadOnly = False
+  IsIndexed = False
+  Type = Coord
+  MaxIndex = 0
+  IsPropertyLicensed = True
+  IsDeprecated = False
+  IsInternal = False
+  IsNamePart = False
+
+Array Index: 267
+Property ID: 12061
+Numeric ID: 12061
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.PropertyDefinition
+  Name = Contact image offset
+  IsReadOnly = False
+  IsIndexed = False
+  Type = Coord
+  MaxIndex = 0
+  IsPropertyLicensed = True
+  IsDeprecated = False
+  IsInternal = False
+  IsNamePart = False
+
+Array Index: 268
+Property ID: 12062
+Numeric ID: 12062
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.PropertyDefinition
+  Name = Property arrangement: Automatic Y coordinate (path)
+  IsReadOnly = False
+  IsIndexed = False
+  Type = Coord
+  MaxIndex = 0
+  IsPropertyLicensed = True
+  IsDeprecated = False
+  IsInternal = False
+  IsNamePart = False
+
+Array Index: 269
+Property ID: 12063
+Numeric ID: 12063
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.PropertyDefinition
+  Name = Property arrangement: Automatic X coordinate (path)
+  IsReadOnly = False
+  IsIndexed = False
+  Type = Coord
+  MaxIndex = 0
+  IsPropertyLicensed = True
+  IsDeprecated = False
+  IsInternal = False
+  IsNamePart = False
+
+Array Index: 270
+Property ID: 19030
+Numeric ID: 19030
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.PropertyDefinition
+  Name = Revision marker (change tracking)
+  IsReadOnly = False
+  IsIndexed = False
+  Type = String
+  MaxIndex = 0
+  IsPropertyLicensed = True
+  IsDeprecated = False
+  IsInternal = False
+  IsNamePart = False
+
+Array Index: 271
+Property ID: 19031
+Numeric ID: 19031
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.PropertyDefinition
+  Name = Revision marker format (change tracking)
+  IsReadOnly = False
+  IsIndexed = False
+  Type = String
+  MaxIndex = 0
+  IsPropertyLicensed = True
+  IsDeprecated = False
+  IsInternal = False
+  IsNamePart = False
+
+Array Index: 272
+Property ID: 19032
+Numeric ID: 19032
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.PropertyDefinition
+  Name = Modification date (change tracking)
+  IsReadOnly = False
+  IsIndexed = False
+  Type = Time
+  MaxIndex = 0
+  IsPropertyLicensed = True
+  IsDeprecated = False
+  IsInternal = False
+  IsNamePart = False
+
+Array Index: 273
+Property ID: 19033
+Numeric ID: 19033
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.PropertyDefinition
+  Name = Creator (change tracking)
+  IsReadOnly = False
+  IsIndexed = False
+  Type = String
+  MaxIndex = 0
+  IsPropertyLicensed = True
+  IsDeprecated = False
+  IsInternal = False
+  IsNamePart = False
+
+Array Index: 274
+Property ID: 19034
+Numeric ID: 19034
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.PropertyDefinition
+  Name = Modification time (change tracking)
+  IsReadOnly = True
+  IsIndexed = False
+  Type = String
+  MaxIndex = 0
+  IsPropertyLicensed = True
+  IsDeprecated = False
+  IsInternal = False
+  IsNamePart = False
+
+Array Index: 275
+Property ID: 23006
+Numeric ID: 23006
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.PropertyDefinition
+  Name = Macro: Inserted by
+  IsReadOnly = False
+  IsIndexed = False
+  Type = String
+  MaxIndex = 0
+  IsPropertyLicensed = True
+  IsDeprecated = False
+  IsInternal = False
+  IsNamePart = False
+
+Array Index: 276
+Property ID: 23018
+Numeric ID: 23018
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.PropertyDefinition
+  Name = Macro: Eplan version
+  IsReadOnly = False
+  IsIndexed = False
+  Type = String
+  MaxIndex = 0
+  IsPropertyLicensed = True
+  IsDeprecated = False
+  IsInternal = False
+  IsNamePart = False
+
+Array Index: 277
+Property ID: 23019
+Numeric ID: 23019
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.PropertyDefinition
+  Name = Macro: Modification date
+  IsReadOnly = False
+  IsIndexed = False
+  Type = Time
+  MaxIndex = 0
+  IsPropertyLicensed = True
+  IsDeprecated = False
+  IsInternal = False
+  IsNamePart = False
+
+Array Index: 278
+Property ID: 25000
+Numeric ID: 25000
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.PropertyDefinition
+  Name = Trade (Defined working sections)
+  IsReadOnly = True
+  IsIndexed = False
+  Type = Long
+  MaxIndex = 0
+  IsPropertyLicensed = True
+  IsDeprecated = False
+  IsInternal = False
+  IsNamePart = False
+
+Array Index: 279
+Property ID: 25020
+Numeric ID: 25020
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.PropertyDefinition
+  Name = Counter page number
+  IsReadOnly = True
+  IsIndexed = False
+  Type = String
+  MaxIndex = 0
+  IsPropertyLicensed = True
+  IsDeprecated = False
+  IsInternal = False
+  IsNamePart = False
+
+Array Index: 280
+Property ID: 25101
+Numeric ID: 25101
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.PropertyDefinition
+  Name = Subproject number
+  IsReadOnly = False
+  IsIndexed = False
+  Type = String
+  MaxIndex = 0
+  IsPropertyLicensed = True
+  IsDeprecated = False
+  IsInternal = False
+  IsNamePart = False
+
+Array Index: 281
+Property ID: 40101
+Numeric ID: 40101
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.PropertyDefinition
+  Name = User supplementary field 1
+  IsReadOnly = False
+  IsIndexed = False
+  Type = MultilangString
+  MaxIndex = 0
+  IsPropertyLicensed = True
+  IsDeprecated = True
+  IsInternal = False
+  IsNamePart = False
+
+Array Index: 282
+Property ID: 40102
+Numeric ID: 40102
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.PropertyDefinition
+  Name = User supplementary field 2
+  IsReadOnly = False
+  IsIndexed = False
+  Type = MultilangString
+  MaxIndex = 0
+  IsPropertyLicensed = True
+  IsDeprecated = True
+  IsInternal = False
+  IsNamePart = False
+
+Array Index: 283
+Property ID: 40103
+Numeric ID: 40103
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.PropertyDefinition
+  Name = User supplementary field 3
+  IsReadOnly = False
+  IsIndexed = False
+  Type = MultilangString
+  MaxIndex = 0
+  IsPropertyLicensed = True
+  IsDeprecated = True
+  IsInternal = False
+  IsNamePart = False
+
+Array Index: 284
+Property ID: 40104
+Numeric ID: 40104
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.PropertyDefinition
+  Name = User supplementary field 4
+  IsReadOnly = False
+  IsIndexed = False
+  Type = MultilangString
+  MaxIndex = 0
+  IsPropertyLicensed = True
+  IsDeprecated = True
+  IsInternal = False
+  IsNamePart = False
+
+Array Index: 285
+Property ID: 40105
+Numeric ID: 40105
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.PropertyDefinition
+  Name = User supplementary field 5
+  IsReadOnly = False
+  IsIndexed = False
+  Type = MultilangString
+  MaxIndex = 0
+  IsPropertyLicensed = True
+  IsDeprecated = True
+  IsInternal = False
+  IsNamePart = False
+
+Array Index: 286
+Property ID: 40106
+Numeric ID: 40106
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.PropertyDefinition
+  Name = User supplementary field 6
+  IsReadOnly = False
+  IsIndexed = False
+  Type = MultilangString
+  MaxIndex = 0
+  IsPropertyLicensed = True
+  IsDeprecated = True
+  IsInternal = False
+  IsNamePart = False
+
+Array Index: 287
+Property ID: 40107
+Numeric ID: 40107
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.PropertyDefinition
+  Name = User supplementary field 7
+  IsReadOnly = False
+  IsIndexed = False
+  Type = MultilangString
+  MaxIndex = 0
+  IsPropertyLicensed = True
+  IsDeprecated = True
+  IsInternal = False
+  IsNamePart = False
+
+Array Index: 288
+Property ID: 40108
+Numeric ID: 40108
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.PropertyDefinition
+  Name = User supplementary field 8
+  IsReadOnly = False
+  IsIndexed = False
+  Type = MultilangString
+  MaxIndex = 0
+  IsPropertyLicensed = True
+  IsDeprecated = True
+  IsInternal = False
+  IsNamePart = False
+
+Array Index: 289
+Property ID: 40109
+Numeric ID: 40109
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.PropertyDefinition
+  Name = User supplementary field 9
+  IsReadOnly = False
+  IsIndexed = False
+  Type = MultilangString
+  MaxIndex = 0
+  IsPropertyLicensed = True
+  IsDeprecated = True
+  IsInternal = False
+  IsNamePart = False
+
+Array Index: 290
+Property ID: 40110
+Numeric ID: 40110
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.PropertyDefinition
+  Name = User supplementary field 10
+  IsReadOnly = False
+  IsIndexed = False
+  Type = MultilangString
+  MaxIndex = 0
+  IsPropertyLicensed = True
+  IsDeprecated = True
+  IsInternal = False
+  IsNamePart = False
+
+Array Index: 291
+Property ID: 40111
+Numeric ID: 40111
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.PropertyDefinition
+  Name = User supplementary field 11
+  IsReadOnly = False
+  IsIndexed = False
+  Type = MultilangString
+  MaxIndex = 0
+  IsPropertyLicensed = True
+  IsDeprecated = True
+  IsInternal = False
+  IsNamePart = False
+
+Array Index: 292
+Property ID: 40112
+Numeric ID: 40112
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.PropertyDefinition
+  Name = User supplementary field 12
+  IsReadOnly = False
+  IsIndexed = False
+  Type = MultilangString
+  MaxIndex = 0
+  IsPropertyLicensed = True
+  IsDeprecated = True
+  IsInternal = False
+  IsNamePart = False
+
+Array Index: 293
+Property ID: 40113
+Numeric ID: 40113
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.PropertyDefinition
+  Name = User supplementary field 13
+  IsReadOnly = False
+  IsIndexed = False
+  Type = MultilangString
+  MaxIndex = 0
+  IsPropertyLicensed = True
+  IsDeprecated = True
+  IsInternal = False
+  IsNamePart = False
+
+Array Index: 294
+Property ID: 40114
+Numeric ID: 40114
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.PropertyDefinition
+  Name = User supplementary field 14
+  IsReadOnly = False
+  IsIndexed = False
+  Type = MultilangString
+  MaxIndex = 0
+  IsPropertyLicensed = True
+  IsDeprecated = True
+  IsInternal = False
+  IsNamePart = False
+
+Array Index: 295
+Property ID: 40115
+Numeric ID: 40115
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.PropertyDefinition
+  Name = User supplementary field 15
+  IsReadOnly = False
+  IsIndexed = False
+  Type = MultilangString
+  MaxIndex = 0
+  IsPropertyLicensed = True
+  IsDeprecated = True
+  IsInternal = False
+  IsNamePart = False
+
+Array Index: 296
+Property ID: 40116
+Numeric ID: 40116
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.PropertyDefinition
+  Name = User supplementary field 16
+  IsReadOnly = False
+  IsIndexed = False
+  Type = MultilangString
+  MaxIndex = 0
+  IsPropertyLicensed = True
+  IsDeprecated = True
+  IsInternal = False
+  IsNamePart = False
+
+Array Index: 297
+Property ID: 40117
+Numeric ID: 40117
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.PropertyDefinition
+  Name = User supplementary field 17
+  IsReadOnly = False
+  IsIndexed = False
+  Type = MultilangString
+  MaxIndex = 0
+  IsPropertyLicensed = True
+  IsDeprecated = True
+  IsInternal = False
+  IsNamePart = False
+
+Array Index: 298
+Property ID: 40118
+Numeric ID: 40118
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.PropertyDefinition
+  Name = User supplementary field 18
+  IsReadOnly = False
+  IsIndexed = False
+  Type = MultilangString
+  MaxIndex = 0
+  IsPropertyLicensed = True
+  IsDeprecated = True
+  IsInternal = False
+  IsNamePart = False
+
+Array Index: 299
+Property ID: 40119
+Numeric ID: 40119
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.PropertyDefinition
+  Name = User supplementary field 19
+  IsReadOnly = False
+  IsIndexed = False
+  Type = MultilangString
+  MaxIndex = 0
+  IsPropertyLicensed = True
+  IsDeprecated = True
+  IsInternal = False
+  IsNamePart = False
+
+Array Index: 300
+Property ID: 40120
+Numeric ID: 40120
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.PropertyDefinition
+  Name = User supplementary field 20
+  IsReadOnly = False
+  IsIndexed = False
+  Type = MultilangString
+  MaxIndex = 0
+  IsPropertyLicensed = True
+  IsDeprecated = True
+  IsInternal = False
+  IsNamePart = False
+
+Array Index: 301
+Property ID: 40121
+Numeric ID: 40121
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.PropertyDefinition
+  Name = User supplementary field 21
+  IsReadOnly = False
+  IsIndexed = False
+  Type = MultilangString
+  MaxIndex = 0
+  IsPropertyLicensed = True
+  IsDeprecated = True
+  IsInternal = False
+  IsNamePart = False
+
+Array Index: 302
+Property ID: 40122
+Numeric ID: 40122
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.PropertyDefinition
+  Name = User supplementary field 22
+  IsReadOnly = False
+  IsIndexed = False
+  Type = MultilangString
+  MaxIndex = 0
+  IsPropertyLicensed = True
+  IsDeprecated = True
+  IsInternal = False
+  IsNamePart = False
+
+Array Index: 303
+Property ID: 40123
+Numeric ID: 40123
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.PropertyDefinition
+  Name = User supplementary field 23
+  IsReadOnly = False
+  IsIndexed = False
+  Type = MultilangString
+  MaxIndex = 0
+  IsPropertyLicensed = True
+  IsDeprecated = True
+  IsInternal = False
+  IsNamePart = False
+
+Array Index: 304
+Property ID: 40124
+Numeric ID: 40124
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.PropertyDefinition
+  Name = User supplementary field 24
+  IsReadOnly = False
+  IsIndexed = False
+  Type = MultilangString
+  MaxIndex = 0
+  IsPropertyLicensed = True
+  IsDeprecated = True
+  IsInternal = False
+  IsNamePart = False
+
+Array Index: 305
+Property ID: 40125
+Numeric ID: 40125
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.PropertyDefinition
+  Name = User supplementary field 25
+  IsReadOnly = False
+  IsIndexed = False
+  Type = MultilangString
+  MaxIndex = 0
+  IsPropertyLicensed = True
+  IsDeprecated = True
+  IsInternal = False
+  IsNamePart = False
+
+Array Index: 306
+Property ID: 40126
+Numeric ID: 40126
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.PropertyDefinition
+  Name = User supplementary field 26
+  IsReadOnly = False
+  IsIndexed = False
+  Type = MultilangString
+  MaxIndex = 0
+  IsPropertyLicensed = True
+  IsDeprecated = True
+  IsInternal = False
+  IsNamePart = False
+
+Array Index: 307
+Property ID: 40127
+Numeric ID: 40127
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.PropertyDefinition
+  Name = User supplementary field 27
+  IsReadOnly = False
+  IsIndexed = False
+  Type = MultilangString
+  MaxIndex = 0
+  IsPropertyLicensed = True
+  IsDeprecated = True
+  IsInternal = False
+  IsNamePart = False
+
+Array Index: 308
+Property ID: 40128
+Numeric ID: 40128
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.PropertyDefinition
+  Name = User supplementary field 28
+  IsReadOnly = False
+  IsIndexed = False
+  Type = MultilangString
+  MaxIndex = 0
+  IsPropertyLicensed = True
+  IsDeprecated = True
+  IsInternal = False
+  IsNamePart = False
+
+Array Index: 309
+Property ID: 40129
+Numeric ID: 40129
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.PropertyDefinition
+  Name = User supplementary field 29
+  IsReadOnly = False
+  IsIndexed = False
+  Type = MultilangString
+  MaxIndex = 0
+  IsPropertyLicensed = True
+  IsDeprecated = True
+  IsInternal = False
+  IsNamePart = False
+
+Array Index: 310
+Property ID: 40130
+Numeric ID: 40130
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.PropertyDefinition
+  Name = User supplementary field 30
+  IsReadOnly = False
+  IsIndexed = False
+  Type = MultilangString
+  MaxIndex = 0
+  IsPropertyLicensed = True
+  IsDeprecated = True
+  IsInternal = False
+  IsNamePart = False
+
+Array Index: 311
+Property ID: 40131
+Numeric ID: 40131
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.PropertyDefinition
+  Name = User supplementary field 31
+  IsReadOnly = False
+  IsIndexed = False
+  Type = MultilangString
+  MaxIndex = 0
+  IsPropertyLicensed = True
+  IsDeprecated = True
+  IsInternal = False
+  IsNamePart = False
+
+Array Index: 312
+Property ID: 40132
+Numeric ID: 40132
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.PropertyDefinition
+  Name = User supplementary field 32
+  IsReadOnly = False
+  IsIndexed = False
+  Type = MultilangString
+  MaxIndex = 0
+  IsPropertyLicensed = True
+  IsDeprecated = True
+  IsInternal = False
+  IsNamePart = False
+
+Array Index: 313
+Property ID: 40133
+Numeric ID: 40133
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.PropertyDefinition
+  Name = User supplementary field 33
+  IsReadOnly = False
+  IsIndexed = False
+  Type = MultilangString
+  MaxIndex = 0
+  IsPropertyLicensed = True
+  IsDeprecated = True
+  IsInternal = False
+  IsNamePart = False
+
+Array Index: 314
+Property ID: 40134
+Numeric ID: 40134
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.PropertyDefinition
+  Name = User supplementary field 34
+  IsReadOnly = False
+  IsIndexed = False
+  Type = MultilangString
+  MaxIndex = 0
+  IsPropertyLicensed = True
+  IsDeprecated = True
+  IsInternal = False
+  IsNamePart = False
+
+Array Index: 315
+Property ID: 40135
+Numeric ID: 40135
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.PropertyDefinition
+  Name = User supplementary field 35
+  IsReadOnly = False
+  IsIndexed = False
+  Type = MultilangString
+  MaxIndex = 0
+  IsPropertyLicensed = True
+  IsDeprecated = True
+  IsInternal = False
+  IsNamePart = False
+
+Array Index: 316
+Property ID: 40136
+Numeric ID: 40136
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.PropertyDefinition
+  Name = User supplementary field 36
+  IsReadOnly = False
+  IsIndexed = False
+  Type = MultilangString
+  MaxIndex = 0
+  IsPropertyLicensed = True
+  IsDeprecated = True
+  IsInternal = False
+  IsNamePart = False
+
+Array Index: 317
+Property ID: 40137
+Numeric ID: 40137
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.PropertyDefinition
+  Name = User supplementary field 37
+  IsReadOnly = False
+  IsIndexed = False
+  Type = MultilangString
+  MaxIndex = 0
+  IsPropertyLicensed = True
+  IsDeprecated = True
+  IsInternal = False
+  IsNamePart = False
+
+Array Index: 318
+Property ID: 40138
+Numeric ID: 40138
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.PropertyDefinition
+  Name = User supplementary field 38
+  IsReadOnly = False
+  IsIndexed = False
+  Type = MultilangString
+  MaxIndex = 0
+  IsPropertyLicensed = True
+  IsDeprecated = True
+  IsInternal = False
+  IsNamePart = False
+
+Array Index: 319
+Property ID: 40139
+Numeric ID: 40139
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.PropertyDefinition
+  Name = User supplementary field 39
+  IsReadOnly = False
+  IsIndexed = False
+  Type = MultilangString
+  MaxIndex = 0
+  IsPropertyLicensed = True
+  IsDeprecated = True
+  IsInternal = False
+  IsNamePart = False
+
+Array Index: 320
+Property ID: 40140
+Numeric ID: 40140
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.PropertyDefinition
+  Name = User supplementary field 40
+  IsReadOnly = False
+  IsIndexed = False
+  Type = MultilangString
+  MaxIndex = 0
+  IsPropertyLicensed = True
+  IsDeprecated = True
+  IsInternal = False
+  IsNamePart = False
+
+Array Index: 321
+Property ID: 40141
+Numeric ID: 40141
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.PropertyDefinition
+  Name = User supplementary field 41
+  IsReadOnly = False
+  IsIndexed = False
+  Type = MultilangString
+  MaxIndex = 0
+  IsPropertyLicensed = True
+  IsDeprecated = True
+  IsInternal = False
+  IsNamePart = False
+
+Array Index: 322
+Property ID: 40142
+Numeric ID: 40142
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.PropertyDefinition
+  Name = User supplementary field 42
+  IsReadOnly = False
+  IsIndexed = False
+  Type = MultilangString
+  MaxIndex = 0
+  IsPropertyLicensed = True
+  IsDeprecated = True
+  IsInternal = False
+  IsNamePart = False
+
+Array Index: 323
+Property ID: 40143
+Numeric ID: 40143
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.PropertyDefinition
+  Name = User supplementary field 43
+  IsReadOnly = False
+  IsIndexed = False
+  Type = MultilangString
+  MaxIndex = 0
+  IsPropertyLicensed = True
+  IsDeprecated = True
+  IsInternal = False
+  IsNamePart = False
+
+Array Index: 324
+Property ID: 40144
+Numeric ID: 40144
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.PropertyDefinition
+  Name = User supplementary field 44
+  IsReadOnly = False
+  IsIndexed = False
+  Type = MultilangString
+  MaxIndex = 0
+  IsPropertyLicensed = True
+  IsDeprecated = True
+  IsInternal = False
+  IsNamePart = False
+
+Array Index: 325
+Property ID: 40145
+Numeric ID: 40145
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.PropertyDefinition
+  Name = User supplementary field 45
+  IsReadOnly = False
+  IsIndexed = False
+  Type = MultilangString
+  MaxIndex = 0
+  IsPropertyLicensed = True
+  IsDeprecated = True
+  IsInternal = False
+  IsNamePart = False
+
+Array Index: 326
+Property ID: 40146
+Numeric ID: 40146
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.PropertyDefinition
+  Name = User supplementary field 46
+  IsReadOnly = False
+  IsIndexed = False
+  Type = MultilangString
+  MaxIndex = 0
+  IsPropertyLicensed = True
+  IsDeprecated = True
+  IsInternal = False
+  IsNamePart = False
+
+Array Index: 327
+Property ID: 40147
+Numeric ID: 40147
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.PropertyDefinition
+  Name = User supplementary field 47
+  IsReadOnly = False
+  IsIndexed = False
+  Type = MultilangString
+  MaxIndex = 0
+  IsPropertyLicensed = True
+  IsDeprecated = True
+  IsInternal = False
+  IsNamePart = False
+
+Array Index: 328
+Property ID: 40148
+Numeric ID: 40148
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.PropertyDefinition
+  Name = User supplementary field 48
+  IsReadOnly = False
+  IsIndexed = False
+  Type = MultilangString
+  MaxIndex = 0
+  IsPropertyLicensed = True
+  IsDeprecated = True
+  IsInternal = False
+  IsNamePart = False
+
+Array Index: 329
+Property ID: 40149
+Numeric ID: 40149
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.PropertyDefinition
+  Name = User supplementary field 49
+  IsReadOnly = False
+  IsIndexed = False
+  Type = MultilangString
+  MaxIndex = 0
+  IsPropertyLicensed = True
+  IsDeprecated = True
+  IsInternal = False
+  IsNamePart = False
+
+Array Index: 330
+Property ID: 40150
+Numeric ID: 40150
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.PropertyDefinition
+  Name = User supplementary field 50
+  IsReadOnly = False
+  IsIndexed = False
+  Type = MultilangString
+  MaxIndex = 0
+  IsPropertyLicensed = True
+  IsDeprecated = True
+  IsInternal = False
+  IsNamePart = False
+
+Array Index: 331
+Property ID: 40151
+Numeric ID: 40151
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.PropertyDefinition
+  Name = User supplementary field 51
+  IsReadOnly = False
+  IsIndexed = False
+  Type = MultilangString
+  MaxIndex = 0
+  IsPropertyLicensed = True
+  IsDeprecated = True
+  IsInternal = False
+  IsNamePart = False
+
+Array Index: 332
+Property ID: 40152
+Numeric ID: 40152
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.PropertyDefinition
+  Name = User supplementary field 52
+  IsReadOnly = False
+  IsIndexed = False
+  Type = MultilangString
+  MaxIndex = 0
+  IsPropertyLicensed = True
+  IsDeprecated = True
+  IsInternal = False
+  IsNamePart = False
+
+Array Index: 333
+Property ID: 40153
+Numeric ID: 40153
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.PropertyDefinition
+  Name = User supplementary field 53
+  IsReadOnly = False
+  IsIndexed = False
+  Type = MultilangString
+  MaxIndex = 0
+  IsPropertyLicensed = True
+  IsDeprecated = True
+  IsInternal = False
+  IsNamePart = False
+
+Array Index: 334
+Property ID: 40154
+Numeric ID: 40154
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.PropertyDefinition
+  Name = User supplementary field 54
+  IsReadOnly = False
+  IsIndexed = False
+  Type = MultilangString
+  MaxIndex = 0
+  IsPropertyLicensed = True
+  IsDeprecated = True
+  IsInternal = False
+  IsNamePart = False
+
+Array Index: 335
+Property ID: 40155
+Numeric ID: 40155
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.PropertyDefinition
+  Name = User supplementary field 55
+  IsReadOnly = False
+  IsIndexed = False
+  Type = MultilangString
+  MaxIndex = 0
+  IsPropertyLicensed = True
+  IsDeprecated = True
+  IsInternal = False
+  IsNamePart = False
+
+Array Index: 336
+Property ID: 40156
+Numeric ID: 40156
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.PropertyDefinition
+  Name = User supplementary field 56
+  IsReadOnly = False
+  IsIndexed = False
+  Type = MultilangString
+  MaxIndex = 0
+  IsPropertyLicensed = True
+  IsDeprecated = True
+  IsInternal = False
+  IsNamePart = False
+
+Array Index: 337
+Property ID: 40157
+Numeric ID: 40157
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.PropertyDefinition
+  Name = User supplementary field 57
+  IsReadOnly = False
+  IsIndexed = False
+  Type = MultilangString
+  MaxIndex = 0
+  IsPropertyLicensed = True
+  IsDeprecated = True
+  IsInternal = False
+  IsNamePart = False
+
+Array Index: 338
+Property ID: 40158
+Numeric ID: 40158
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.PropertyDefinition
+  Name = User supplementary field 58
+  IsReadOnly = False
+  IsIndexed = False
+  Type = MultilangString
+  MaxIndex = 0
+  IsPropertyLicensed = True
+  IsDeprecated = True
+  IsInternal = False
+  IsNamePart = False
+
+Array Index: 339
+Property ID: 40159
+Numeric ID: 40159
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.PropertyDefinition
+  Name = User supplementary field 59
+  IsReadOnly = False
+  IsIndexed = False
+  Type = MultilangString
+  MaxIndex = 0
+  IsPropertyLicensed = True
+  IsDeprecated = True
+  IsInternal = False
+  IsNamePart = False
+
+Array Index: 340
+Property ID: 40160
+Numeric ID: 40160
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.PropertyDefinition
+  Name = User supplementary field 60
+  IsReadOnly = False
+  IsIndexed = False
+  Type = MultilangString
+  MaxIndex = 0
+  IsPropertyLicensed = True
+  IsDeprecated = True
+  IsInternal = False
+  IsNamePart = False
+
+Array Index: 341
+Property ID: 40161
+Numeric ID: 40161
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.PropertyDefinition
+  Name = User supplementary field 61
+  IsReadOnly = False
+  IsIndexed = False
+  Type = MultilangString
+  MaxIndex = 0
+  IsPropertyLicensed = True
+  IsDeprecated = True
+  IsInternal = False
+  IsNamePart = False
+
+Array Index: 342
+Property ID: 40162
+Numeric ID: 40162
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.PropertyDefinition
+  Name = User supplementary field 62
+  IsReadOnly = False
+  IsIndexed = False
+  Type = MultilangString
+  MaxIndex = 0
+  IsPropertyLicensed = True
+  IsDeprecated = True
+  IsInternal = False
+  IsNamePart = False
+
+Array Index: 343
+Property ID: 40163
+Numeric ID: 40163
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.PropertyDefinition
+  Name = User supplementary field 63
+  IsReadOnly = False
+  IsIndexed = False
+  Type = MultilangString
+  MaxIndex = 0
+  IsPropertyLicensed = True
+  IsDeprecated = True
+  IsInternal = False
+  IsNamePart = False
+
+Array Index: 344
+Property ID: 40164
+Numeric ID: 40164
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.PropertyDefinition
+  Name = User supplementary field 64
+  IsReadOnly = False
+  IsIndexed = False
+  Type = MultilangString
+  MaxIndex = 0
+  IsPropertyLicensed = True
+  IsDeprecated = True
+  IsInternal = False
+  IsNamePart = False
+
+Array Index: 345
+Property ID: 40165
+Numeric ID: 40165
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.PropertyDefinition
+  Name = User supplementary field 65
+  IsReadOnly = False
+  IsIndexed = False
+  Type = MultilangString
+  MaxIndex = 0
+  IsPropertyLicensed = True
+  IsDeprecated = True
+  IsInternal = False
+  IsNamePart = False
+
+Array Index: 346
+Property ID: 40166
+Numeric ID: 40166
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.PropertyDefinition
+  Name = User supplementary field 66
+  IsReadOnly = False
+  IsIndexed = False
+  Type = MultilangString
+  MaxIndex = 0
+  IsPropertyLicensed = True
+  IsDeprecated = True
+  IsInternal = False
+  IsNamePart = False
+
+Array Index: 347
+Property ID: 40167
+Numeric ID: 40167
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.PropertyDefinition
+  Name = User supplementary field 67
+  IsReadOnly = False
+  IsIndexed = False
+  Type = MultilangString
+  MaxIndex = 0
+  IsPropertyLicensed = True
+  IsDeprecated = True
+  IsInternal = False
+  IsNamePart = False
+
+Array Index: 348
+Property ID: 40168
+Numeric ID: 40168
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.PropertyDefinition
+  Name = User supplementary field 68
+  IsReadOnly = False
+  IsIndexed = False
+  Type = MultilangString
+  MaxIndex = 0
+  IsPropertyLicensed = True
+  IsDeprecated = True
+  IsInternal = False
+  IsNamePart = False
+
+Array Index: 349
+Property ID: 40169
+Numeric ID: 40169
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.PropertyDefinition
+  Name = User supplementary field 69
+  IsReadOnly = False
+  IsIndexed = False
+  Type = MultilangString
+  MaxIndex = 0
+  IsPropertyLicensed = True
+  IsDeprecated = True
+  IsInternal = False
+  IsNamePart = False
+
+Array Index: 350
+Property ID: 40170
+Numeric ID: 40170
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.PropertyDefinition
+  Name = User supplementary field 70
+  IsReadOnly = False
+  IsIndexed = False
+  Type = MultilangString
+  MaxIndex = 0
+  IsPropertyLicensed = True
+  IsDeprecated = True
+  IsInternal = False
+  IsNamePart = False
+
+Array Index: 351
+Property ID: 40171
+Numeric ID: 40171
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.PropertyDefinition
+  Name = User supplementary field 71
+  IsReadOnly = False
+  IsIndexed = False
+  Type = MultilangString
+  MaxIndex = 0
+  IsPropertyLicensed = True
+  IsDeprecated = True
+  IsInternal = False
+  IsNamePart = False
+
+Array Index: 352
+Property ID: 40172
+Numeric ID: 40172
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.PropertyDefinition
+  Name = User supplementary field 72
+  IsReadOnly = False
+  IsIndexed = False
+  Type = MultilangString
+  MaxIndex = 0
+  IsPropertyLicensed = True
+  IsDeprecated = True
+  IsInternal = False
+  IsNamePart = False
+
+Array Index: 353
+Property ID: 40173
+Numeric ID: 40173
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.PropertyDefinition
+  Name = User supplementary field 73
+  IsReadOnly = False
+  IsIndexed = False
+  Type = MultilangString
+  MaxIndex = 0
+  IsPropertyLicensed = True
+  IsDeprecated = True
+  IsInternal = False
+  IsNamePart = False
+
+Array Index: 354
+Property ID: 40174
+Numeric ID: 40174
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.PropertyDefinition
+  Name = User supplementary field 74
+  IsReadOnly = False
+  IsIndexed = False
+  Type = MultilangString
+  MaxIndex = 0
+  IsPropertyLicensed = True
+  IsDeprecated = True
+  IsInternal = False
+  IsNamePart = False
+
+Array Index: 355
+Property ID: 40175
+Numeric ID: 40175
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.PropertyDefinition
+  Name = User supplementary field 75
+  IsReadOnly = False
+  IsIndexed = False
+  Type = MultilangString
+  MaxIndex = 0
+  IsPropertyLicensed = True
+  IsDeprecated = True
+  IsInternal = False
+  IsNamePart = False
+
+Array Index: 356
+Property ID: 40176
+Numeric ID: 40176
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.PropertyDefinition
+  Name = User supplementary field 76
+  IsReadOnly = False
+  IsIndexed = False
+  Type = MultilangString
+  MaxIndex = 0
+  IsPropertyLicensed = True
+  IsDeprecated = True
+  IsInternal = False
+  IsNamePart = False
+
+Array Index: 357
+Property ID: 40177
+Numeric ID: 40177
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.PropertyDefinition
+  Name = User supplementary field 77
+  IsReadOnly = False
+  IsIndexed = False
+  Type = MultilangString
+  MaxIndex = 0
+  IsPropertyLicensed = True
+  IsDeprecated = True
+  IsInternal = False
+  IsNamePart = False
+
+Array Index: 358
+Property ID: 40178
+Numeric ID: 40178
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.PropertyDefinition
+  Name = User supplementary field 78
+  IsReadOnly = False
+  IsIndexed = False
+  Type = MultilangString
+  MaxIndex = 0
+  IsPropertyLicensed = True
+  IsDeprecated = True
+  IsInternal = False
+  IsNamePart = False
+
+Array Index: 359
+Property ID: 40179
+Numeric ID: 40179
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.PropertyDefinition
+  Name = User supplementary field 79
+  IsReadOnly = False
+  IsIndexed = False
+  Type = MultilangString
+  MaxIndex = 0
+  IsPropertyLicensed = True
+  IsDeprecated = True
+  IsInternal = False
+  IsNamePart = False
+
+Array Index: 360
+Property ID: 40180
+Numeric ID: 40180
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.PropertyDefinition
+  Name = User supplementary field 80
+  IsReadOnly = False
+  IsIndexed = False
+  Type = MultilangString
+  MaxIndex = 0
+  IsPropertyLicensed = True
+  IsDeprecated = True
+  IsInternal = False
+  IsNamePart = False
+
+Array Index: 361
+Property ID: 40181
+Numeric ID: 40181
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.PropertyDefinition
+  Name = User supplementary field 81
+  IsReadOnly = False
+  IsIndexed = False
+  Type = MultilangString
+  MaxIndex = 0
+  IsPropertyLicensed = True
+  IsDeprecated = True
+  IsInternal = False
+  IsNamePart = False
+
+Array Index: 362
+Property ID: 40182
+Numeric ID: 40182
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.PropertyDefinition
+  Name = User supplementary field 82
+  IsReadOnly = False
+  IsIndexed = False
+  Type = MultilangString
+  MaxIndex = 0
+  IsPropertyLicensed = True
+  IsDeprecated = True
+  IsInternal = False
+  IsNamePart = False
+
+Array Index: 363
+Property ID: 40183
+Numeric ID: 40183
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.PropertyDefinition
+  Name = User supplementary field 83
+  IsReadOnly = False
+  IsIndexed = False
+  Type = MultilangString
+  MaxIndex = 0
+  IsPropertyLicensed = True
+  IsDeprecated = True
+  IsInternal = False
+  IsNamePart = False
+
+Array Index: 364
+Property ID: 40184
+Numeric ID: 40184
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.PropertyDefinition
+  Name = User supplementary field 84
+  IsReadOnly = False
+  IsIndexed = False
+  Type = MultilangString
+  MaxIndex = 0
+  IsPropertyLicensed = True
+  IsDeprecated = True
+  IsInternal = False
+  IsNamePart = False
+
+Array Index: 365
+Property ID: 40185
+Numeric ID: 40185
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.PropertyDefinition
+  Name = User supplementary field 85
+  IsReadOnly = False
+  IsIndexed = False
+  Type = MultilangString
+  MaxIndex = 0
+  IsPropertyLicensed = True
+  IsDeprecated = True
+  IsInternal = False
+  IsNamePart = False
+
+Array Index: 366
+Property ID: 40186
+Numeric ID: 40186
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.PropertyDefinition
+  Name = User supplementary field 86
+  IsReadOnly = False
+  IsIndexed = False
+  Type = MultilangString
+  MaxIndex = 0
+  IsPropertyLicensed = True
+  IsDeprecated = True
+  IsInternal = False
+  IsNamePart = False
+
+Array Index: 367
+Property ID: 40187
+Numeric ID: 40187
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.PropertyDefinition
+  Name = User supplementary field 87
+  IsReadOnly = False
+  IsIndexed = False
+  Type = MultilangString
+  MaxIndex = 0
+  IsPropertyLicensed = True
+  IsDeprecated = True
+  IsInternal = False
+  IsNamePart = False
+
+Array Index: 368
+Property ID: 40188
+Numeric ID: 40188
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.PropertyDefinition
+  Name = User supplementary field 88
+  IsReadOnly = False
+  IsIndexed = False
+  Type = MultilangString
+  MaxIndex = 0
+  IsPropertyLicensed = True
+  IsDeprecated = True
+  IsInternal = False
+  IsNamePart = False
+
+Array Index: 369
+Property ID: 40189
+Numeric ID: 40189
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.PropertyDefinition
+  Name = User supplementary field 89
+  IsReadOnly = False
+  IsIndexed = False
+  Type = MultilangString
+  MaxIndex = 0
+  IsPropertyLicensed = True
+  IsDeprecated = True
+  IsInternal = False
+  IsNamePart = False
+
+Array Index: 370
+Property ID: 40190
+Numeric ID: 40190
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.PropertyDefinition
+  Name = User supplementary field 90
+  IsReadOnly = False
+  IsIndexed = False
+  Type = MultilangString
+  MaxIndex = 0
+  IsPropertyLicensed = True
+  IsDeprecated = True
+  IsInternal = False
+  IsNamePart = False
+
+Array Index: 371
+Property ID: 40191
+Numeric ID: 40191
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.PropertyDefinition
+  Name = User supplementary field 91
+  IsReadOnly = False
+  IsIndexed = False
+  Type = MultilangString
+  MaxIndex = 0
+  IsPropertyLicensed = True
+  IsDeprecated = True
+  IsInternal = False
+  IsNamePart = False
+
+Array Index: 372
+Property ID: 40192
+Numeric ID: 40192
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.PropertyDefinition
+  Name = User supplementary field 92
+  IsReadOnly = False
+  IsIndexed = False
+  Type = MultilangString
+  MaxIndex = 0
+  IsPropertyLicensed = True
+  IsDeprecated = True
+  IsInternal = False
+  IsNamePart = False
+
+Array Index: 373
+Property ID: 40193
+Numeric ID: 40193
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.PropertyDefinition
+  Name = User supplementary field 93
+  IsReadOnly = False
+  IsIndexed = False
+  Type = MultilangString
+  MaxIndex = 0
+  IsPropertyLicensed = True
+  IsDeprecated = True
+  IsInternal = False
+  IsNamePart = False
+
+Array Index: 374
+Property ID: 40194
+Numeric ID: 40194
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.PropertyDefinition
+  Name = User supplementary field 94
+  IsReadOnly = False
+  IsIndexed = False
+  Type = MultilangString
+  MaxIndex = 0
+  IsPropertyLicensed = True
+  IsDeprecated = True
+  IsInternal = False
+  IsNamePart = False
+
+Array Index: 375
+Property ID: 40195
+Numeric ID: 40195
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.PropertyDefinition
+  Name = User supplementary field 95
+  IsReadOnly = False
+  IsIndexed = False
+  Type = MultilangString
+  MaxIndex = 0
+  IsPropertyLicensed = True
+  IsDeprecated = True
+  IsInternal = False
+  IsNamePart = False
+
+Array Index: 376
+Property ID: 40196
+Numeric ID: 40196
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.PropertyDefinition
+  Name = User supplementary field 96
+  IsReadOnly = False
+  IsIndexed = False
+  Type = MultilangString
+  MaxIndex = 0
+  IsPropertyLicensed = True
+  IsDeprecated = True
+  IsInternal = False
+  IsNamePart = False
+
+Array Index: 377
+Property ID: 40197
+Numeric ID: 40197
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.PropertyDefinition
+  Name = User supplementary field 97
+  IsReadOnly = False
+  IsIndexed = False
+  Type = MultilangString
+  MaxIndex = 0
+  IsPropertyLicensed = True
+  IsDeprecated = True
+  IsInternal = False
+  IsNamePart = False
+
+Array Index: 378
+Property ID: 40198
+Numeric ID: 40198
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.PropertyDefinition
+  Name = User supplementary field 98
+  IsReadOnly = False
+  IsIndexed = False
+  Type = MultilangString
+  MaxIndex = 0
+  IsPropertyLicensed = True
+  IsDeprecated = True
+  IsInternal = False
+  IsNamePart = False
+
+Array Index: 379
+Property ID: 40199
+Numeric ID: 40199
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.PropertyDefinition
+  Name = User supplementary field 99
+  IsReadOnly = False
+  IsIndexed = False
+  Type = MultilangString
+  MaxIndex = 0
+  IsPropertyLicensed = True
+  IsDeprecated = True
+  IsInternal = False
+  IsNamePart = False
+
+Array Index: 380
+Property ID: 40200
+Numeric ID: 40200
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.PropertyDefinition
+  Name = User supplementary field 100
+  IsReadOnly = False
+  IsIndexed = False
+  Type = MultilangString
+  MaxIndex = 0
+  IsPropertyLicensed = True
+  IsDeprecated = True
+  IsInternal = False
+  IsNamePart = False
+
+Array Index: 381
+Property ID: EPLAN.Page.UserSupplementaryField100
+Numeric ID: 59784
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.UserDefinedPropertyDefinition
+  IsDeprecated = False
+  GUIReadOnly = False
+  DoNotUse = False
+  UnitGroup = Nothing
+  Category = Data
+  InputAid = FreeInput
+  IdentifyingName = EPLAN.Page.UserSupplementaryField100
+  IsAssigned = True
+  IsPropertyLicensed = True
+  IsInternal = False
+  IsNamePart = False
+  IsReadOnly = False
+  Type = MultilangString
+  MaxIndex = 0
+  IsIndexed = False
+  Name = User supplementary field 100
+
+Array Index: 382
+Property ID: EPLAN.Page.UserSupplementaryField99
+Numeric ID: 59785
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.UserDefinedPropertyDefinition
+  IsDeprecated = False
+  GUIReadOnly = False
+  DoNotUse = False
+  UnitGroup = Nothing
+  Category = Data
+  InputAid = FreeInput
+  IdentifyingName = EPLAN.Page.UserSupplementaryField99
+  IsAssigned = True
+  IsPropertyLicensed = True
+  IsInternal = False
+  IsNamePart = False
+  IsReadOnly = False
+  Type = MultilangString
+  MaxIndex = 0
+  IsIndexed = False
+  Name = User supplementary field 99
+
+Array Index: 383
+Property ID: EPLAN.Page.UserSupplementaryField98
+Numeric ID: 59786
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.UserDefinedPropertyDefinition
+  IsDeprecated = False
+  GUIReadOnly = False
+  DoNotUse = False
+  UnitGroup = Nothing
+  Category = Data
+  InputAid = FreeInput
+  IdentifyingName = EPLAN.Page.UserSupplementaryField98
+  IsAssigned = True
+  IsPropertyLicensed = True
+  IsInternal = False
+  IsNamePart = False
+  IsReadOnly = False
+  Type = MultilangString
+  MaxIndex = 0
+  IsIndexed = False
+  Name = User supplementary field 98
+
+Array Index: 384
+Property ID: EPLAN.Page.UserSupplementaryField97
+Numeric ID: 59787
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.UserDefinedPropertyDefinition
+  IsDeprecated = False
+  GUIReadOnly = False
+  DoNotUse = False
+  UnitGroup = Nothing
+  Category = Data
+  InputAid = FreeInput
+  IdentifyingName = EPLAN.Page.UserSupplementaryField97
+  IsAssigned = True
+  IsPropertyLicensed = True
+  IsInternal = False
+  IsNamePart = False
+  IsReadOnly = False
+  Type = MultilangString
+  MaxIndex = 0
+  IsIndexed = False
+  Name = User supplementary field 97
+
+Array Index: 385
+Property ID: EPLAN.Page.UserSupplementaryField96
+Numeric ID: 59788
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.UserDefinedPropertyDefinition
+  IsDeprecated = False
+  GUIReadOnly = False
+  DoNotUse = False
+  UnitGroup = Nothing
+  Category = Data
+  InputAid = FreeInput
+  IdentifyingName = EPLAN.Page.UserSupplementaryField96
+  IsAssigned = True
+  IsPropertyLicensed = True
+  IsInternal = False
+  IsNamePart = False
+  IsReadOnly = False
+  Type = MultilangString
+  MaxIndex = 0
+  IsIndexed = False
+  Name = User supplementary field 96
+
+Array Index: 386
+Property ID: EPLAN.Page.UserSupplementaryField95
+Numeric ID: 59789
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.UserDefinedPropertyDefinition
+  IsDeprecated = False
+  GUIReadOnly = False
+  DoNotUse = False
+  UnitGroup = Nothing
+  Category = Data
+  InputAid = FreeInput
+  IdentifyingName = EPLAN.Page.UserSupplementaryField95
+  IsAssigned = True
+  IsPropertyLicensed = True
+  IsInternal = False
+  IsNamePart = False
+  IsReadOnly = False
+  Type = MultilangString
+  MaxIndex = 0
+  IsIndexed = False
+  Name = User supplementary field 95
+
+Array Index: 387
+Property ID: EPLAN.Page.UserSupplementaryField94
+Numeric ID: 59790
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.UserDefinedPropertyDefinition
+  IsDeprecated = False
+  GUIReadOnly = False
+  DoNotUse = False
+  UnitGroup = Nothing
+  Category = Data
+  InputAid = FreeInput
+  IdentifyingName = EPLAN.Page.UserSupplementaryField94
+  IsAssigned = True
+  IsPropertyLicensed = True
+  IsInternal = False
+  IsNamePart = False
+  IsReadOnly = False
+  Type = MultilangString
+  MaxIndex = 0
+  IsIndexed = False
+  Name = User supplementary field 94
+
+Array Index: 388
+Property ID: EPLAN.Page.UserSupplementaryField93
+Numeric ID: 59791
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.UserDefinedPropertyDefinition
+  IsDeprecated = False
+  GUIReadOnly = False
+  DoNotUse = False
+  UnitGroup = Nothing
+  Category = Data
+  InputAid = FreeInput
+  IdentifyingName = EPLAN.Page.UserSupplementaryField93
+  IsAssigned = True
+  IsPropertyLicensed = True
+  IsInternal = False
+  IsNamePart = False
+  IsReadOnly = False
+  Type = MultilangString
+  MaxIndex = 0
+  IsIndexed = False
+  Name = User supplementary field 93
+
+Array Index: 389
+Property ID: EPLAN.Page.UserSupplementaryField92
+Numeric ID: 59792
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.UserDefinedPropertyDefinition
+  IsDeprecated = False
+  GUIReadOnly = False
+  DoNotUse = False
+  UnitGroup = Nothing
+  Category = Data
+  InputAid = FreeInput
+  IdentifyingName = EPLAN.Page.UserSupplementaryField92
+  IsAssigned = True
+  IsPropertyLicensed = True
+  IsInternal = False
+  IsNamePart = False
+  IsReadOnly = False
+  Type = MultilangString
+  MaxIndex = 0
+  IsIndexed = False
+  Name = User supplementary field 92
+
+Array Index: 390
+Property ID: EPLAN.Page.UserSupplementaryField91
+Numeric ID: 59793
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.UserDefinedPropertyDefinition
+  IsDeprecated = False
+  GUIReadOnly = False
+  DoNotUse = False
+  UnitGroup = Nothing
+  Category = Data
+  InputAid = FreeInput
+  IdentifyingName = EPLAN.Page.UserSupplementaryField91
+  IsAssigned = True
+  IsPropertyLicensed = True
+  IsInternal = False
+  IsNamePart = False
+  IsReadOnly = False
+  Type = MultilangString
+  MaxIndex = 0
+  IsIndexed = False
+  Name = User supplementary field 91
+
+Array Index: 391
+Property ID: EPLAN.Page.UserSupplementaryField90
+Numeric ID: 59794
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.UserDefinedPropertyDefinition
+  IsDeprecated = False
+  GUIReadOnly = False
+  DoNotUse = False
+  UnitGroup = Nothing
+  Category = Data
+  InputAid = FreeInput
+  IdentifyingName = EPLAN.Page.UserSupplementaryField90
+  IsAssigned = True
+  IsPropertyLicensed = True
+  IsInternal = False
+  IsNamePart = False
+  IsReadOnly = False
+  Type = MultilangString
+  MaxIndex = 0
+  IsIndexed = False
+  Name = User supplementary field 90
+
+Array Index: 392
+Property ID: EPLAN.Page.UserSupplementaryField89
+Numeric ID: 59795
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.UserDefinedPropertyDefinition
+  IsDeprecated = False
+  GUIReadOnly = False
+  DoNotUse = False
+  UnitGroup = Nothing
+  Category = Data
+  InputAid = FreeInput
+  IdentifyingName = EPLAN.Page.UserSupplementaryField89
+  IsAssigned = True
+  IsPropertyLicensed = True
+  IsInternal = False
+  IsNamePart = False
+  IsReadOnly = False
+  Type = MultilangString
+  MaxIndex = 0
+  IsIndexed = False
+  Name = User supplementary field 89
+
+Array Index: 393
+Property ID: EPLAN.Page.UserSupplementaryField88
+Numeric ID: 59796
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.UserDefinedPropertyDefinition
+  IsDeprecated = False
+  GUIReadOnly = False
+  DoNotUse = False
+  UnitGroup = Nothing
+  Category = Data
+  InputAid = FreeInput
+  IdentifyingName = EPLAN.Page.UserSupplementaryField88
+  IsAssigned = True
+  IsPropertyLicensed = True
+  IsInternal = False
+  IsNamePart = False
+  IsReadOnly = False
+  Type = MultilangString
+  MaxIndex = 0
+  IsIndexed = False
+  Name = User supplementary field 88
+
+Array Index: 394
+Property ID: EPLAN.Page.UserSupplementaryField87
+Numeric ID: 59797
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.UserDefinedPropertyDefinition
+  IsDeprecated = False
+  GUIReadOnly = False
+  DoNotUse = False
+  UnitGroup = Nothing
+  Category = Data
+  InputAid = FreeInput
+  IdentifyingName = EPLAN.Page.UserSupplementaryField87
+  IsAssigned = True
+  IsPropertyLicensed = True
+  IsInternal = False
+  IsNamePart = False
+  IsReadOnly = False
+  Type = MultilangString
+  MaxIndex = 0
+  IsIndexed = False
+  Name = User supplementary field 87
+
+Array Index: 395
+Property ID: EPLAN.Page.UserSupplementaryField86
+Numeric ID: 59798
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.UserDefinedPropertyDefinition
+  IsDeprecated = False
+  GUIReadOnly = False
+  DoNotUse = False
+  UnitGroup = Nothing
+  Category = Data
+  InputAid = FreeInput
+  IdentifyingName = EPLAN.Page.UserSupplementaryField86
+  IsAssigned = True
+  IsPropertyLicensed = True
+  IsInternal = False
+  IsNamePart = False
+  IsReadOnly = False
+  Type = MultilangString
+  MaxIndex = 0
+  IsIndexed = False
+  Name = User supplementary field 86
+
+Array Index: 396
+Property ID: EPLAN.Page.UserSupplementaryField85
+Numeric ID: 59799
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.UserDefinedPropertyDefinition
+  IsDeprecated = False
+  GUIReadOnly = False
+  DoNotUse = False
+  UnitGroup = Nothing
+  Category = Data
+  InputAid = FreeInput
+  IdentifyingName = EPLAN.Page.UserSupplementaryField85
+  IsAssigned = True
+  IsPropertyLicensed = True
+  IsInternal = False
+  IsNamePart = False
+  IsReadOnly = False
+  Type = MultilangString
+  MaxIndex = 0
+  IsIndexed = False
+  Name = User supplementary field 85
+
+Array Index: 397
+Property ID: EPLAN.Page.UserSupplementaryField84
+Numeric ID: 59800
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.UserDefinedPropertyDefinition
+  IsDeprecated = False
+  GUIReadOnly = False
+  DoNotUse = False
+  UnitGroup = Nothing
+  Category = Data
+  InputAid = FreeInput
+  IdentifyingName = EPLAN.Page.UserSupplementaryField84
+  IsAssigned = True
+  IsPropertyLicensed = True
+  IsInternal = False
+  IsNamePart = False
+  IsReadOnly = False
+  Type = MultilangString
+  MaxIndex = 0
+  IsIndexed = False
+  Name = User supplementary field 84
+
+Array Index: 398
+Property ID: EPLAN.Page.UserSupplementaryField83
+Numeric ID: 59801
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.UserDefinedPropertyDefinition
+  IsDeprecated = False
+  GUIReadOnly = False
+  DoNotUse = False
+  UnitGroup = Nothing
+  Category = Data
+  InputAid = FreeInput
+  IdentifyingName = EPLAN.Page.UserSupplementaryField83
+  IsAssigned = True
+  IsPropertyLicensed = True
+  IsInternal = False
+  IsNamePart = False
+  IsReadOnly = False
+  Type = MultilangString
+  MaxIndex = 0
+  IsIndexed = False
+  Name = User supplementary field 83
+
+Array Index: 399
+Property ID: EPLAN.Page.UserSupplementaryField82
+Numeric ID: 59802
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.UserDefinedPropertyDefinition
+  IsDeprecated = False
+  GUIReadOnly = False
+  DoNotUse = False
+  UnitGroup = Nothing
+  Category = Data
+  InputAid = FreeInput
+  IdentifyingName = EPLAN.Page.UserSupplementaryField82
+  IsAssigned = True
+  IsPropertyLicensed = True
+  IsInternal = False
+  IsNamePart = False
+  IsReadOnly = False
+  Type = MultilangString
+  MaxIndex = 0
+  IsIndexed = False
+  Name = User supplementary field 82
+
+Array Index: 400
+Property ID: EPLAN.Page.UserSupplementaryField81
+Numeric ID: 59803
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.UserDefinedPropertyDefinition
+  IsDeprecated = False
+  GUIReadOnly = False
+  DoNotUse = False
+  UnitGroup = Nothing
+  Category = Data
+  InputAid = FreeInput
+  IdentifyingName = EPLAN.Page.UserSupplementaryField81
+  IsAssigned = True
+  IsPropertyLicensed = True
+  IsInternal = False
+  IsNamePart = False
+  IsReadOnly = False
+  Type = MultilangString
+  MaxIndex = 0
+  IsIndexed = False
+  Name = User supplementary field 81
+
+Array Index: 401
+Property ID: EPLAN.Page.UserSupplementaryField80
+Numeric ID: 59804
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.UserDefinedPropertyDefinition
+  IsDeprecated = False
+  GUIReadOnly = False
+  DoNotUse = False
+  UnitGroup = Nothing
+  Category = Data
+  InputAid = FreeInput
+  IdentifyingName = EPLAN.Page.UserSupplementaryField80
+  IsAssigned = True
+  IsPropertyLicensed = True
+  IsInternal = False
+  IsNamePart = False
+  IsReadOnly = False
+  Type = MultilangString
+  MaxIndex = 0
+  IsIndexed = False
+  Name = User supplementary field 80
+
+Array Index: 402
+Property ID: EPLAN.Page.UserSupplementaryField79
+Numeric ID: 59805
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.UserDefinedPropertyDefinition
+  IsDeprecated = False
+  GUIReadOnly = False
+  DoNotUse = False
+  UnitGroup = Nothing
+  Category = Data
+  InputAid = FreeInput
+  IdentifyingName = EPLAN.Page.UserSupplementaryField79
+  IsAssigned = True
+  IsPropertyLicensed = True
+  IsInternal = False
+  IsNamePart = False
+  IsReadOnly = False
+  Type = MultilangString
+  MaxIndex = 0
+  IsIndexed = False
+  Name = User supplementary field 79
+
+Array Index: 403
+Property ID: EPLAN.Page.UserSupplementaryField78
+Numeric ID: 59806
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.UserDefinedPropertyDefinition
+  IsDeprecated = False
+  GUIReadOnly = False
+  DoNotUse = False
+  UnitGroup = Nothing
+  Category = Data
+  InputAid = FreeInput
+  IdentifyingName = EPLAN.Page.UserSupplementaryField78
+  IsAssigned = True
+  IsPropertyLicensed = True
+  IsInternal = False
+  IsNamePart = False
+  IsReadOnly = False
+  Type = MultilangString
+  MaxIndex = 0
+  IsIndexed = False
+  Name = User supplementary field 78
+
+Array Index: 404
+Property ID: EPLAN.Page.UserSupplementaryField77
+Numeric ID: 59807
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.UserDefinedPropertyDefinition
+  IsDeprecated = False
+  GUIReadOnly = False
+  DoNotUse = False
+  UnitGroup = Nothing
+  Category = Data
+  InputAid = FreeInput
+  IdentifyingName = EPLAN.Page.UserSupplementaryField77
+  IsAssigned = True
+  IsPropertyLicensed = True
+  IsInternal = False
+  IsNamePart = False
+  IsReadOnly = False
+  Type = MultilangString
+  MaxIndex = 0
+  IsIndexed = False
+  Name = User supplementary field 77
+
+Array Index: 405
+Property ID: EPLAN.Page.UserSupplementaryField76
+Numeric ID: 59808
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.UserDefinedPropertyDefinition
+  IsDeprecated = False
+  GUIReadOnly = False
+  DoNotUse = False
+  UnitGroup = Nothing
+  Category = Data
+  InputAid = FreeInput
+  IdentifyingName = EPLAN.Page.UserSupplementaryField76
+  IsAssigned = True
+  IsPropertyLicensed = True
+  IsInternal = False
+  IsNamePart = False
+  IsReadOnly = False
+  Type = MultilangString
+  MaxIndex = 0
+  IsIndexed = False
+  Name = User supplementary field 76
+
+Array Index: 406
+Property ID: EPLAN.Page.UserSupplementaryField75
+Numeric ID: 59809
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.UserDefinedPropertyDefinition
+  IsDeprecated = False
+  GUIReadOnly = False
+  DoNotUse = False
+  UnitGroup = Nothing
+  Category = Data
+  InputAid = FreeInput
+  IdentifyingName = EPLAN.Page.UserSupplementaryField75
+  IsAssigned = True
+  IsPropertyLicensed = True
+  IsInternal = False
+  IsNamePart = False
+  IsReadOnly = False
+  Type = MultilangString
+  MaxIndex = 0
+  IsIndexed = False
+  Name = User supplementary field 75
+
+Array Index: 407
+Property ID: EPLAN.Page.UserSupplementaryField74
+Numeric ID: 59810
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.UserDefinedPropertyDefinition
+  IsDeprecated = False
+  GUIReadOnly = False
+  DoNotUse = False
+  UnitGroup = Nothing
+  Category = Data
+  InputAid = FreeInput
+  IdentifyingName = EPLAN.Page.UserSupplementaryField74
+  IsAssigned = True
+  IsPropertyLicensed = True
+  IsInternal = False
+  IsNamePart = False
+  IsReadOnly = False
+  Type = MultilangString
+  MaxIndex = 0
+  IsIndexed = False
+  Name = User supplementary field 74
+
+Array Index: 408
+Property ID: EPLAN.Page.UserSupplementaryField73
+Numeric ID: 59811
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.UserDefinedPropertyDefinition
+  IsDeprecated = False
+  GUIReadOnly = False
+  DoNotUse = False
+  UnitGroup = Nothing
+  Category = Data
+  InputAid = FreeInput
+  IdentifyingName = EPLAN.Page.UserSupplementaryField73
+  IsAssigned = True
+  IsPropertyLicensed = True
+  IsInternal = False
+  IsNamePart = False
+  IsReadOnly = False
+  Type = MultilangString
+  MaxIndex = 0
+  IsIndexed = False
+  Name = User supplementary field 73
+
+Array Index: 409
+Property ID: EPLAN.Page.UserSupplementaryField72
+Numeric ID: 59812
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.UserDefinedPropertyDefinition
+  IsDeprecated = False
+  GUIReadOnly = False
+  DoNotUse = False
+  UnitGroup = Nothing
+  Category = Data
+  InputAid = FreeInput
+  IdentifyingName = EPLAN.Page.UserSupplementaryField72
+  IsAssigned = True
+  IsPropertyLicensed = True
+  IsInternal = False
+  IsNamePart = False
+  IsReadOnly = False
+  Type = MultilangString
+  MaxIndex = 0
+  IsIndexed = False
+  Name = User supplementary field 72
+
+Array Index: 410
+Property ID: EPLAN.Page.UserSupplementaryField71
+Numeric ID: 59813
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.UserDefinedPropertyDefinition
+  IsDeprecated = False
+  GUIReadOnly = False
+  DoNotUse = False
+  UnitGroup = Nothing
+  Category = Data
+  InputAid = FreeInput
+  IdentifyingName = EPLAN.Page.UserSupplementaryField71
+  IsAssigned = True
+  IsPropertyLicensed = True
+  IsInternal = False
+  IsNamePart = False
+  IsReadOnly = False
+  Type = MultilangString
+  MaxIndex = 0
+  IsIndexed = False
+  Name = User supplementary field 71
+
+Array Index: 411
+Property ID: EPLAN.Page.UserSupplementaryField70
+Numeric ID: 59814
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.UserDefinedPropertyDefinition
+  IsDeprecated = False
+  GUIReadOnly = False
+  DoNotUse = False
+  UnitGroup = Nothing
+  Category = Data
+  InputAid = FreeInput
+  IdentifyingName = EPLAN.Page.UserSupplementaryField70
+  IsAssigned = True
+  IsPropertyLicensed = True
+  IsInternal = False
+  IsNamePart = False
+  IsReadOnly = False
+  Type = MultilangString
+  MaxIndex = 0
+  IsIndexed = False
+  Name = User supplementary field 70
+
+Array Index: 412
+Property ID: EPLAN.Page.UserSupplementaryField69
+Numeric ID: 59815
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.UserDefinedPropertyDefinition
+  IsDeprecated = False
+  GUIReadOnly = False
+  DoNotUse = False
+  UnitGroup = Nothing
+  Category = Data
+  InputAid = FreeInput
+  IdentifyingName = EPLAN.Page.UserSupplementaryField69
+  IsAssigned = True
+  IsPropertyLicensed = True
+  IsInternal = False
+  IsNamePart = False
+  IsReadOnly = False
+  Type = MultilangString
+  MaxIndex = 0
+  IsIndexed = False
+  Name = User supplementary field 69
+
+Array Index: 413
+Property ID: EPLAN.Page.UserSupplementaryField68
+Numeric ID: 59816
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.UserDefinedPropertyDefinition
+  IsDeprecated = False
+  GUIReadOnly = False
+  DoNotUse = False
+  UnitGroup = Nothing
+  Category = Data
+  InputAid = FreeInput
+  IdentifyingName = EPLAN.Page.UserSupplementaryField68
+  IsAssigned = True
+  IsPropertyLicensed = True
+  IsInternal = False
+  IsNamePart = False
+  IsReadOnly = False
+  Type = MultilangString
+  MaxIndex = 0
+  IsIndexed = False
+  Name = User supplementary field 68
+
+Array Index: 414
+Property ID: EPLAN.Page.UserSupplementaryField67
+Numeric ID: 59817
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.UserDefinedPropertyDefinition
+  IsDeprecated = False
+  GUIReadOnly = False
+  DoNotUse = False
+  UnitGroup = Nothing
+  Category = Data
+  InputAid = FreeInput
+  IdentifyingName = EPLAN.Page.UserSupplementaryField67
+  IsAssigned = True
+  IsPropertyLicensed = True
+  IsInternal = False
+  IsNamePart = False
+  IsReadOnly = False
+  Type = MultilangString
+  MaxIndex = 0
+  IsIndexed = False
+  Name = User supplementary field 67
+
+Array Index: 415
+Property ID: EPLAN.Page.UserSupplementaryField66
+Numeric ID: 59818
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.UserDefinedPropertyDefinition
+  IsDeprecated = False
+  GUIReadOnly = False
+  DoNotUse = False
+  UnitGroup = Nothing
+  Category = Data
+  InputAid = FreeInput
+  IdentifyingName = EPLAN.Page.UserSupplementaryField66
+  IsAssigned = True
+  IsPropertyLicensed = True
+  IsInternal = False
+  IsNamePart = False
+  IsReadOnly = False
+  Type = MultilangString
+  MaxIndex = 0
+  IsIndexed = False
+  Name = User supplementary field 66
+
+Array Index: 416
+Property ID: EPLAN.Page.UserSupplementaryField65
+Numeric ID: 59819
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.UserDefinedPropertyDefinition
+  IsDeprecated = False
+  GUIReadOnly = False
+  DoNotUse = False
+  UnitGroup = Nothing
+  Category = Data
+  InputAid = FreeInput
+  IdentifyingName = EPLAN.Page.UserSupplementaryField65
+  IsAssigned = True
+  IsPropertyLicensed = True
+  IsInternal = False
+  IsNamePart = False
+  IsReadOnly = False
+  Type = MultilangString
+  MaxIndex = 0
+  IsIndexed = False
+  Name = User supplementary field 65
+
+Array Index: 417
+Property ID: EPLAN.Page.UserSupplementaryField64
+Numeric ID: 59820
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.UserDefinedPropertyDefinition
+  IsDeprecated = False
+  GUIReadOnly = False
+  DoNotUse = False
+  UnitGroup = Nothing
+  Category = Data
+  InputAid = FreeInput
+  IdentifyingName = EPLAN.Page.UserSupplementaryField64
+  IsAssigned = True
+  IsPropertyLicensed = True
+  IsInternal = False
+  IsNamePart = False
+  IsReadOnly = False
+  Type = MultilangString
+  MaxIndex = 0
+  IsIndexed = False
+  Name = User supplementary field 64
+
+Array Index: 418
+Property ID: EPLAN.Page.UserSupplementaryField63
+Numeric ID: 59821
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.UserDefinedPropertyDefinition
+  IsDeprecated = False
+  GUIReadOnly = False
+  DoNotUse = False
+  UnitGroup = Nothing
+  Category = Data
+  InputAid = FreeInput
+  IdentifyingName = EPLAN.Page.UserSupplementaryField63
+  IsAssigned = True
+  IsPropertyLicensed = True
+  IsInternal = False
+  IsNamePart = False
+  IsReadOnly = False
+  Type = MultilangString
+  MaxIndex = 0
+  IsIndexed = False
+  Name = User supplementary field 63
+
+Array Index: 419
+Property ID: EPLAN.Page.UserSupplementaryField62
+Numeric ID: 59822
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.UserDefinedPropertyDefinition
+  IsDeprecated = False
+  GUIReadOnly = False
+  DoNotUse = False
+  UnitGroup = Nothing
+  Category = Data
+  InputAid = FreeInput
+  IdentifyingName = EPLAN.Page.UserSupplementaryField62
+  IsAssigned = True
+  IsPropertyLicensed = True
+  IsInternal = False
+  IsNamePart = False
+  IsReadOnly = False
+  Type = MultilangString
+  MaxIndex = 0
+  IsIndexed = False
+  Name = User supplementary field 62
+
+Array Index: 420
+Property ID: EPLAN.Page.UserSupplementaryField61
+Numeric ID: 59823
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.UserDefinedPropertyDefinition
+  IsDeprecated = False
+  GUIReadOnly = False
+  DoNotUse = False
+  UnitGroup = Nothing
+  Category = Data
+  InputAid = FreeInput
+  IdentifyingName = EPLAN.Page.UserSupplementaryField61
+  IsAssigned = True
+  IsPropertyLicensed = True
+  IsInternal = False
+  IsNamePart = False
+  IsReadOnly = False
+  Type = MultilangString
+  MaxIndex = 0
+  IsIndexed = False
+  Name = User supplementary field 61
+
+Array Index: 421
+Property ID: EPLAN.Page.UserSupplementaryField60
+Numeric ID: 59824
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.UserDefinedPropertyDefinition
+  IsDeprecated = False
+  GUIReadOnly = False
+  DoNotUse = False
+  UnitGroup = Nothing
+  Category = Data
+  InputAid = FreeInput
+  IdentifyingName = EPLAN.Page.UserSupplementaryField60
+  IsAssigned = True
+  IsPropertyLicensed = True
+  IsInternal = False
+  IsNamePart = False
+  IsReadOnly = False
+  Type = MultilangString
+  MaxIndex = 0
+  IsIndexed = False
+  Name = User supplementary field 60
+
+Array Index: 422
+Property ID: EPLAN.Page.UserSupplementaryField59
+Numeric ID: 59825
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.UserDefinedPropertyDefinition
+  IsDeprecated = False
+  GUIReadOnly = False
+  DoNotUse = False
+  UnitGroup = Nothing
+  Category = Data
+  InputAid = FreeInput
+  IdentifyingName = EPLAN.Page.UserSupplementaryField59
+  IsAssigned = True
+  IsPropertyLicensed = True
+  IsInternal = False
+  IsNamePart = False
+  IsReadOnly = False
+  Type = MultilangString
+  MaxIndex = 0
+  IsIndexed = False
+  Name = User supplementary field 59
+
+Array Index: 423
+Property ID: EPLAN.Page.UserSupplementaryField58
+Numeric ID: 59826
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.UserDefinedPropertyDefinition
+  IsDeprecated = False
+  GUIReadOnly = False
+  DoNotUse = False
+  UnitGroup = Nothing
+  Category = Data
+  InputAid = FreeInput
+  IdentifyingName = EPLAN.Page.UserSupplementaryField58
+  IsAssigned = True
+  IsPropertyLicensed = True
+  IsInternal = False
+  IsNamePart = False
+  IsReadOnly = False
+  Type = MultilangString
+  MaxIndex = 0
+  IsIndexed = False
+  Name = User supplementary field 58
+
+Array Index: 424
+Property ID: EPLAN.Page.UserSupplementaryField57
+Numeric ID: 59827
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.UserDefinedPropertyDefinition
+  IsDeprecated = False
+  GUIReadOnly = False
+  DoNotUse = False
+  UnitGroup = Nothing
+  Category = Data
+  InputAid = FreeInput
+  IdentifyingName = EPLAN.Page.UserSupplementaryField57
+  IsAssigned = True
+  IsPropertyLicensed = True
+  IsInternal = False
+  IsNamePart = False
+  IsReadOnly = False
+  Type = MultilangString
+  MaxIndex = 0
+  IsIndexed = False
+  Name = User supplementary field 57
+
+Array Index: 425
+Property ID: EPLAN.Page.UserSupplementaryField56
+Numeric ID: 59828
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.UserDefinedPropertyDefinition
+  IsDeprecated = False
+  GUIReadOnly = False
+  DoNotUse = False
+  UnitGroup = Nothing
+  Category = Data
+  InputAid = FreeInput
+  IdentifyingName = EPLAN.Page.UserSupplementaryField56
+  IsAssigned = True
+  IsPropertyLicensed = True
+  IsInternal = False
+  IsNamePart = False
+  IsReadOnly = False
+  Type = MultilangString
+  MaxIndex = 0
+  IsIndexed = False
+  Name = User supplementary field 56
+
+Array Index: 426
+Property ID: EPLAN.Page.UserSupplementaryField55
+Numeric ID: 59829
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.UserDefinedPropertyDefinition
+  IsDeprecated = False
+  GUIReadOnly = False
+  DoNotUse = False
+  UnitGroup = Nothing
+  Category = Data
+  InputAid = FreeInput
+  IdentifyingName = EPLAN.Page.UserSupplementaryField55
+  IsAssigned = True
+  IsPropertyLicensed = True
+  IsInternal = False
+  IsNamePart = False
+  IsReadOnly = False
+  Type = MultilangString
+  MaxIndex = 0
+  IsIndexed = False
+  Name = User supplementary field 55
+
+Array Index: 427
+Property ID: EPLAN.Page.UserSupplementaryField54
+Numeric ID: 59830
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.UserDefinedPropertyDefinition
+  IsDeprecated = False
+  GUIReadOnly = False
+  DoNotUse = False
+  UnitGroup = Nothing
+  Category = Data
+  InputAid = FreeInput
+  IdentifyingName = EPLAN.Page.UserSupplementaryField54
+  IsAssigned = True
+  IsPropertyLicensed = True
+  IsInternal = False
+  IsNamePart = False
+  IsReadOnly = False
+  Type = MultilangString
+  MaxIndex = 0
+  IsIndexed = False
+  Name = User supplementary field 54
+
+Array Index: 428
+Property ID: EPLAN.Page.UserSupplementaryField53
+Numeric ID: 59831
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.UserDefinedPropertyDefinition
+  IsDeprecated = False
+  GUIReadOnly = False
+  DoNotUse = False
+  UnitGroup = Nothing
+  Category = Data
+  InputAid = FreeInput
+  IdentifyingName = EPLAN.Page.UserSupplementaryField53
+  IsAssigned = True
+  IsPropertyLicensed = True
+  IsInternal = False
+  IsNamePart = False
+  IsReadOnly = False
+  Type = MultilangString
+  MaxIndex = 0
+  IsIndexed = False
+  Name = User supplementary field 53
+
+Array Index: 429
+Property ID: EPLAN.Page.UserSupplementaryField52
+Numeric ID: 59832
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.UserDefinedPropertyDefinition
+  IsDeprecated = False
+  GUIReadOnly = False
+  DoNotUse = False
+  UnitGroup = Nothing
+  Category = Data
+  InputAid = FreeInput
+  IdentifyingName = EPLAN.Page.UserSupplementaryField52
+  IsAssigned = True
+  IsPropertyLicensed = True
+  IsInternal = False
+  IsNamePart = False
+  IsReadOnly = False
+  Type = MultilangString
+  MaxIndex = 0
+  IsIndexed = False
+  Name = User supplementary field 52
+
+Array Index: 430
+Property ID: EPLAN.Page.UserSupplementaryField51
+Numeric ID: 59833
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.UserDefinedPropertyDefinition
+  IsDeprecated = False
+  GUIReadOnly = False
+  DoNotUse = False
+  UnitGroup = Nothing
+  Category = Data
+  InputAid = FreeInput
+  IdentifyingName = EPLAN.Page.UserSupplementaryField51
+  IsAssigned = True
+  IsPropertyLicensed = True
+  IsInternal = False
+  IsNamePart = False
+  IsReadOnly = False
+  Type = MultilangString
+  MaxIndex = 0
+  IsIndexed = False
+  Name = User supplementary field 51
+
+Array Index: 431
+Property ID: EPLAN.Page.UserSupplementaryField50
+Numeric ID: 59834
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.UserDefinedPropertyDefinition
+  IsDeprecated = False
+  GUIReadOnly = False
+  DoNotUse = False
+  UnitGroup = Nothing
+  Category = Data
+  InputAid = FreeInput
+  IdentifyingName = EPLAN.Page.UserSupplementaryField50
+  IsAssigned = True
+  IsPropertyLicensed = True
+  IsInternal = False
+  IsNamePart = False
+  IsReadOnly = False
+  Type = MultilangString
+  MaxIndex = 0
+  IsIndexed = False
+  Name = User supplementary field 50
+
+Array Index: 432
+Property ID: EPLAN.Page.UserSupplementaryField49
+Numeric ID: 59835
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.UserDefinedPropertyDefinition
+  IsDeprecated = False
+  GUIReadOnly = False
+  DoNotUse = False
+  UnitGroup = Nothing
+  Category = Data
+  InputAid = FreeInput
+  IdentifyingName = EPLAN.Page.UserSupplementaryField49
+  IsAssigned = True
+  IsPropertyLicensed = True
+  IsInternal = False
+  IsNamePart = False
+  IsReadOnly = False
+  Type = MultilangString
+  MaxIndex = 0
+  IsIndexed = False
+  Name = User supplementary field 49
+
+Array Index: 433
+Property ID: EPLAN.Page.UserSupplementaryField48
+Numeric ID: 59836
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.UserDefinedPropertyDefinition
+  IsDeprecated = False
+  GUIReadOnly = False
+  DoNotUse = False
+  UnitGroup = Nothing
+  Category = Data
+  InputAid = FreeInput
+  IdentifyingName = EPLAN.Page.UserSupplementaryField48
+  IsAssigned = True
+  IsPropertyLicensed = True
+  IsInternal = False
+  IsNamePart = False
+  IsReadOnly = False
+  Type = MultilangString
+  MaxIndex = 0
+  IsIndexed = False
+  Name = User supplementary field 48
+
+Array Index: 434
+Property ID: EPLAN.Page.UserSupplementaryField47
+Numeric ID: 59837
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.UserDefinedPropertyDefinition
+  IsDeprecated = False
+  GUIReadOnly = False
+  DoNotUse = False
+  UnitGroup = Nothing
+  Category = Data
+  InputAid = FreeInput
+  IdentifyingName = EPLAN.Page.UserSupplementaryField47
+  IsAssigned = True
+  IsPropertyLicensed = True
+  IsInternal = False
+  IsNamePart = False
+  IsReadOnly = False
+  Type = MultilangString
+  MaxIndex = 0
+  IsIndexed = False
+  Name = User supplementary field 47
+
+Array Index: 435
+Property ID: EPLAN.Page.UserSupplementaryField46
+Numeric ID: 59838
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.UserDefinedPropertyDefinition
+  IsDeprecated = False
+  GUIReadOnly = False
+  DoNotUse = False
+  UnitGroup = Nothing
+  Category = Data
+  InputAid = FreeInput
+  IdentifyingName = EPLAN.Page.UserSupplementaryField46
+  IsAssigned = True
+  IsPropertyLicensed = True
+  IsInternal = False
+  IsNamePart = False
+  IsReadOnly = False
+  Type = MultilangString
+  MaxIndex = 0
+  IsIndexed = False
+  Name = User supplementary field 46
+
+Array Index: 436
+Property ID: EPLAN.Page.UserSupplementaryField45
+Numeric ID: 59839
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.UserDefinedPropertyDefinition
+  IsDeprecated = False
+  GUIReadOnly = False
+  DoNotUse = False
+  UnitGroup = Nothing
+  Category = Data
+  InputAid = FreeInput
+  IdentifyingName = EPLAN.Page.UserSupplementaryField45
+  IsAssigned = True
+  IsPropertyLicensed = True
+  IsInternal = False
+  IsNamePart = False
+  IsReadOnly = False
+  Type = MultilangString
+  MaxIndex = 0
+  IsIndexed = False
+  Name = User supplementary field 45
+
+Array Index: 437
+Property ID: EPLAN.Page.UserSupplementaryField44
+Numeric ID: 59840
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.UserDefinedPropertyDefinition
+  IsDeprecated = False
+  GUIReadOnly = False
+  DoNotUse = False
+  UnitGroup = Nothing
+  Category = Data
+  InputAid = FreeInput
+  IdentifyingName = EPLAN.Page.UserSupplementaryField44
+  IsAssigned = True
+  IsPropertyLicensed = True
+  IsInternal = False
+  IsNamePart = False
+  IsReadOnly = False
+  Type = MultilangString
+  MaxIndex = 0
+  IsIndexed = False
+  Name = User supplementary field 44
+
+Array Index: 438
+Property ID: EPLAN.Page.UserSupplementaryField43
+Numeric ID: 59841
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.UserDefinedPropertyDefinition
+  IsDeprecated = False
+  GUIReadOnly = False
+  DoNotUse = False
+  UnitGroup = Nothing
+  Category = Data
+  InputAid = FreeInput
+  IdentifyingName = EPLAN.Page.UserSupplementaryField43
+  IsAssigned = True
+  IsPropertyLicensed = True
+  IsInternal = False
+  IsNamePart = False
+  IsReadOnly = False
+  Type = MultilangString
+  MaxIndex = 0
+  IsIndexed = False
+  Name = User supplementary field 43
+
+Array Index: 439
+Property ID: EPLAN.Page.UserSupplementaryField42
+Numeric ID: 59842
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.UserDefinedPropertyDefinition
+  IsDeprecated = False
+  GUIReadOnly = False
+  DoNotUse = False
+  UnitGroup = Nothing
+  Category = Data
+  InputAid = FreeInput
+  IdentifyingName = EPLAN.Page.UserSupplementaryField42
+  IsAssigned = True
+  IsPropertyLicensed = True
+  IsInternal = False
+  IsNamePart = False
+  IsReadOnly = False
+  Type = MultilangString
+  MaxIndex = 0
+  IsIndexed = False
+  Name = User supplementary field 42
+
+Array Index: 440
+Property ID: EPLAN.Page.UserSupplementaryField41
+Numeric ID: 59843
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.UserDefinedPropertyDefinition
+  IsDeprecated = False
+  GUIReadOnly = False
+  DoNotUse = False
+  UnitGroup = Nothing
+  Category = Data
+  InputAid = FreeInput
+  IdentifyingName = EPLAN.Page.UserSupplementaryField41
+  IsAssigned = True
+  IsPropertyLicensed = True
+  IsInternal = False
+  IsNamePart = False
+  IsReadOnly = False
+  Type = MultilangString
+  MaxIndex = 0
+  IsIndexed = False
+  Name = User supplementary field 41
+
+Array Index: 441
+Property ID: EPLAN.Page.UserSupplementaryField40
+Numeric ID: 59844
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.UserDefinedPropertyDefinition
+  IsDeprecated = False
+  GUIReadOnly = False
+  DoNotUse = False
+  UnitGroup = Nothing
+  Category = Data
+  InputAid = FreeInput
+  IdentifyingName = EPLAN.Page.UserSupplementaryField40
+  IsAssigned = True
+  IsPropertyLicensed = True
+  IsInternal = False
+  IsNamePart = False
+  IsReadOnly = False
+  Type = MultilangString
+  MaxIndex = 0
+  IsIndexed = False
+  Name = User supplementary field 40
+
+Array Index: 442
+Property ID: EPLAN.Page.UserSupplementaryField39
+Numeric ID: 59845
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.UserDefinedPropertyDefinition
+  IsDeprecated = False
+  GUIReadOnly = False
+  DoNotUse = False
+  UnitGroup = Nothing
+  Category = Data
+  InputAid = FreeInput
+  IdentifyingName = EPLAN.Page.UserSupplementaryField39
+  IsAssigned = True
+  IsPropertyLicensed = True
+  IsInternal = False
+  IsNamePart = False
+  IsReadOnly = False
+  Type = MultilangString
+  MaxIndex = 0
+  IsIndexed = False
+  Name = User supplementary field 39
+
+Array Index: 443
+Property ID: EPLAN.Page.UserSupplementaryField38
+Numeric ID: 59846
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.UserDefinedPropertyDefinition
+  IsDeprecated = False
+  GUIReadOnly = False
+  DoNotUse = False
+  UnitGroup = Nothing
+  Category = Data
+  InputAid = FreeInput
+  IdentifyingName = EPLAN.Page.UserSupplementaryField38
+  IsAssigned = True
+  IsPropertyLicensed = True
+  IsInternal = False
+  IsNamePart = False
+  IsReadOnly = False
+  Type = MultilangString
+  MaxIndex = 0
+  IsIndexed = False
+  Name = User supplementary field 38
+
+Array Index: 444
+Property ID: EPLAN.Page.UserSupplementaryField37
+Numeric ID: 59847
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.UserDefinedPropertyDefinition
+  IsDeprecated = False
+  GUIReadOnly = False
+  DoNotUse = False
+  UnitGroup = Nothing
+  Category = Data
+  InputAid = FreeInput
+  IdentifyingName = EPLAN.Page.UserSupplementaryField37
+  IsAssigned = True
+  IsPropertyLicensed = True
+  IsInternal = False
+  IsNamePart = False
+  IsReadOnly = False
+  Type = MultilangString
+  MaxIndex = 0
+  IsIndexed = False
+  Name = User supplementary field 37
+
+Array Index: 445
+Property ID: EPLAN.Page.UserSupplementaryField36
+Numeric ID: 59848
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.UserDefinedPropertyDefinition
+  IsDeprecated = False
+  GUIReadOnly = False
+  DoNotUse = False
+  UnitGroup = Nothing
+  Category = Data
+  InputAid = FreeInput
+  IdentifyingName = EPLAN.Page.UserSupplementaryField36
+  IsAssigned = True
+  IsPropertyLicensed = True
+  IsInternal = False
+  IsNamePart = False
+  IsReadOnly = False
+  Type = MultilangString
+  MaxIndex = 0
+  IsIndexed = False
+  Name = User supplementary field 36
+
+Array Index: 446
+Property ID: EPLAN.Page.UserSupplementaryField35
+Numeric ID: 59849
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.UserDefinedPropertyDefinition
+  IsDeprecated = False
+  GUIReadOnly = False
+  DoNotUse = False
+  UnitGroup = Nothing
+  Category = Data
+  InputAid = FreeInput
+  IdentifyingName = EPLAN.Page.UserSupplementaryField35
+  IsAssigned = True
+  IsPropertyLicensed = True
+  IsInternal = False
+  IsNamePart = False
+  IsReadOnly = False
+  Type = MultilangString
+  MaxIndex = 0
+  IsIndexed = False
+  Name = User supplementary field 35
+
+Array Index: 447
+Property ID: EPLAN.Page.UserSupplementaryField34
+Numeric ID: 59850
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.UserDefinedPropertyDefinition
+  IsDeprecated = False
+  GUIReadOnly = False
+  DoNotUse = False
+  UnitGroup = Nothing
+  Category = Data
+  InputAid = FreeInput
+  IdentifyingName = EPLAN.Page.UserSupplementaryField34
+  IsAssigned = True
+  IsPropertyLicensed = True
+  IsInternal = False
+  IsNamePart = False
+  IsReadOnly = False
+  Type = MultilangString
+  MaxIndex = 0
+  IsIndexed = False
+  Name = User supplementary field 34
+
+Array Index: 448
+Property ID: EPLAN.Page.UserSupplementaryField33
+Numeric ID: 59851
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.UserDefinedPropertyDefinition
+  IsDeprecated = False
+  GUIReadOnly = False
+  DoNotUse = False
+  UnitGroup = Nothing
+  Category = Data
+  InputAid = FreeInput
+  IdentifyingName = EPLAN.Page.UserSupplementaryField33
+  IsAssigned = True
+  IsPropertyLicensed = True
+  IsInternal = False
+  IsNamePart = False
+  IsReadOnly = False
+  Type = MultilangString
+  MaxIndex = 0
+  IsIndexed = False
+  Name = User supplementary field 33
+
+Array Index: 449
+Property ID: EPLAN.Page.UserSupplementaryField32
+Numeric ID: 59852
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.UserDefinedPropertyDefinition
+  IsDeprecated = False
+  GUIReadOnly = False
+  DoNotUse = False
+  UnitGroup = Nothing
+  Category = Data
+  InputAid = FreeInput
+  IdentifyingName = EPLAN.Page.UserSupplementaryField32
+  IsAssigned = True
+  IsPropertyLicensed = True
+  IsInternal = False
+  IsNamePart = False
+  IsReadOnly = False
+  Type = MultilangString
+  MaxIndex = 0
+  IsIndexed = False
+  Name = User supplementary field 32
+
+Array Index: 450
+Property ID: EPLAN.Page.UserSupplementaryField31
+Numeric ID: 59853
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.UserDefinedPropertyDefinition
+  IsDeprecated = False
+  GUIReadOnly = False
+  DoNotUse = False
+  UnitGroup = Nothing
+  Category = Data
+  InputAid = FreeInput
+  IdentifyingName = EPLAN.Page.UserSupplementaryField31
+  IsAssigned = True
+  IsPropertyLicensed = True
+  IsInternal = False
+  IsNamePart = False
+  IsReadOnly = False
+  Type = MultilangString
+  MaxIndex = 0
+  IsIndexed = False
+  Name = User supplementary field 31
+
+Array Index: 451
+Property ID: EPLAN.Page.UserSupplementaryField30
+Numeric ID: 59854
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.UserDefinedPropertyDefinition
+  IsDeprecated = False
+  GUIReadOnly = False
+  DoNotUse = False
+  UnitGroup = Nothing
+  Category = Data
+  InputAid = FreeInput
+  IdentifyingName = EPLAN.Page.UserSupplementaryField30
+  IsAssigned = True
+  IsPropertyLicensed = True
+  IsInternal = False
+  IsNamePart = False
+  IsReadOnly = False
+  Type = MultilangString
+  MaxIndex = 0
+  IsIndexed = False
+  Name = User supplementary field 30
+
+Array Index: 452
+Property ID: EPLAN.Page.UserSupplementaryField29
+Numeric ID: 59855
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.UserDefinedPropertyDefinition
+  IsDeprecated = False
+  GUIReadOnly = False
+  DoNotUse = False
+  UnitGroup = Nothing
+  Category = Data
+  InputAid = FreeInput
+  IdentifyingName = EPLAN.Page.UserSupplementaryField29
+  IsAssigned = True
+  IsPropertyLicensed = True
+  IsInternal = False
+  IsNamePart = False
+  IsReadOnly = False
+  Type = MultilangString
+  MaxIndex = 0
+  IsIndexed = False
+  Name = User supplementary field 29
+
+Array Index: 453
+Property ID: EPLAN.Page.UserSupplementaryField28
+Numeric ID: 59856
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.UserDefinedPropertyDefinition
+  IsDeprecated = False
+  GUIReadOnly = False
+  DoNotUse = False
+  UnitGroup = Nothing
+  Category = Data
+  InputAid = FreeInput
+  IdentifyingName = EPLAN.Page.UserSupplementaryField28
+  IsAssigned = True
+  IsPropertyLicensed = True
+  IsInternal = False
+  IsNamePart = False
+  IsReadOnly = False
+  Type = MultilangString
+  MaxIndex = 0
+  IsIndexed = False
+  Name = User supplementary field 28
+
+Array Index: 454
+Property ID: EPLAN.Page.UserSupplementaryField27
+Numeric ID: 59857
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.UserDefinedPropertyDefinition
+  IsDeprecated = False
+  GUIReadOnly = False
+  DoNotUse = False
+  UnitGroup = Nothing
+  Category = Data
+  InputAid = FreeInput
+  IdentifyingName = EPLAN.Page.UserSupplementaryField27
+  IsAssigned = True
+  IsPropertyLicensed = True
+  IsInternal = False
+  IsNamePart = False
+  IsReadOnly = False
+  Type = MultilangString
+  MaxIndex = 0
+  IsIndexed = False
+  Name = User supplementary field 27
+
+Array Index: 455
+Property ID: EPLAN.Page.UserSupplementaryField26
+Numeric ID: 59858
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.UserDefinedPropertyDefinition
+  IsDeprecated = False
+  GUIReadOnly = False
+  DoNotUse = False
+  UnitGroup = Nothing
+  Category = Data
+  InputAid = FreeInput
+  IdentifyingName = EPLAN.Page.UserSupplementaryField26
+  IsAssigned = True
+  IsPropertyLicensed = True
+  IsInternal = False
+  IsNamePart = False
+  IsReadOnly = False
+  Type = MultilangString
+  MaxIndex = 0
+  IsIndexed = False
+  Name = User supplementary field 26
+
+Array Index: 456
+Property ID: EPLAN.Page.UserSupplementaryField25
+Numeric ID: 59859
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.UserDefinedPropertyDefinition
+  IsDeprecated = False
+  GUIReadOnly = False
+  DoNotUse = False
+  UnitGroup = Nothing
+  Category = Data
+  InputAid = FreeInput
+  IdentifyingName = EPLAN.Page.UserSupplementaryField25
+  IsAssigned = True
+  IsPropertyLicensed = True
+  IsInternal = False
+  IsNamePart = False
+  IsReadOnly = False
+  Type = MultilangString
+  MaxIndex = 0
+  IsIndexed = False
+  Name = User supplementary field 25
+
+Array Index: 457
+Property ID: EPLAN.Page.UserSupplementaryField24
+Numeric ID: 59860
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.UserDefinedPropertyDefinition
+  IsDeprecated = False
+  GUIReadOnly = False
+  DoNotUse = False
+  UnitGroup = Nothing
+  Category = Data
+  InputAid = FreeInput
+  IdentifyingName = EPLAN.Page.UserSupplementaryField24
+  IsAssigned = True
+  IsPropertyLicensed = True
+  IsInternal = False
+  IsNamePart = False
+  IsReadOnly = False
+  Type = MultilangString
+  MaxIndex = 0
+  IsIndexed = False
+  Name = User supplementary field 24
+
+Array Index: 458
+Property ID: EPLAN.Page.UserSupplementaryField23
+Numeric ID: 59861
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.UserDefinedPropertyDefinition
+  IsDeprecated = False
+  GUIReadOnly = False
+  DoNotUse = False
+  UnitGroup = Nothing
+  Category = Data
+  InputAid = FreeInput
+  IdentifyingName = EPLAN.Page.UserSupplementaryField23
+  IsAssigned = True
+  IsPropertyLicensed = True
+  IsInternal = False
+  IsNamePart = False
+  IsReadOnly = False
+  Type = MultilangString
+  MaxIndex = 0
+  IsIndexed = False
+  Name = User supplementary field 23
+
+Array Index: 459
+Property ID: EPLAN.Page.UserSupplementaryField22
+Numeric ID: 59862
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.UserDefinedPropertyDefinition
+  IsDeprecated = False
+  GUIReadOnly = False
+  DoNotUse = False
+  UnitGroup = Nothing
+  Category = Data
+  InputAid = FreeInput
+  IdentifyingName = EPLAN.Page.UserSupplementaryField22
+  IsAssigned = True
+  IsPropertyLicensed = True
+  IsInternal = False
+  IsNamePart = False
+  IsReadOnly = False
+  Type = MultilangString
+  MaxIndex = 0
+  IsIndexed = False
+  Name = User supplementary field 22
+
+Array Index: 460
+Property ID: EPLAN.Page.UserSupplementaryField21
+Numeric ID: 59863
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.UserDefinedPropertyDefinition
+  IsDeprecated = False
+  GUIReadOnly = False
+  DoNotUse = False
+  UnitGroup = Nothing
+  Category = Data
+  InputAid = FreeInput
+  IdentifyingName = EPLAN.Page.UserSupplementaryField21
+  IsAssigned = True
+  IsPropertyLicensed = True
+  IsInternal = False
+  IsNamePart = False
+  IsReadOnly = False
+  Type = MultilangString
+  MaxIndex = 0
+  IsIndexed = False
+  Name = User supplementary field 21
+
+Array Index: 461
+Property ID: EPLAN.Page.UserSupplementaryField20
+Numeric ID: 59864
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.UserDefinedPropertyDefinition
+  IsDeprecated = False
+  GUIReadOnly = False
+  DoNotUse = False
+  UnitGroup = Nothing
+  Category = Data
+  InputAid = FreeInput
+  IdentifyingName = EPLAN.Page.UserSupplementaryField20
+  IsAssigned = True
+  IsPropertyLicensed = True
+  IsInternal = False
+  IsNamePart = False
+  IsReadOnly = False
+  Type = MultilangString
+  MaxIndex = 0
+  IsIndexed = False
+  Name = User supplementary field 20
+
+Array Index: 462
+Property ID: EPLAN.Page.UserSupplementaryField19
+Numeric ID: 59865
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.UserDefinedPropertyDefinition
+  IsDeprecated = False
+  GUIReadOnly = False
+  DoNotUse = False
+  UnitGroup = Nothing
+  Category = Data
+  InputAid = FreeInput
+  IdentifyingName = EPLAN.Page.UserSupplementaryField19
+  IsAssigned = True
+  IsPropertyLicensed = True
+  IsInternal = False
+  IsNamePart = False
+  IsReadOnly = False
+  Type = MultilangString
+  MaxIndex = 0
+  IsIndexed = False
+  Name = User supplementary field 19
+
+Array Index: 463
+Property ID: EPLAN.Page.UserSupplementaryField18
+Numeric ID: 59866
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.UserDefinedPropertyDefinition
+  IsDeprecated = False
+  GUIReadOnly = False
+  DoNotUse = False
+  UnitGroup = Nothing
+  Category = Data
+  InputAid = FreeInput
+  IdentifyingName = EPLAN.Page.UserSupplementaryField18
+  IsAssigned = True
+  IsPropertyLicensed = True
+  IsInternal = False
+  IsNamePart = False
+  IsReadOnly = False
+  Type = MultilangString
+  MaxIndex = 0
+  IsIndexed = False
+  Name = User supplementary field 18
+
+Array Index: 464
+Property ID: EPLAN.Page.UserSupplementaryField17
+Numeric ID: 59867
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.UserDefinedPropertyDefinition
+  IsDeprecated = False
+  GUIReadOnly = False
+  DoNotUse = False
+  UnitGroup = Nothing
+  Category = Data
+  InputAid = FreeInput
+  IdentifyingName = EPLAN.Page.UserSupplementaryField17
+  IsAssigned = True
+  IsPropertyLicensed = True
+  IsInternal = False
+  IsNamePart = False
+  IsReadOnly = False
+  Type = MultilangString
+  MaxIndex = 0
+  IsIndexed = False
+  Name = User supplementary field 17
+
+Array Index: 465
+Property ID: EPLAN.Page.UserSupplementaryField16
+Numeric ID: 59868
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.UserDefinedPropertyDefinition
+  IsDeprecated = False
+  GUIReadOnly = False
+  DoNotUse = False
+  UnitGroup = Nothing
+  Category = Data
+  InputAid = FreeInput
+  IdentifyingName = EPLAN.Page.UserSupplementaryField16
+  IsAssigned = True
+  IsPropertyLicensed = True
+  IsInternal = False
+  IsNamePart = False
+  IsReadOnly = False
+  Type = MultilangString
+  MaxIndex = 0
+  IsIndexed = False
+  Name = User supplementary field 16
+
+Array Index: 466
+Property ID: EPLAN.Page.UserSupplementaryField15
+Numeric ID: 59869
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.UserDefinedPropertyDefinition
+  IsDeprecated = False
+  GUIReadOnly = False
+  DoNotUse = False
+  UnitGroup = Nothing
+  Category = Data
+  InputAid = FreeInput
+  IdentifyingName = EPLAN.Page.UserSupplementaryField15
+  IsAssigned = True
+  IsPropertyLicensed = True
+  IsInternal = False
+  IsNamePart = False
+  IsReadOnly = False
+  Type = MultilangString
+  MaxIndex = 0
+  IsIndexed = False
+  Name = User supplementary field 15
+
+Array Index: 467
+Property ID: EPLAN.Page.UserSupplementaryField14
+Numeric ID: 59870
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.UserDefinedPropertyDefinition
+  IsDeprecated = False
+  GUIReadOnly = False
+  DoNotUse = False
+  UnitGroup = Nothing
+  Category = Data
+  InputAid = FreeInput
+  IdentifyingName = EPLAN.Page.UserSupplementaryField14
+  IsAssigned = True
+  IsPropertyLicensed = True
+  IsInternal = False
+  IsNamePart = False
+  IsReadOnly = False
+  Type = MultilangString
+  MaxIndex = 0
+  IsIndexed = False
+  Name = User supplementary field 14
+
+Array Index: 468
+Property ID: EPLAN.Page.UserSupplementaryField13
+Numeric ID: 59871
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.UserDefinedPropertyDefinition
+  IsDeprecated = False
+  GUIReadOnly = False
+  DoNotUse = False
+  UnitGroup = Nothing
+  Category = Data
+  InputAid = FreeInput
+  IdentifyingName = EPLAN.Page.UserSupplementaryField13
+  IsAssigned = True
+  IsPropertyLicensed = True
+  IsInternal = False
+  IsNamePart = False
+  IsReadOnly = False
+  Type = MultilangString
+  MaxIndex = 0
+  IsIndexed = False
+  Name = User supplementary field 13
+
+Array Index: 469
+Property ID: EPLAN.Page.UserSupplementaryField12
+Numeric ID: 59872
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.UserDefinedPropertyDefinition
+  IsDeprecated = False
+  GUIReadOnly = False
+  DoNotUse = False
+  UnitGroup = Nothing
+  Category = Data
+  InputAid = FreeInput
+  IdentifyingName = EPLAN.Page.UserSupplementaryField12
+  IsAssigned = True
+  IsPropertyLicensed = True
+  IsInternal = False
+  IsNamePart = False
+  IsReadOnly = False
+  Type = MultilangString
+  MaxIndex = 0
+  IsIndexed = False
+  Name = User supplementary field 12
+
+Array Index: 470
+Property ID: EPLAN.Page.UserSupplementaryField11
+Numeric ID: 59873
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.UserDefinedPropertyDefinition
+  IsDeprecated = False
+  GUIReadOnly = False
+  DoNotUse = False
+  UnitGroup = Nothing
+  Category = Data
+  InputAid = FreeInput
+  IdentifyingName = EPLAN.Page.UserSupplementaryField11
+  IsAssigned = True
+  IsPropertyLicensed = True
+  IsInternal = False
+  IsNamePart = False
+  IsReadOnly = False
+  Type = MultilangString
+  MaxIndex = 0
+  IsIndexed = False
+  Name = User supplementary field 11
+
+Array Index: 471
+Property ID: EPLAN.Page.UserSupplementaryField10
+Numeric ID: 59874
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.UserDefinedPropertyDefinition
+  IsDeprecated = False
+  GUIReadOnly = False
+  DoNotUse = False
+  UnitGroup = Nothing
+  Category = Data
+  InputAid = FreeInput
+  IdentifyingName = EPLAN.Page.UserSupplementaryField10
+  IsAssigned = True
+  IsPropertyLicensed = True
+  IsInternal = False
+  IsNamePart = False
+  IsReadOnly = False
+  Type = MultilangString
+  MaxIndex = 0
+  IsIndexed = False
+  Name = User supplementary field 10
+
+Array Index: 472
+Property ID: EPLAN.Page.UserSupplementaryField9
+Numeric ID: 59875
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.UserDefinedPropertyDefinition
+  IsDeprecated = False
+  GUIReadOnly = False
+  DoNotUse = False
+  UnitGroup = Nothing
+  Category = Data
+  InputAid = FreeInput
+  IdentifyingName = EPLAN.Page.UserSupplementaryField9
+  IsAssigned = True
+  IsPropertyLicensed = True
+  IsInternal = False
+  IsNamePart = False
+  IsReadOnly = False
+  Type = MultilangString
+  MaxIndex = 0
+  IsIndexed = False
+  Name = User supplementary field 9
+
+Array Index: 473
+Property ID: EPLAN.Page.UserSupplementaryField8
+Numeric ID: 59876
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.UserDefinedPropertyDefinition
+  IsDeprecated = False
+  GUIReadOnly = False
+  DoNotUse = False
+  UnitGroup = Nothing
+  Category = Data
+  InputAid = FreeInput
+  IdentifyingName = EPLAN.Page.UserSupplementaryField8
+  IsAssigned = True
+  IsPropertyLicensed = True
+  IsInternal = False
+  IsNamePart = False
+  IsReadOnly = False
+  Type = MultilangString
+  MaxIndex = 0
+  IsIndexed = False
+  Name = User supplementary field 8
+
+Array Index: 474
+Property ID: EPLAN.Page.UserSupplementaryField7
+Numeric ID: 59877
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.UserDefinedPropertyDefinition
+  IsDeprecated = False
+  GUIReadOnly = False
+  DoNotUse = False
+  UnitGroup = Nothing
+  Category = Data
+  InputAid = FreeInput
+  IdentifyingName = EPLAN.Page.UserSupplementaryField7
+  IsAssigned = True
+  IsPropertyLicensed = True
+  IsInternal = False
+  IsNamePart = False
+  IsReadOnly = False
+  Type = MultilangString
+  MaxIndex = 0
+  IsIndexed = False
+  Name = User supplementary field 7
+
+Array Index: 475
+Property ID: EPLAN.Page.UserSupplementaryField6
+Numeric ID: 59878
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.UserDefinedPropertyDefinition
+  IsDeprecated = False
+  GUIReadOnly = False
+  DoNotUse = False
+  UnitGroup = Nothing
+  Category = Data
+  InputAid = FreeInput
+  IdentifyingName = EPLAN.Page.UserSupplementaryField6
+  IsAssigned = True
+  IsPropertyLicensed = True
+  IsInternal = False
+  IsNamePart = False
+  IsReadOnly = False
+  Type = MultilangString
+  MaxIndex = 0
+  IsIndexed = False
+  Name = User supplementary field 6
+
+Array Index: 476
+Property ID: EPLAN.Page.UserSupplementaryField5
+Numeric ID: 59879
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.UserDefinedPropertyDefinition
+  IsDeprecated = False
+  GUIReadOnly = False
+  DoNotUse = False
+  UnitGroup = Nothing
+  Category = Data
+  InputAid = FreeInput
+  IdentifyingName = EPLAN.Page.UserSupplementaryField5
+  IsAssigned = True
+  IsPropertyLicensed = True
+  IsInternal = False
+  IsNamePart = False
+  IsReadOnly = False
+  Type = MultilangString
+  MaxIndex = 0
+  IsIndexed = False
+  Name = User supplementary field 5
+
+Array Index: 477
+Property ID: EPLAN.Page.UserSupplementaryField4
+Numeric ID: 59880
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.UserDefinedPropertyDefinition
+  IsDeprecated = False
+  GUIReadOnly = False
+  DoNotUse = False
+  UnitGroup = Nothing
+  Category = Data
+  InputAid = FreeInput
+  IdentifyingName = EPLAN.Page.UserSupplementaryField4
+  IsAssigned = True
+  IsPropertyLicensed = True
+  IsInternal = False
+  IsNamePart = False
+  IsReadOnly = False
+  Type = MultilangString
+  MaxIndex = 0
+  IsIndexed = False
+  Name = User supplementary field 4
+
+Array Index: 478
+Property ID: EPLAN.Page.UserSupplementaryField3
+Numeric ID: 59881
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.UserDefinedPropertyDefinition
+  IsDeprecated = False
+  GUIReadOnly = False
+  DoNotUse = False
+  UnitGroup = Nothing
+  Category = Data
+  InputAid = FreeInput
+  IdentifyingName = EPLAN.Page.UserSupplementaryField3
+  IsAssigned = True
+  IsPropertyLicensed = True
+  IsInternal = False
+  IsNamePart = False
+  IsReadOnly = False
+  Type = MultilangString
+  MaxIndex = 0
+  IsIndexed = False
+  Name = User supplementary field 3
+
+Array Index: 479
+Property ID: EPLAN.Page.UserSupplementaryField2
+Numeric ID: 59882
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.UserDefinedPropertyDefinition
+  IsDeprecated = False
+  GUIReadOnly = False
+  DoNotUse = False
+  UnitGroup = Nothing
+  Category = Data
+  InputAid = FreeInput
+  IdentifyingName = EPLAN.Page.UserSupplementaryField2
+  IsAssigned = True
+  IsPropertyLicensed = True
+  IsInternal = False
+  IsNamePart = False
+  IsReadOnly = False
+  Type = MultilangString
+  MaxIndex = 0
+  IsIndexed = False
+  Name = User supplementary field 2
+
+Array Index: 480
+Property ID: EPLAN.Page.UserSupplementaryField1
+Numeric ID: 59883
+Property Index: 0
+Definition Type: Eplan.EplApi.DataModel.UserDefinedPropertyDefinition
+  IsDeprecated = False
+  GUIReadOnly = False
+  DoNotUse = False
+  UnitGroup = Nothing
+  Category = Data
+  InputAid = FreeInput
+  IdentifyingName = EPLAN.Page.UserSupplementaryField1
+  IsAssigned = True
+  IsPropertyLicensed = True
+  IsInternal = False
+  IsNamePart = False
+  IsReadOnly = False
+  Type = MultilangString
+  MaxIndex = 0
+  IsIndexed = False
+  Name = User supplementary field 1

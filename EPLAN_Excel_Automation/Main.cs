@@ -165,6 +165,77 @@ namespace EplanExcelAutomation
             );
         }
 
+        [DeclareAction("InspectExistingPageProperties")]
+        public void InspectExistingPageProperties()
+        {
+            MessageBox.Show(
+                ApiAssemblyChecker.InspectExistingPageProperties(),
+                "Page Property Inspection"
+            );
+        }
+
+        [DeclareAction("InspectPagePropertyIds")]
+        public void InspectPagePropertyIds()
+        {
+            MessageBox.Show(
+                ApiAssemblyChecker.InspectPagePropertyIds(),
+                "Page Property IDs"
+            );
+        }
+
+        [DeclareAction("TestPagePropertyList")]
+        public void TestPagePropertyList()
+        {
+            MessageBox.Show(
+                ApiAssemblyChecker.TestPagePropertyList(),
+                "Page Property List Test"
+            );
+        }
+
+        [DeclareAction("TestPageCreation")]
+        public void TestPageCreation()
+        {
+            try
+            {
+                string result = ApiAssemblyChecker.TestPageCreation();
+
+                MessageBox.Show(
+                    result,
+                    "EPLAN Page Creation Test",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Information
+                );
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(
+                    ex.ToString(),
+                    "Page Creation Error",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Error
+                );
+            }
+        }
+
+
+        [DeclareAction("InspectStructurePropertyAccess")]
+        public void InspectStructurePropertyAccess()
+        {
+            MessageBox.Show(
+                ApiAssemblyChecker.InspectStructurePropertyAccess(),
+                "Structure Property Inspection"
+            );
+        }
+
+        [DeclareAction("InspectPageNameParts")]
+        public void InspectPageNameParts()
+        {
+            MessageBox.Show(
+                ApiAssemblyChecker.InspectPageNameParts(),
+                "Page NameParts Inspection"
+            );
+        }
+
 
     }
 }
