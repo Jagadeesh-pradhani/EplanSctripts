@@ -283,6 +283,78 @@ namespace EplanExcelAutomation
         }
 
 
+        [DeclareAction("ProjInspectMultiLangString")]
+        public void ProjInspectMultiLangString()
+        {
+            try
+            {
+                string result =
+                    ApiAssemblyChecker.InspectMultiLangString();
+
+                MessageBox.Show(
+                    result,
+                    "MultiLangString Inspection",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Information
+                );
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(
+                    ex.ToString(),
+                    "MultiLangString Inspection Error",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Error
+                );
+            }
+        }
+
+
+        [DeclareAction("ProjInspectPropertyValueSet")]
+        public void ProjInspectPropertyValueSet()
+        {
+            MessageBox.Show(
+                ApiAssemblyChecker.InspectPropertyValueSet(),
+                "PropertyValue Set Inspection"
+            );
+        }
+
+        [DeclareAction("ProjInspectLanguageType")]
+        public void ProjInspectLanguageType()
+        {
+            try
+            {
+                MessageBox.Show(
+                    ApiAssemblyChecker.InspectMultiLangLanguageType(),
+                    "EPLAN Language Type Inspection",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Information
+                );
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.ToString());
+            }
+        }
+
+        [DeclareAction("ProjInspectCreatedPageDescription")]
+        public void ProjInspectCreatedPageDescription()
+        {
+            try
+            {
+                MessageBox.Show(
+                    ApiAssemblyChecker.InspectCreatedPageDescription(),
+                    "Page Description Readback",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Information
+                );
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.ToString());
+            }
+        }
+
 
 
     }

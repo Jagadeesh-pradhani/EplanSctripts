@@ -1714,6 +1714,259 @@ namespace EplanExcelAutomation
         }
 
 
+        public static string InspectMultiLangString()
+        {
+            try
+            {
+                Assembly asm = Assembly.LoadFrom(
+                    @"E:\Eplan\Platform\2026.0.3\Bin\Eplan.EplApi.DataModelu.dll"
+                );
+
+                Type type = null;
+
+                foreach (Assembly loadedAsm in AppDomain.CurrentDomain.GetAssemblies())
+                {
+                    type = loadedAsm.GetType(
+                        "Eplan.EplApi.Base.MultiLangString",
+                        false
+                    );
+
+                    if (type != null)
+                        break;
+                }
+
+                if (type == null)
+                    return "MultiLangString type not found.";
+
+                StringBuilder sb = new StringBuilder();
+
+                sb.AppendLine("MULTILANGSTRING INSPECTION");
+                sb.AppendLine("Type: " + type.FullName);
+
+                sb.AppendLine("\nCONSTRUCTORS:");
+
+                foreach (ConstructorInfo c in type.GetConstructors())
+                    sb.AppendLine(c.ToString());
+
+                sb.AppendLine("\nMETHODS:");
+
+                foreach (MethodInfo m in type.GetMethods(
+                    BindingFlags.Public |
+                    BindingFlags.Instance |
+                    BindingFlags.Static |
+                    BindingFlags.DeclaredOnly))
+                {
+                    sb.AppendLine(m.ToString());
+                }
+
+                return sb.ToString();
+            }
+            catch (Exception ex)
+            {
+                return ex.ToString();
+            }
+        }
+
+        public static string InspectPropertyValueSet()
+        {
+            try
+            {
+                Assembly asm = Assembly.LoadFrom(
+                    @"E:\Eplan\Platform\2026.0.3\Bin\Eplan.EplApi.DataModelu.dll"
+                );
+
+                Type type = asm.GetType(
+                    "Eplan.EplApi.DataModel.PropertyValue"
+                );
+
+                StringBuilder sb = new StringBuilder();
+
+                sb.AppendLine("PROPERTYVALUE SET OVERLOADS");
+
+                foreach (MethodInfo method in type.GetMethods())
+                {
+                    if (method.Name == "Set")
+                        sb.AppendLine(method.ToString());
+                }
+
+                return sb.ToString();
+            }
+            catch (Exception ex)
+            {
+                return ex.ToString();
+            }
+        }
+
+        public static string InspectMultiLangLanguageType()
+        {
+            try
+            {
+                Assembly.LoadFrom(
+                    @"E:\Eplan\Platform\2026.0.3\Bin\Eplan.EplApi.DataModelu.dll"
+                );
+
+                Type multiLangType = null;
+
+                foreach (Assembly a in AppDomain.CurrentDomain.GetAssemblies())
+                {
+                    multiLangType = a.GetType(
+                        "Eplan.EplApi.Base.MultiLangString",
+                        false
+                    );
+
+                    if (multiLangType != null)
+                        break;
+                }
+
+                if (multiLangType == null)
+                    return "MultiLangString type not found.";
+
+                StringBuilder sb = new StringBuilder();
+
+                sb.AppendLine("LANGUAGE TYPE INSPECTION");
+                sb.AppendLine("==============================");
+
+                MethodInfo addString = multiLangType.GetMethod("AddString");
+
+                if (addString == null)
+                    return "AddString method not found.";
+
+                ParameterInfo[] parameters =
+                    addString.GetParameters();
+
+                foreach (ParameterInfo parameter in parameters)
+                {
+                    Type parameterType = parameter.ParameterType;
+
+                    sb.AppendLine();
+                    sb.AppendLine("Parameter: " + parameter.Name);
+                    sb.AppendLine("Type FullName: " + parameterType.FullName);
+                    sb.AppendLine("Assembly: " +
+                        parameterType.Assembly.FullName);
+                    sb.AppendLine("Is Enum: " + parameterType.IsEnum);
+
+                    if (parameterType.IsEnum)
+                    {
+                        sb.AppendLine("Enum Values:");
+
+                        foreach (string name in
+                            Enum.GetNames(parameterType))
+                        {
+                            sb.AppendLine("  " + name);
+                        }
+                    }
+                }
+
+                return sb.ToString();
+            }
+            catch (Exception ex)
+            {
+                return ex.ToString();
+            }
+        }
+
+
+        public static string InspectCreatedPageDescription()
+        {
+            try
+            {
+                Assembly asm = Assembly.LoadFrom(
+                    @"E:\Eplan\Platform\2026.0.3\Bin\Eplan.EplApi.DataModelu.dll"
+                );
+
+                Type managerType = asm.GetType(
+                    "Eplan.EplApi.DataModel.ProjectManager");
+
+                object manager = Activator.CreateInstance(managerType);
+
+                managerType.GetProperty("LockProjectByDefault")
+                    .SetValue(manager, false, null);
+
+                object project = managerType.GetProperty("CurrentProject")
+                    .GetValue(manager, null);
+
+                Type pagePropertyListType = asm.GetType(
+                    "Eplan.EplApi.DataModel.PagePropertyList");
+
+                Type anyPropertyIdType = asm.GetType(
+                    "Eplan.EplApi.DataModel.AnyPropertyId");
+
+                PropertyInfo pagesProperty =
+                    project.GetType().GetProperty("Pages");
+
+                object pages = pagesProperty.GetValue(project, null);
+
+                StringBuilder sb = new StringBuilder();
+
+                sb.AppendLine("PAGE DESCRIPTION READBACK");
+                sb.AppendLine("==============================");
+
+                foreach (object page in
+                    (System.Collections.IEnumerable)pages)
+                {
+                    string identifyingName = Convert.ToString(
+                        page.GetType().GetProperty("IdentifyingName")
+                            .GetValue(page, null));
+
+                    if (identifyingName != "=000+S1/005")
+                        continue;
+
+                    sb.AppendLine("Page: " + identifyingName);
+
+                    object pagePropertyList =
+                        Activator.CreateInstance(
+                            pagePropertyListType,
+                            new object[] { page });
+
+                    object propertyId =
+                        Activator.CreateInstance(anyPropertyIdType);
+
+                    anyPropertyIdType.GetMethod("SetPropertyId")
+                        .Invoke(propertyId, new object[] { 11011 });
+
+                    MethodInfo getProperty =
+                        pagePropertyListType.GetMethod(
+                            "get_Property",
+                            new Type[] { anyPropertyIdType });
+
+                    if (getProperty == null)
+                        throw new Exception("get_Property method not found.");
+
+                    object value = getProperty.Invoke(
+                        pagePropertyList,
+                        new object[] { propertyId });
+
+                    sb.AppendLine("Property ID: 11011");
+
+                    if (value == null)
+                    {
+                        sb.AppendLine("Value: NULL");
+                    }
+                    else
+                    {
+                        sb.AppendLine(
+                            "Display value: " +
+                            value.GetType().GetMethod("GetDisplayString")
+                                .Invoke(value, null));
+
+                        sb.AppendLine(
+                            "PropertyValue type: " + value.GetType().FullName);
+                    }
+
+                    return sb.ToString();
+                }
+
+                return sb.AppendLine(
+                    "Page =000+S1/004 not found.").ToString();
+            }
+            catch (Exception ex)
+            {
+                return ex.ToString();
+            }
+        }
+
+
+
 
     }
 }

@@ -1,7 +1,7 @@
 
 namespace EplanExcelAutomation
 {
-    public static class PageCreationService
+    public class PageCreationService
     {
         private const string DataModelPath =
             @"E:\Eplan\Platform\2026.0.3\Bin\Eplan.EplApi.DataModelu.dll";
@@ -11,6 +11,7 @@ namespace EplanExcelAutomation
 
         private const string ReportPath =
             @"E:\Temp\EPLAN_BulkPageCreation_Report.txt";
+
 
         public static string CreatePages(string excelPath)
         {
@@ -22,142 +23,187 @@ namespace EplanExcelAutomation
 
             try
             {
-                // 1. Read Excel records
-                List<PageListRecord> pages =
+                List<PageListRecord> records =
                     PageListReader.Read(excelPath);
 
                 report.AppendLine("EPLAN BULK PAGE CREATION");
                 report.AppendLine("==============================");
-                report.AppendLine("Excel rows: " + pages.Count);
+                report.AppendLine("Excel rows: " + records.Count);
 
-                // 2. Load EPLAN DataModel
+                // Load DataModel assembly
                 Assembly asm = Assembly.LoadFrom(DataModelPath);
 
-                Type managerType = asm.GetType(
-                    "Eplan.EplApi.DataModel.ProjectManager", true);
+                // Initialize ProjectManager
+                Type managerType =
+                    asm.GetType("Eplan.EplApi.DataModel.ProjectManager");
 
-                object manager = Activator.CreateInstance(managerType);
+                object manager =
+                    Activator.CreateInstance(managerType);
 
                 managerType.GetProperty("LockProjectByDefault")
                     .SetValue(manager, false, null);
 
-                object project = managerType.GetProperty("CurrentProject")
+                object project =
+                    managerType.GetProperty("CurrentProject")
                     .GetValue(manager, null);
 
                 if (project == null)
-                    throw new Exception("No active EPLAN project found.");
+                    throw new Exception("No active EPLAN project.");
 
-                Type projectType = project.GetType();
-
-                string projectName = Convert.ToString(
-                    projectType.GetProperty("ProjectName")
-                        .GetValue(project, null));
+                string projectName =
+                    Convert.ToString(
+                        project.GetType().GetProperty("ProjectName")
+                        .GetValue(project, null)
+                    );
 
                 report.AppendLine("Active project: " + projectName);
 
-                // Safety check
+                // SAFETY GUARD
                 if (!String.Equals(
                     projectName,
                     ExpectedProject,
                     StringComparison.OrdinalIgnoreCase))
                 {
                     throw new Exception(
-                        "Wrong active project. Expected '" +
-                        ExpectedProject + "' but found '" +
-                        projectName + "'. No pages were created.");
+                        "Safety check failed. Active project must be " +
+                        ExpectedProject +
+                        ". No pages were created."
+                    );
                 }
 
-                // 3. Load required EPLAN types
-                Type listType = asm.GetType(
-                    "Eplan.EplApi.DataModel.PagePropertyList", true);
+                // Get required DataModel types
+                Type pagePropertyListType =
+                    asm.GetType(
+                        "Eplan.EplApi.DataModel.PagePropertyList");
 
-                Type idType = asm.GetType(
-                    "Eplan.EplApi.DataModel.AnyPropertyId", true);
+                Type anyPropertyIdType =
+                    asm.GetType(
+                        "Eplan.EplApi.DataModel.AnyPropertyId");
 
-                Type valueType = asm.GetType(
-                    "Eplan.EplApi.DataModel.PropertyValue", true);
+                Type propertyValueType =
+                    asm.GetType(
+                        "Eplan.EplApi.DataModel.PropertyValue");
 
-                Type pageType = asm.GetType(
-                    "Eplan.EplApi.DataModel.Page", true);
+                Type pageType =
+                    asm.GetType(
+                        "Eplan.EplApi.DataModel.Page");
 
-                Type documentType = asm.GetType(
-                    "Eplan.EplApi.DataModel.DocumentTypeManager+DocumentType",
-                    true);
+                Type documentType =
+                    asm.GetType(
+                        "Eplan.EplApi.DataModel.DocumentTypeManager+DocumentType");
 
-                MethodInfo setProperty = listType.GetMethod(
-                    "set_Property",
-                    new Type[] { idType, valueType });
-
-                MethodInfo createMethod = pageType.GetMethod(
-                    "Create",
-                    new Type[] { projectType, documentType, listType });
-
-                MethodInfo setPropertyId =
-                    idType.GetMethod("SetPropertyId");
-
-                MethodInfo setString =
-                    valueType.GetMethod(
-                        "Set", new Type[] { typeof(string) });
-
-                PropertyInfo namePartsProperty =
-                    pageType.GetProperty("NameParts");
-
-                if (setProperty == null ||
-                    createMethod == null ||
-                    setPropertyId == null ||
-                    setString == null ||
-                    namePartsProperty == null)
+                if (pagePropertyListType == null ||
+                    anyPropertyIdType == null ||
+                    propertyValueType == null ||
+                    pageType == null ||
+                    documentType == null)
                 {
                     throw new Exception(
-                        "One or more required EPLAN API members were not found.");
+                        "One or more required EPLAN DataModel types were not found."
+                    );
                 }
 
-                // 4. Process selected Excel rows
-                foreach (PageListRecord record in pages)
+                // Reflection methods
+                MethodInfo setPropertyIdMethod =
+                    anyPropertyIdType.GetMethod("SetPropertyId");
+
+                MethodInfo setStringMethod =
+                    propertyValueType.GetMethod(
+                        "Set",
+                        new Type[] { typeof(string) });
+
+                Type multiLangType =
+                    FindLoadedType(
+                        "Eplan.EplApi.Base.MultiLangString");
+
+                if (multiLangType == null)
+                    throw new Exception("MultiLangString type not found.");
+
+                MethodInfo setMultiLangMethod =
+                    propertyValueType.GetMethod(
+                        "Set",
+                        new Type[] { multiLangType });
+
+                MethodInfo setPropertyMethod =
+                    pagePropertyListType.GetMethod(
+                        "set_Property",
+                        new Type[]
+                        {
+                            anyPropertyIdType,
+                            propertyValueType
+                        });
+
+                MethodInfo createMethod =
+                    pageType.GetMethod(
+                        "Create",
+                        new Type[]
+                        {
+                            project.GetType(),
+                            documentType,
+                            pagePropertyListType
+                        });
+
+                // Some EPLAN versions expose Create with a base Project
+                // parameter. Find the compatible overload if necessary.
+                if (createMethod == null)
+                {
+                    foreach (MethodInfo method in pageType.GetMethods())
+                    {
+                        if (method.Name != "Create")
+                            continue;
+
+                        ParameterInfo[] parameters =
+                            method.GetParameters();
+
+                        if (parameters.Length == 3 &&
+                            parameters[1].ParameterType == documentType &&
+                            parameters[2].ParameterType == pagePropertyListType &&
+                            parameters[0].ParameterType.IsInstanceOfType(project))
+                        {
+                            createMethod = method;
+                            break;
+                        }
+                    }
+                }
+
+                if (setPropertyIdMethod == null ||
+                    setStringMethod == null ||
+                    setMultiLangMethod == null ||
+                    setPropertyMethod == null ||
+                    createMethod == null)
+                {
+                    throw new Exception(
+                        "Required EPLAN reflection method not found."
+                    );
+                }
+
+                // Process Excel records
+                foreach (PageListRecord record in records)
                 {
                     if (!String.Equals(
                         (record.CreatePage ?? "").Trim(),
                         "Yes",
                         StringComparison.OrdinalIgnoreCase))
                     {
-                        skipped++;
                         continue;
                     }
 
-                    string rowInfo =
-                        "Excel row " + record.ExcelRow +
-                        " | Page_ID: " + record.PageID;
-
                     try
                     {
-                        // Validate page identification
                         string plant =
-                            (record.StructureIdentifier ?? "").Trim();
+                            (record.StructureIdentifier ?? "")
+                            .Trim().TrimStart('=');
 
                         string location =
-                            (record.Location ?? "").Trim();
+                            (record.Location ?? "")
+                            .Trim().TrimStart('+');
 
                         string pageNumber =
                             (record.PageNumber ?? "").Trim();
 
-                        if (plant.StartsWith("="))
-                            plant = plant.Substring(1);
-
-                        if (location.StartsWith("+"))
-                            location = location.Substring(1);
-
-                        if (String.IsNullOrWhiteSpace(plant) ||
-                            String.IsNullOrWhiteSpace(location) ||
-                            String.IsNullOrWhiteSpace(pageNumber))
-                        {
-                            throw new Exception(
-                                "Plant, Location or Page_Number is empty.");
-                        }
-
                         string identifyingName =
                             "=" + plant + "+" + location + "/" + pageNumber;
 
-                        // Only Circuit pages are supported in this version
                         // Map Excel Page_Type to EPLAN DocumentType
                         string pageTypeName =
                             (record.PageType ?? "").Trim();
@@ -165,16 +211,19 @@ namespace EplanExcelAutomation
                         object eplanDocumentType;
 
                         if (String.Equals(
-                            pageTypeName,
-                            "Schematic multi-line",
-                            StringComparison.OrdinalIgnoreCase) ||
+                                pageTypeName,
+                                "Schematic multi-line",
+                                StringComparison.OrdinalIgnoreCase) ||
                             String.Equals(
-                            pageTypeName,
-                            "Circuit",
-                            StringComparison.OrdinalIgnoreCase))
+                                pageTypeName,
+                                "Circuit",
+                                StringComparison.OrdinalIgnoreCase))
                         {
                             eplanDocumentType =
-                                Enum.Parse(documentType, "Circuit", true);
+                                Enum.Parse(
+                                    documentType,
+                                    "Circuit",
+                                    true);
                         }
                         else
                         {
@@ -182,46 +231,90 @@ namespace EplanExcelAutomation
                                 "Unsupported Page_Type: " + pageTypeName);
                         }
 
-                        // Check for duplicate page
-                        if (PageExists(
-                            project,
-                            identifyingName))
+                        // Duplicate check
+                        if (PageExists(project, identifyingName))
                         {
                             skipped++;
 
                             report.AppendLine(
-                                "SKIPPED | " + rowInfo +
-                                " | Already exists: " + identifyingName);
+                                "SKIPPED | Excel row " + record.ExcelRow +
+                                " | Page_ID: " + record.PageID +
+                                " | " + identifyingName
+                            );
 
                             continue;
                         }
 
                         // Create PagePropertyList
                         object propertyList =
-                            Activator.CreateInstance(listType);
+                            Activator.CreateInstance(
+                                pagePropertyListType);
 
-                        // Set initial page name using ID 11000
-                        object pageNameId =
-                            Activator.CreateInstance(idType);
+                        // -------------------------------------
+                        // SET PAGE NAME
+                        // Property ID: 11000
+                        // -------------------------------------
 
-                        setPropertyId.Invoke(
-                            pageNameId, new object[] { 11000 });
-
-                        object pageNameValue =
-                            Activator.CreateInstance(valueType);
-
-                        setString.Invoke(
-                            pageNameValue, new object[] { pageNumber });
-
-                        setProperty.Invoke(
+                        SetStringProperty(
                             propertyList,
-                            new object[] { pageNameId, pageNameValue });
+                            11000,
+                            pageNumber,
+                            anyPropertyIdType,
+                            propertyValueType,
+                            setPropertyIdMethod,
+                            setStringMethod,
+                            setPropertyMethod
+                        );
 
-                        // Create Page object
+                        // -------------------------------------
+                        // SET PAGE DESCRIPTION
+                        // Property ID: 11011
+                        // -------------------------------------
+
+                        if (!String.IsNullOrWhiteSpace(
+                            record.PageDescription))
+                        {
+                            object multiLang =
+                                CreateMultiLangString(
+                                    record.PageDescription,
+                                    multiLangType
+                                );
+
+                            object descriptionValue =
+                                Activator.CreateInstance(
+                                    propertyValueType);
+
+                            setMultiLangMethod.Invoke(
+                                descriptionValue,
+                                new object[] { multiLang }
+                            );
+
+                            object descriptionPropertyId =
+                                Activator.CreateInstance(
+                                    anyPropertyIdType);
+
+                            setPropertyIdMethod.Invoke(
+                                descriptionPropertyId,
+                                new object[] { 11011 }
+                            );
+
+                            setPropertyMethod.Invoke(
+                                propertyList,
+                                new object[]
+                                {
+                                    descriptionPropertyId,
+                                    descriptionValue
+                                }
+                            );
+                        }
+
+                        // -------------------------------------
+                        // CREATE PAGE
+                        // -------------------------------------
+
                         object page =
                             Activator.CreateInstance(pageType);
 
-                        // Create the page in EPLAN
                         createMethod.Invoke(
                             page,
                             new object[]
@@ -229,86 +322,150 @@ namespace EplanExcelAutomation
                                 project,
                                 eplanDocumentType,
                                 propertyList
-                            });
+                            }
+                        );
 
-                        // Retrieve NameParts
+
+                        // ========================================
+                        // UPDATE PAGE DESCRIPTION AFTER CREATION
+                        // ========================================
+
+                        if (!String.IsNullOrWhiteSpace(record.PageDescription))
+                        {
+                            // Create PagePropertyList from the created page
+                            object createdPagePropertyList =
+                                Activator.CreateInstance(
+                                    pagePropertyListType,
+                                    new object[] { page }
+                                );
+
+                            // Create MultiLangString
+                            object multiLang =
+                                CreateMultiLangString(
+                                    record.PageDescription,
+                                    multiLangType
+                                );
+
+                            // Create PropertyValue
+                            object descriptionValue =
+                                Activator.CreateInstance(propertyValueType);
+
+                            setMultiLangMethod.Invoke(
+                                descriptionValue,
+                                new object[] { multiLang }
+                            );
+
+                            // Create property ID 11011
+                            object descriptionPropertyId =
+                                Activator.CreateInstance(anyPropertyIdType);
+
+                            setPropertyIdMethod.Invoke(
+                                descriptionPropertyId,
+                                new object[] { 11011 }
+                            );
+
+                            // Assign description to the created page's property list
+                            setPropertyMethod.Invoke(
+                                createdPagePropertyList,
+                                new object[]
+                                {
+                                    descriptionPropertyId,
+                                    descriptionValue
+                                }
+                            );
+                        }
+
+
+                        // -------------------------------------
+                        // SET PAGE NAME PARTS
+                        // -------------------------------------
+
+                        PropertyInfo namePartsProperty =
+                            pageType.GetProperty("NameParts");
+
                         object nameParts =
                             namePartsProperty.GetValue(page, null);
 
-                        if (nameParts == null)
-                            throw new Exception(
-                                "Page.NameParts returned NULL.");
-
-                        // Assign plant, location and page number
-                        int[] ids = { 1100, 1200, 11012 };
-
-                        string[] values =
-                        {
+                        SetStringProperty(
+                            nameParts,
+                            1100,
                             plant,
+                            anyPropertyIdType,
+                            propertyValueType,
+                            setPropertyIdMethod,
+                            setStringMethod,
+                            setPropertyMethod
+                        );
+
+                        SetStringProperty(
+                            nameParts,
+                            1200,
                             location,
-                            pageNumber
-                        };
+                            anyPropertyIdType,
+                            propertyValueType,
+                            setPropertyIdMethod,
+                            setStringMethod,
+                            setPropertyMethod
+                        );
 
-                        for (int i = 0; i < ids.Length; i++)
-                        {
-                            object propertyId =
-                                Activator.CreateInstance(idType);
+                        SetStringProperty(
+                            nameParts,
+                            11012,
+                            pageNumber,
+                            anyPropertyIdType,
+                            propertyValueType,
+                            setPropertyIdMethod,
+                            setStringMethod,
+                            setPropertyMethod
+                        );
 
-                            setPropertyId.Invoke(
-                                propertyId,
-                                new object[] { ids[i] });
-
-                            object propertyValue =
-                                Activator.CreateInstance(valueType);
-
-                            setString.Invoke(
-                                propertyValue,
-                                new object[] { values[i] });
-
-                            setProperty.Invoke(
-                                nameParts,
-                                new object[]
-                                {
-                                    propertyId,
-                                    propertyValue
-                                });
-                        }
-
-                        // Assign NameParts back to page
                         namePartsProperty.SetValue(
-                            page, nameParts, null);
+                            page,
+                            nameParts,
+                            null
+                        );
 
                         // Verify final identification
-                        string finalName = Convert.ToString(
-                            pageType.GetProperty("IdentifyingName")
-                                .GetValue(page, null));
+                        string actualName =
+                            Convert.ToString(
+                                pageType.GetProperty("IdentifyingName")
+                                .GetValue(page, null)
+                            );
 
                         if (!String.Equals(
-                            finalName,
+                            actualName,
                             identifyingName,
                             StringComparison.OrdinalIgnoreCase))
                         {
                             throw new Exception(
-                                "Identification mismatch. Expected: " +
-                                identifyingName + " | Actual: " +
-                                finalName);
+                                "Page identification verification failed. Expected: " +
+                                identifyingName +
+                                " | Actual: " + actualName
+                            );
                         }
 
                         created++;
 
                         report.AppendLine(
-                            "CREATED | " + rowInfo +
-                            " | " + finalName);
+                            "CREATED | Excel row " + record.ExcelRow +
+                            " | Page_ID: " + record.PageID +
+                            " | " + actualName
+                        );
                     }
                     catch (Exception ex)
                     {
                         failed++;
 
-                        report.AppendLine(
-                            "FAILED | " + rowInfo);
+                        Exception actualException = ex;
+
+                        while (actualException.InnerException != null)
+                            actualException = actualException.InnerException;
 
                         report.AppendLine(
-                            "Reason: " + GetErrorMessage(ex));
+                            "FAILED | Excel row " + record.ExcelRow +
+                            " | Page_ID: " + record.PageID +
+                            " | Reason: " + actualException
+                        );
                     }
                 }
 
@@ -322,52 +479,210 @@ namespace EplanExcelAutomation
             catch (Exception ex)
             {
                 report.AppendLine();
-                report.AppendLine("BULK CREATION ABORTED");
-                report.AppendLine(GetErrorMessage(ex));
+                report.AppendLine("FATAL ERROR:");
+                report.AppendLine(ex.ToString());
             }
 
             try
             {
-                Directory.CreateDirectory(
-                    Path.GetDirectoryName(ReportPath));
+                string directory =
+                    Path.GetDirectoryName(ReportPath);
+
+                if (!Directory.Exists(directory))
+                    Directory.CreateDirectory(directory);
 
                 File.WriteAllText(
                     ReportPath,
-                    report.ToString());
+                    report.ToString()
+                );
             }
             catch
             {
-                // Report-writing errors should not hide creation results.
+                report.AppendLine(
+                    "WARNING: Could not save report file.");
             }
 
             return report.ToString();
         }
 
+
+        // =========================================
+        // SET STRING PROPERTY
+        // =========================================
+
+        private static void SetStringProperty(
+            object propertyList,
+            int propertyId,
+            string value,
+            Type anyPropertyIdType,
+            Type propertyValueType,
+            MethodInfo setPropertyIdMethod,
+            MethodInfo setStringMethod,
+            MethodInfo setPropertyMethod)
+        {
+            object id =
+                Activator.CreateInstance(anyPropertyIdType);
+
+            setPropertyIdMethod.Invoke(
+                id,
+                new object[] { propertyId }
+            );
+
+            object propertyValue =
+                Activator.CreateInstance(propertyValueType);
+
+            setStringMethod.Invoke(
+                propertyValue,
+                new object[] { value ?? "" }
+            );
+
+            setPropertyMethod.Invoke(
+                propertyList,
+                new object[]
+                {
+                    id,
+                    propertyValue
+                }
+            );
+        }
+
+
+        // =========================================
+        // CREATE MULTILANGSTRING
+        // =========================================
+
+
+        private static object CreateMultiLangString(
+            string description,
+            Type multiLangType)
+        {
+            object multiLang =
+                Activator.CreateInstance(multiLangType);
+
+            // Correct EPLAN language enum
+            Type languageType =
+                multiLangType.Assembly.GetType(
+                    "Eplan.EplApi.Base.ISOCode+Language",
+                    false
+                );
+
+            // Search all loaded assemblies if not found
+            if (languageType == null)
+            {
+                foreach (Assembly loadedAsm in
+                    AppDomain.CurrentDomain.GetAssemblies())
+                {
+                    languageType = loadedAsm.GetType(
+                        "Eplan.EplApi.Base.ISOCode+Language",
+                        false
+                    );
+
+                    if (languageType != null)
+                        break;
+                }
+            }
+
+            if (languageType == null)
+                throw new Exception(
+                    "EPLAN ISOCode.Language type not found."
+                );
+
+            // Confirm English US enum value
+            object english =
+                Enum.Parse(
+                    languageType,
+                    "L_en_US",
+                    true
+                );
+
+            // Get AddString method
+            MethodInfo addString =
+                multiLangType.GetMethod(
+                    "AddString",
+                    new Type[]
+                    {
+                        languageType,
+                        typeof(string)
+                    }
+                );
+
+            if (addString == null)
+                throw new Exception(
+                    "MultiLangString.AddString method not found."
+                );
+
+            // Add English description
+            addString.Invoke(
+                multiLang,
+                new object[]
+                {
+                    english,
+                    description ?? ""
+                }
+            );
+
+            return multiLang;
+        }
+
+
+        // =========================================
+        // FIND LOADED TYPE
+        // =========================================
+
+        private static Type FindLoadedType(string fullName)
+        {
+            foreach (Assembly loadedAsm in
+                AppDomain.CurrentDomain.GetAssemblies())
+            {
+                Type type =
+                    loadedAsm.GetType(fullName, false);
+
+                if (type != null)
+                    return type;
+            }
+
+            return null;
+        }
+
+
+        // =========================================
+        // CHECK IF PAGE ALREADY EXISTS
+        // =========================================
+
         private static bool PageExists(
             object project,
             string identifyingName)
         {
-            object pages = project.GetType()
-                .GetProperty("Pages")
-                .GetValue(project, null);
+            PropertyInfo pagesProperty =
+                project.GetType().GetProperty("Pages");
 
-            System.Collections.IEnumerable collection =
-                pages as System.Collections.IEnumerable;
-
-            if (collection == null)
+            if (pagesProperty == null)
                 throw new Exception(
-                    "Could not enumerate the current project pages.");
+                    "Project.Pages property not found.");
 
-            foreach (object page in collection)
+            object pages =
+                pagesProperty.GetValue(project, null);
+
+            if (pages == null)
+                return false;
+
+            foreach (object existingPage in
+                (System.Collections.IEnumerable)pages)
             {
-                PropertyInfo property =
-                    page.GetType().GetProperty("IdentifyingName");
+                PropertyInfo nameProperty =
+                    existingPage.GetType().GetProperty(
+                        "IdentifyingName");
 
-                if (property == null)
+                if (nameProperty == null)
                     continue;
 
-                string existingName = Convert.ToString(
-                    property.GetValue(page, null));
+                string existingName =
+                    Convert.ToString(
+                        nameProperty.GetValue(
+                            existingPage,
+                            null
+                        )
+                    );
 
                 if (String.Equals(
                     existingName,
@@ -379,14 +694,6 @@ namespace EplanExcelAutomation
             }
 
             return false;
-        }
-
-        private static string GetErrorMessage(Exception ex)
-        {
-            while (ex.InnerException != null)
-                ex = ex.InnerException;
-
-            return ex.ToString();
         }
     }
 }
