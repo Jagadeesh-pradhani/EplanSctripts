@@ -3090,9 +3090,28 @@ namespace EplanExcelAutomation
                         // Inspect available properties and methods
                         foreach (PropertyInfo p in verifyNameParts.GetType().GetProperties())
                         {
-                            verifyLog.AppendLine(
-                                "Property: " + p.Name +
-                                " | Type: " + p.PropertyType.FullName);
+                            if (p.Name == "DESIGNATION_LOCATION" ||
+                                p.Name == "DESIGNATION_FULLLOCATION" ||
+                                p.Name == "DESIGNATION_FULLLOCATION_WITHPREFIX")
+                            {
+                                try
+                                {
+                                    object propertyValue = p.GetValue(verifyNameParts, null);
+
+                                    verifyLog.AppendLine(
+                                        "PROPERTY: " + p.Name);
+
+                                    verifyLog.AppendLine(
+                                        "VALUE: " +
+                                        propertyValue.GetType().GetMethod("GetDisplayString")
+                                            .Invoke(propertyValue, null));
+                                }
+                                catch (Exception ex)
+                                {
+                                    verifyLog.AppendLine(
+                                        "ERROR: " + p.Name + " | " + ex.Message);
+                                }
+                            }
                         }
 
                         foreach (MethodInfo m in verifyNameParts.GetType().GetMethods())
@@ -3105,7 +3124,7 @@ namespace EplanExcelAutomation
                         }
 
                         File.WriteAllText(
-                            @"E:\Temp\EPLAN_NameParts_Diagnostic.txt",
+                            @"C:\Temp\EPLAN_NameParts_Diagnostic.txt",
                             verifyLog.ToString());
                         
 
