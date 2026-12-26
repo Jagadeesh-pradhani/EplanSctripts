@@ -996,6 +996,7 @@ namespace EplanExcelAutomation
         // }
 
 
+
         public static string TestPagePropertyList()
         {
             string path = @"E:\Temp\EPLAN_PagePropertyList_Test.txt";
@@ -1015,92 +1016,105 @@ namespace EplanExcelAutomation
 
                 WriteLog("1. Assembly loaded");
 
+                Type managerType = asm.GetType(
+                    "Eplan.EplApi.DataModel.ProjectManager");
+
+                object manager = Activator.CreateInstance(managerType);
+
+                managerType.GetProperty("LockProjectByDefault")
+                    .SetValue(manager, false, null);
+
+                object project = managerType.GetProperty("CurrentProject")
+                    .GetValue(manager, null);
+
+                WriteLog("2. Active project retrieved");
+
+                Type pageType = asm.GetType(
+                    "Eplan.EplApi.DataModel.Page");
+
+                System.Collections.IEnumerable pages =
+                    (System.Collections.IEnumerable)
+                    project.GetType().GetProperty("Pages").GetValue(project, null);
+
+                object targetPage = null;
+
+                foreach (object page in pages)
+                {
+                    string identifyingName = Convert.ToString(
+                        pageType.GetProperty("IdentifyingName")
+                            .GetValue(page, null));
+
+                    if (String.Equals(
+                        identifyingName,
+                        "=000+S1/001",
+                        StringComparison.OrdinalIgnoreCase))
+                    {
+                        targetPage = page;
+                        break;
+                    }
+                }
+
+                if (targetPage == null)
+                    throw new Exception("Page =000+S1/001 not found.");
+
+                WriteLog("3. Target page found");
+
                 Type listType = asm.GetType(
                     "Eplan.EplApi.DataModel.PagePropertyList");
 
-                object propertyList = Activator.CreateInstance(listType);
+                object propertyList = Activator.CreateInstance(
+                    listType, new object[] { targetPage });
 
-                WriteLog("2. PagePropertyList created");
+                WriteLog("4. PagePropertyList created for actual page");
 
                 Type idType = asm.GetType(
                     "Eplan.EplApi.DataModel.AnyPropertyId");
 
-                object propertyId = Activator.CreateInstance(idType);
-
-                WriteLog("3. AnyPropertyId created");
-
-                MethodInfo setId = idType.GetMethod("SetPropertyId");
-
-                setId.Invoke(propertyId, new object[] { 11000 });
-
-                WriteLog("4. Property ID assigned");
-
                 Type valueType = asm.GetType(
                     "Eplan.EplApi.DataModel.PropertyValue");
 
-                object propertyValue = Activator.CreateInstance(valueType);
-
-                WriteLog("5. PropertyValue created");
-
-                MethodInfo setValue = valueType.GetMethod(
-                    "Set", new Type[] { typeof(string) });
-
-                setValue.Invoke(propertyValue, new object[] { "TEST_PAGE_001" });
-
-                WriteLog("6. PropertyValue assigned");
-
-                MethodInfo setter = listType.GetMethod(
-                    "set_Property",
-                    new Type[] { idType, valueType });
-
-                WriteLog("7. Setter found: " + (setter != null));
-
-                setter.Invoke(propertyList,
-                    new object[] { propertyId, propertyValue });
-
-                WriteLog("8. Property assignment SUCCESS");
+                MethodInfo setId = idType.GetMethod("SetPropertyId");
 
                 MethodInfo getter = listType.GetMethod(
                     "get_Property",
-                    new Type[] { idType });
+                    new Type[] { idType, typeof(int) });
 
-                WriteLog("9. Getter found: " + (getter != null));
+                MethodInfo getDisplay = valueType.GetMethod(
+                    "GetDisplayString",
+                    Type.EmptyTypes);
 
-                // STEP 10: Retrieve property
-                object retrieved = getter.Invoke(
-                    propertyList,
-                    new object[] { propertyId }
-                );
+                int[] ids = { 1100, 1200, 11012, 11009, 19022, 19023 };
 
-                WriteLog("10. Property retrieval SUCCESS");
-
-                // STEP 11: Check retrieved object
-                WriteLog("11. Retrieved object type: " +
-                    retrieved.GetType().FullName);
-
-                // STEP 12: Inspect PropertyValue methods
-                MethodInfo[] methods = valueType.GetMethods();
-
-                foreach (MethodInfo method in methods)
+                foreach (int id in ids)
                 {
-                    if (method.Name.StartsWith("Get"))
+                    try
                     {
-                        WriteLog("Available method: " + method.Name);
+                        object propertyId = Activator.CreateInstance(idType);
+                        setId.Invoke(propertyId, new object[] { id });
+
+                        object value = getter.Invoke(
+                            propertyList,
+                            new object[] { propertyId, 0 });
+
+                        string display = value == null
+                            ? "<null>"
+                            : Convert.ToString(
+                                getDisplay.Invoke(value, null));
+
+                        WriteLog("Property ID " + id + " = " + display);
+                    }
+                    catch (Exception ex)
+                    {
+                        WriteLog("Property ID " + id +
+                            " ERROR: " + ex.GetBaseException().Message);
                     }
                 }
 
-                WriteLog("12. TEST COMPLETED");
+                WriteLog("5. TEST COMPLETED");
             }
             catch (Exception ex)
             {
-                WriteLog("ERROR:");
-                WriteLog(ex.ToString());
-
-                if (ex.InnerException != null)
-                {
-                    WriteLog("INNER EXCEPTION:");
-                    WriteLog(ex.InnerException.ToString());
-                }
+                WriteLog("ERROR: " + ex.GetBaseException().ToString());
             }
 
             return "Diagnostic completed. Check E:\\Temp\\EPLAN_PagePropertyList_Test.txt";
