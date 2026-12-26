@@ -3072,60 +3072,6 @@ namespace EplanExcelAutomation
                             nameParts,
                             null
                         );
-                        // Verify the assigned page identification
-                        object verifyNameParts =
-                            namePartsProperty.GetValue(page, null);
-
-                        StringBuilder verifyLog = new StringBuilder();
-
-                        verifyLog.AppendLine("PAGE IDENTIFICATION DIAGNOSTIC");
-                        verifyLog.AppendLine("Expected: =" + plant + "+" + location + "/" + pageNumber);
-                        verifyLog.AppendLine("Actual: " + pageType.GetProperty("IdentifyingName")
-                            .GetValue(page, null));
-
-                        // Inspect the NameParts object type
-                        verifyLog.AppendLine(
-                            "NameParts type: " + verifyNameParts.GetType().FullName);
-
-                        // Inspect available properties and methods
-                        foreach (PropertyInfo p in verifyNameParts.GetType().GetProperties())
-                        {
-                            if (p.Name == "DESIGNATION_LOCATION" ||
-                                p.Name == "DESIGNATION_FULLLOCATION" ||
-                                p.Name == "DESIGNATION_FULLLOCATION_WITHPREFIX")
-                            {
-                                try
-                                {
-                                    object propertyValue = p.GetValue(verifyNameParts, null);
-
-                                    verifyLog.AppendLine(
-                                        "PROPERTY: " + p.Name);
-
-                                    verifyLog.AppendLine(
-                                        "VALUE: " +
-                                        propertyValue.GetType().GetMethod("GetDisplayString")
-                                            .Invoke(propertyValue, null));
-                                }
-                                catch (Exception ex)
-                                {
-                                    verifyLog.AppendLine(
-                                        "ERROR: " + p.Name + " | " + ex.Message);
-                                }
-                            }
-                        }
-
-                        foreach (MethodInfo m in verifyNameParts.GetType().GetMethods())
-                        {
-                            if (m.Name.IndexOf("Property", StringComparison.OrdinalIgnoreCase) >= 0 ||
-                                m.Name.IndexOf("Name", StringComparison.OrdinalIgnoreCase) >= 0)
-                            {
-                                verifyLog.AppendLine("Method: " + m.ToString());
-                            }
-                        }
-
-                        File.WriteAllText(
-                            @"C:\Temp\EPLAN_NameParts_Diagnostic.txt",
-                            verifyLog.ToString());
                         
 
                         // Verify final identification
