@@ -1041,16 +1041,22 @@ namespace EplanExcelAutomation
                 foreach (object page in pages)
                 {
                     string identifyingName = Convert.ToString(
-                        pageType.GetProperty("IdentifyingName")
+                        pageType.GetProperty("Name")
                             .GetValue(page, null));
+
+                    string displayedName = Convert.ToString(
+                        pageType.GetProperty("Name")
+                            .GetValue(page, null));
+
+                    WriteLog("Page Name: [" + identifyingName + "]");
 
                     WriteLog("Found page: [" + identifyingName + "]");
 
-                    if (identifyingName.IndexOf(
-                        "001",
-                        StringComparison.OrdinalIgnoreCase) >= 0)
+                    if (identifyingName.Contains("+S1/001"))
                     {
                         targetPage = page;
+                        WriteLog("EXACT TARGET FOUND: " + identifyingName);
+                        break;
                     }
                 }
 
