@@ -2846,6 +2846,8 @@ namespace EplanExcelAutomation
                 }
 
                 // Process Excel records
+
+                // Process Excel records
                 foreach (PageListRecord record in records)
                 {
                     if (!String.Equals(
@@ -2939,8 +2941,7 @@ namespace EplanExcelAutomation
                         // Property ID: 11011
                         // -------------------------------------
 
-                        if (!String.IsNullOrWhiteSpace(
-                            record.PageDescription))
+                        if (!String.IsNullOrWhiteSpace(record.PageDescription))
                         {
                             object multiLang =
                                 CreateMultiLangString(
@@ -2949,8 +2950,7 @@ namespace EplanExcelAutomation
                                 );
 
                             object descriptionValue =
-                                Activator.CreateInstance(
-                                    propertyValueType);
+                                Activator.CreateInstance(propertyValueType);
 
                             setMultiLangMethod.Invoke(
                                 descriptionValue,
@@ -2958,8 +2958,7 @@ namespace EplanExcelAutomation
                             );
 
                             object descriptionPropertyId =
-                                Activator.CreateInstance(
-                                    anyPropertyIdType);
+                                Activator.CreateInstance(anyPropertyIdType);
 
                             setPropertyIdMethod.Invoke(
                                 descriptionPropertyId,
@@ -2993,28 +2992,24 @@ namespace EplanExcelAutomation
                             }
                         );
 
-
                         // ========================================
                         // UPDATE PAGE DESCRIPTION AFTER CREATION
                         // ========================================
 
                         if (!String.IsNullOrWhiteSpace(record.PageDescription))
                         {
-                            // Create PagePropertyList from the created page
                             object createdPagePropertyList =
                                 Activator.CreateInstance(
                                     pagePropertyListType,
                                     new object[] { page }
                                 );
 
-                            // Create MultiLangString
                             object multiLang =
                                 CreateMultiLangString(
                                     record.PageDescription,
                                     multiLangType
                                 );
 
-                            // Create PropertyValue
                             object descriptionValue =
                                 Activator.CreateInstance(propertyValueType);
 
@@ -3023,7 +3018,6 @@ namespace EplanExcelAutomation
                                 new object[] { multiLang }
                             );
 
-                            // Create property ID 11011
                             object descriptionPropertyId =
                                 Activator.CreateInstance(anyPropertyIdType);
 
@@ -3032,7 +3026,6 @@ namespace EplanExcelAutomation
                                 new object[] { 11011 }
                             );
 
-                            // Assign description to the created page's property list
                             setPropertyMethod.Invoke(
                                 createdPagePropertyList,
                                 new object[]
@@ -3042,7 +3035,6 @@ namespace EplanExcelAutomation
                                 }
                             );
                         }
-
 
                         // -------------------------------------
                         // SET PAGE NAME PARTS
@@ -3092,16 +3084,72 @@ namespace EplanExcelAutomation
                             nameParts,
                             null
                         );
-                        
 
-                        // Verify final identification
+                        // -------------------------------------
+                        // VERIFY FINAL PAGE IDENTIFICATION
+                        // Property ID: 11009
+                        // -------------------------------------
+
+                        MethodInfo getPropertyMethod =
+                            pagePropertyListType.GetMethod(
+                                "get_Property",
+                                new Type[]
+                                {
+                                    anyPropertyIdType,
+                                    typeof(int)
+                                });
+
+                        if (getPropertyMethod == null)
+                        {
+                            throw new Exception(
+                                "Could not find PagePropertyList.get_Property(AnyPropertyId, Int32).");
+                        }
+
+                        object verifyPropertyList =
+                            Activator.CreateInstance(
+                                pagePropertyListType,
+                                new object[] { page });
+
+                        object verifyId =
+                            Activator.CreateInstance(anyPropertyIdType);
+
+                        setPropertyIdMethod.Invoke(
+                            verifyId,
+                            new object[] { 11009 });
+
+                        // IMPORTANT: Getter requires two parameters.
+                        object verifyValue =
+                            getPropertyMethod.Invoke(
+                                verifyPropertyList,
+                                new object[] { verifyId, 0 });
+
+                        if (verifyValue == null)
+                        {
+                            throw new Exception(
+                                "PAGE_IDENTNAME property 11009 returned null.");
+                        }
+
+                        MethodInfo displayMethod =
+                            verifyValue.GetType().GetMethod("GetDisplayString");
+
+                        if (displayMethod == null)
+                        {
+                            throw new Exception(
+                                "GetDisplayString method not found on PropertyValue.");
+                        }
+
                         string actualName =
                             Convert.ToString(
-                                pageType.GetProperty("IdentifyingName")
-                                .GetValue(page, null)
-                            );
+                                displayMethod.Invoke(verifyValue, null));
 
-                        if (!String.Equals(
+                        // Clean EPLAN display format
+                        actualName = actualName
+                            .Replace("??_??@", "")
+                            .Trim()
+                            .TrimEnd(';');
+
+                        // Verify identification
+                        if (!string.Equals(
                             actualName,
                             identifyingName,
                             StringComparison.OrdinalIgnoreCase))
@@ -3109,8 +3157,7 @@ namespace EplanExcelAutomation
                             throw new Exception(
                                 "Page identification verification failed. Expected: " +
                                 identifyingName +
-                                " | Actual: " + actualName
-                            );
+                                " | Actual: " + actualName);
                         }
 
                         created++;
@@ -3128,7 +3175,9 @@ namespace EplanExcelAutomation
                         Exception actualException = ex;
 
                         while (actualException.InnerException != null)
+                        {
                             actualException = actualException.InnerException;
+                        }
 
                         report.AppendLine(
                             "FAILED | Excel row " + record.ExcelRow +
@@ -3137,6 +3186,8 @@ namespace EplanExcelAutomation
                         );
                     }
                 }
+
+
 
                 report.AppendLine();
                 report.AppendLine("==============================");
