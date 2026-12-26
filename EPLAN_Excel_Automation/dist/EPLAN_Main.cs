@@ -1691,18 +1691,18 @@ namespace EplanExcelAutomation
                         pageType.GetProperty("IdentifyingName")
                             .GetValue(page, null));
 
-                    if (String.Equals(
-                        identifyingName,
-                        "=000+S1/001",
-                        StringComparison.OrdinalIgnoreCase))
+                    WriteLog("Found page: [" + identifyingName + "]");
+
+                    if (identifyingName.IndexOf(
+                        "001",
+                        StringComparison.OrdinalIgnoreCase) >= 0)
                     {
                         targetPage = page;
-                        break;
                     }
                 }
 
                 if (targetPage == null)
-                    throw new Exception("Page =000+S1/001 not found.");
+                    throw new Exception("Page containing number 001 not found.");
 
                 WriteLog("3. Target page found");
 
