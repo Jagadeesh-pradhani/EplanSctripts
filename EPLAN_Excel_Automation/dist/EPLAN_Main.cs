@@ -2628,8 +2628,8 @@ namespace EplanExcelAutomation
         private const string DataModelPath =
             @"E:\Eplan\Platform\2026.0.3\Bin\Eplan.EplApi.DataModelu.dll";
 
-        private const string ExpectedProject =
-            "EPLAN_PAGE_CREATE_TEST";
+        // private const string ExpectedProject =
+        //     "EPLAN_PAGE_CREATE_TEST";
 
         private const string ReportPath =
             @"E:\Temp\EPLAN_BulkPageCreation_Report.txt";
@@ -2680,18 +2680,44 @@ namespace EplanExcelAutomation
 
                 report.AppendLine("Active project: " + projectName);
 
-                // SAFETY GUARD
+                // ========================================
+                // DYNAMIC PROJECT SAFETY CHECK FROM EXCEL
+                // ========================================
+
+                Dictionary<string, string> projectData =
+                    ExcelReader.ReadProjectInfo(excelPath);
+
+                string expectedProject = "";
+
+                if (projectData.ContainsKey("Target_EPLAN_Project"))
+                {
+                    expectedProject =
+                        (projectData["Target_EPLAN_Project"] ?? "").Trim();
+                }
+
+                if (String.IsNullOrWhiteSpace(expectedProject))
+                {
+                    throw new Exception(
+                        "Target_EPLAN_Project is missing in Excel Project_Info sheet."
+                    );
+                }
+
                 if (!String.Equals(
                     projectName,
-                    ExpectedProject,
+                    expectedProject,
                     StringComparison.OrdinalIgnoreCase))
                 {
                     throw new Exception(
-                        "Safety check failed. Active project must be " +
-                        ExpectedProject +
-                        ". No pages were created."
+                        "Project safety check failed." +
+                        "\nExpected project: " + expectedProject +
+                        "\nActive project: " + projectName +
+                        "\nNo pages were created."
                     );
                 }
+
+                report.AppendLine(
+                    "Project safety check: PASSED"
+                );
 
                 // Get required DataModel types
                 Type pagePropertyListType =
@@ -3046,6 +3072,7 @@ namespace EplanExcelAutomation
                             nameParts,
                             null
                         );
+                        
 
                         // Verify final identification
                         string actualName =
@@ -3598,11 +3625,23 @@ namespace EplanExcelAutomation
             }
             catch (Exception ex)
             {
+                Exception actualException = ex;
+
+                while (actualException.InnerException != null)
+                    actualException = actualException.InnerException;
+
                 MessageBox.Show(
-                    ex.ToString(),
-                    "Page Creation Error",
+                    "PAGE CREATION ERROR\n\n" +
+                    "Exception Type: " +
+                    actualException.GetType().FullName +
+                    "\n\nMessage:\n" +
+                    actualException.Message +
+                    "\n\nStack Trace:\n" +
+                    actualException.StackTrace,
+                    "EPLAN Automation Error",
                     MessageBoxButtons.OK,
-                    MessageBoxIcon.Error);
+                    MessageBoxIcon.Error
+                );
             }
         }
 

@@ -274,11 +274,23 @@ namespace EplanExcelAutomation
             }
             catch (Exception ex)
             {
+                Exception actualException = ex;
+
+                while (actualException.InnerException != null)
+                    actualException = actualException.InnerException;
+
                 MessageBox.Show(
-                    ex.ToString(),
-                    "Page Creation Error",
+                    "PAGE CREATION ERROR\n\n" +
+                    "Exception Type: " +
+                    actualException.GetType().FullName +
+                    "\n\nMessage:\n" +
+                    actualException.Message +
+                    "\n\nStack Trace:\n" +
+                    actualException.StackTrace,
+                    "EPLAN Automation Error",
                     MessageBoxButtons.OK,
-                    MessageBoxIcon.Error);
+                    MessageBoxIcon.Error
+                );
             }
         }
 
