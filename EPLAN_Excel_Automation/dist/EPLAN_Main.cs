@@ -688,25 +688,29 @@ namespace EplanExcelAutomation
     {
         public static string CheckDataModel()
         {
-            string assemblyName =
-                "Eplan.EplApi.DataModelu";
-
             try
             {
-                System.Reflection.Assembly assembly =
-                    System.Reflection.Assembly.Load(
-                        assemblyName
-                    );
+                string dllPath =
+                    @"C:\Program Files\Eplan\Platform\2025.0.3\Bin\Eplan.EplApi.DataModelu.dll";
+
+                Assembly assembly =
+                    Assembly.LoadFrom(dllPath);
+
+                Type pageType = assembly.GetType(
+                    "Eplan.EplApi.DataModel.Page",
+                    true
+                );
 
                 return
-                    "DATAMODEL ASSEMBLY LOADED SUCCESSFULLY\n\n" +
-                    "Assembly: " + assembly.FullName + "\n" +
+                    "DATAMODEL TEST SUCCESSFUL\n\n" +
+                    "Assembly: " + assembly.FullName + "\n\n" +
+                    "Page class: " + pageType.FullName + "\n\n" +
                     "Location: " + assembly.Location;
             }
             catch (Exception ex)
             {
                 return
-                    "DATAMODEL ASSEMBLY LOAD FAILED\n\n" +
+                    "DATAMODEL TEST FAILED\n\n" +
                     ex.ToString();
             }
         }
@@ -840,12 +844,9 @@ namespace EplanExcelAutomation
         {
             try
             {
-                string result =
-                    ApiAssemblyChecker.CheckDataModel();
-
                 MessageBox.Show(
-                    result,
-                    "EPLAN DataModel Assembly Check",
+                    ApiAssemblyChecker.CheckDataModel(),
+                    "DataModel Assembly Test",
                     MessageBoxButtons.OK,
                     MessageBoxIcon.Information
                 );

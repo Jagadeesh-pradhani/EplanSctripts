@@ -123,12 +123,9 @@ namespace EplanExcelAutomation
         {
             try
             {
-                string result =
-                    ApiAssemblyChecker.CheckDataModel();
-
                 MessageBox.Show(
-                    result,
-                    "EPLAN DataModel Assembly Check",
+                    ApiAssemblyChecker.CheckDataModel(),
+                    "DataModel Assembly Test",
                     MessageBoxButtons.OK,
                     MessageBoxIcon.Information
                 );
