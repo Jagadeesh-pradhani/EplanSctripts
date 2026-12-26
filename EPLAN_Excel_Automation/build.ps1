@@ -20,7 +20,7 @@ using System.Windows.Forms;
 using Eplan.EplApi.ApplicationFramework;
 using Eplan.EplApi.Scripting;
 using System.Text;
-using Eplan.EplApi.DataModel;
+
 
 "@
 
@@ -35,7 +35,6 @@ $sourceFiles = @(
     "Pages/PageListRecord.cs",
     "Pages/PageListReader.cs",
     "Pages/PageListService.cs",
-    "Pages/PageDataModelService.cs",
     "Core/ApiAssemblyChecker.cs",
     "Main.cs"
 )

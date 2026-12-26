@@ -91,41 +91,37 @@ namespace EplanExcelAutomation
         }
 
 
-        [DeclareAction("TestDataModelPageCreation")]
-        public void TestDataModelPageCreation()
+
+
+        // [DeclareAction("CheckDataModelAssembly")]
+        // public void CheckDataModelAssembly()
+        // {
+        //     try
+        //     {
+        //         MessageBox.Show(
+        //             ApiAssemblyChecker.CheckDataModel(),
+        //             "DataModel Assembly Test",
+        //             MessageBoxButtons.OK,
+        //             MessageBoxIcon.Information
+        //         );
+        //     }
+        //     catch (Exception ex)
+        //     {
+        //         MessageBox.Show(ex.ToString());
+        //     }
+        // }
+
+
+        [DeclareAction("InspectPageDataModelAPI")]
+        public void InspectPageDataModelAPI()
         {
             try
             {
-                string result =
-                    PageDataModelService.CreateTestPage();
+                string report = ApiAssemblyChecker.InspectPageAPI();
 
                 MessageBox.Show(
-                    result,
-                    "EPLAN DataModel Test",
-                    MessageBoxButtons.OK,
-                    MessageBoxIcon.Information
-                );
-            }
-            catch (Exception ex)
-            {
-                MessageBox.Show(
-                    ex.ToString(),
-                    "DataModel Error",
-                    MessageBoxButtons.OK,
-                    MessageBoxIcon.Error
-                );
-            }
-        }
-
-
-        [DeclareAction("CheckDataModelAssembly")]
-        public void CheckDataModelAssembly()
-        {
-            try
-            {
-                MessageBox.Show(
-                    ApiAssemblyChecker.CheckDataModel(),
-                    "DataModel Assembly Test",
+                    report,
+                    "EPLAN DataModel API Inspection",
                     MessageBoxButtons.OK,
                     MessageBoxIcon.Information
                 );
@@ -137,6 +133,37 @@ namespace EplanExcelAutomation
         }
 
 
+        // [DeclareAction("InspectPageProperties")]
+        // public void InspectPageProperties()
+        // {
+        //     try
+        //     {
+        //         MessageBox.Show("Starting inspection");
+
+        //         string result =
+        //             ApiAssemblyChecker.InspectPageProperties();
+
+        //         MessageBox.Show(
+        //             result,
+        //             "DataModel Inspection"
+        //         );
+        //     }
+        //     catch (Exception ex)
+        //     {
+        //         MessageBox.Show(ex.ToString());
+        //     }
+        // }
+
+
+
+        [DeclareAction("InspectCurrentProject")]
+        public void InspectCurrentProject()
+        {
+            MessageBox.Show(
+                ApiAssemblyChecker.InspectCurrentProject(),
+                "Current Project Inspection"
+            );
+        }
 
 
     }
