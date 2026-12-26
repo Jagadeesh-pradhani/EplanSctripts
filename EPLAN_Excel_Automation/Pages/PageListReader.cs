@@ -132,6 +132,7 @@ namespace EplanExcelAutomation
                     page.PageDescription = ReadField(sheet, r, headerMap, "Page_Description");
                     page.PageType = ReadField(sheet, r, headerMap, "Page_Type");
                     page.StructureIdentifier = ReadField(sheet, r, headerMap, "Structure_Identifier");
+                    page.Location = ReadField(sheet, r, headerMap, "Location");
                     page.PageNumber = ReadField(sheet, r, headerMap, "Page_Number");
                     page.TemplateID = ReadField(sheet, r, headerMap, "Template_ID");
                     page.ParentPageID = ReadField(sheet, r, headerMap, "Parent_Page_ID");

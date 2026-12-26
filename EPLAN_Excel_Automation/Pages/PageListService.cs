@@ -37,6 +37,15 @@ namespace EplanExcelAutomation
                 if (String.IsNullOrWhiteSpace(page.PageType))
                     errors.Add(row + "Page_Type is missing.");
 
+                if (String.IsNullOrWhiteSpace(page.StructureIdentifier))
+                    errors.Add(row + "Structure_Identifier is missing.");
+
+                if (String.IsNullOrWhiteSpace(page.Location))
+                    errors.Add(row + "Location is missing.");
+
+                if (String.IsNullOrWhiteSpace(page.PageNumber))
+                    errors.Add(row + "Page_Number is missing.");
+
                 string create = page.CreatePage == null
                     ? ""
                     : page.CreatePage.Trim();
@@ -73,7 +82,7 @@ namespace EplanExcelAutomation
                 report.AppendLine();
                 report.AppendLine("VALIDATION PASSED");
                 report.AppendLine(
-                    "No page creation has been performed yet.");
+                    "All required page identification fields are available.");
             }
             else
             {

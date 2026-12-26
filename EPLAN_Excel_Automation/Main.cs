@@ -237,5 +237,53 @@ namespace EplanExcelAutomation
         }
 
 
+        [DeclareAction("ProjCreatePagesFromExcel")]
+        public void ProjCreatePagesFromExcel()
+        {
+            try
+            {
+                string excelPath = ExcelFileSelector.SelectFile();
+
+                if (String.IsNullOrWhiteSpace(excelPath))
+                    return;
+
+                // Validate before creating anything
+                string validation =
+                    PageListService.Validate(excelPath);
+
+                if (!validation.Contains("VALIDATION PASSED"))
+                {
+                    MessageBox.Show(
+                        validation,
+                        "Page List Validation",
+                        MessageBoxButtons.OK,
+                        MessageBoxIcon.Warning);
+
+                    return;
+                }
+
+                // Create selected pages
+                string result =
+                    PageCreationService.CreatePages(excelPath);
+
+                MessageBox.Show(
+                    result,
+                    "EPLAN Bulk Page Creation",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Information);
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(
+                    ex.ToString(),
+                    "Page Creation Error",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Error);
+            }
+        }
+
+
+
+
     }
 }
