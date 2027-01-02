@@ -3,19 +3,32 @@ using System.Globalization;
 using System.IO;
 using System.Reflection;
 using System.Text;
+using Eplan.EplApi.ApplicationFramework;
 
 public sealed class EplanMacroSelectorAction
 {
+    private static MacroSelectorForm _activeForm;
+
     [DeclareAction("EplanMacroSelector_Show")]
     public void Execute()
     {
         try
         {
-            using (var form = new MacroSelectorForm())
-                form.ShowDialog();
+            if (_activeForm != null && !_activeForm.IsDisposed)
+            {
+                if (_activeForm.WindowState == FormWindowState.Minimized)
+                    _activeForm.WindowState = FormWindowState.Normal;
+                _activeForm.Activate();
+                return;
+            }
+            var form = new MacroSelectorForm();
+            _activeForm = form;
+            form.FormClosed += delegate { if (_activeForm == form) _activeForm = null; };
+            form.Show();
         }
         catch (Exception ex)
         {
+            _activeForm = null;
             MessageBox.Show(ex.GetBaseException().Message, "EPLAN Macro Selector",
                 MessageBoxButtons.OK, MessageBoxIcon.Error);
         }
@@ -27,16 +40,29 @@ internal sealed class MacroRecord
     public string Path { get; set; }
     public string Title { get; set; }
     public string Type { get; set; }
+    public string PropertyType { get; set; }
     public string Category { get; set; }
     public string PartNumber { get; set; }
     public string Manufacturer { get; set; }
     public string Family { get; set; }
     public string Keywords { get; set; }
     public string Description { get; set; }
+    public string LocationName { get; set; }
 
     public override string ToString()
     {
         return Title + "  [" + Type + "]";
+    }
+}
+
+internal sealed class MacroLibraryLocation
+{
+    public string Name;
+    public string Path;
+
+    public override string ToString()
+    {
+        return Name;
     }
 }
 
@@ -115,6 +141,23 @@ internal sealed class MacroIni
             : fallback;
     }
 
+    public List<MacroLibraryLocation> GetLocations(string fallbackPath)
+    {
+        Dictionary<string, string> values;
+        if (!_sections.TryGetValue("Locations", out values) || values.Count == 0)
+            return new List<MacroLibraryLocation> {
+                new MacroLibraryLocation { Name = "Default", Path = fallbackPath }
+            };
+
+        var locations = values.OrderBy(x => x.Key, StringComparer.OrdinalIgnoreCase)
+            .Select(x => new MacroLibraryLocation { Name = x.Key, Path = x.Value })
+            .Where(x => !String.IsNullOrWhiteSpace(x.Path))
+            .ToList();
+        return locations.Count == 0
+            ? new List<MacroLibraryLocation> { new MacroLibraryLocation { Name = "Default", Path = fallbackPath } }
+            : locations;
+    }
+
     public List<MacroModule> GetModules()
     {
         var modules = new List<MacroModule>();
@@ -147,6 +190,7 @@ internal sealed class MacroSelectorSettings
 {
     public string ConfigPath;
     public string MacroRoot;
+    public List<MacroLibraryLocation> Locations;
     public string MetadataSuffix;
     public string DefaultRepresentation;
     public string PageMacroNumeration;
@@ -160,13 +204,14 @@ internal sealed class MacroSelectorSettings
     {
         var envPath = Environment.GetEnvironmentVariable("EPLAN_MACRO_TOOLKIT_CFG");
         var configPath = String.IsNullOrWhiteSpace(envPath)
-            ? Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData),
-                "EplanMacroToolkit", "macro_selector.cfg")
-            : envPath;
+                    ? @"E:\eplan_files\eplan-mcp\dotnet\standalone\macro_selector\macro_selector.cfg"
+                : envPath;
         var ini = MacroIni.Read(configPath);
         var settings = new MacroSelectorSettings();
         settings.ConfigPath = configPath;
-        settings.MacroRoot = ini.Get("General", "MacroRoot", @"E:\eplan_files\macros");
+        var fallbackRoot = ini.Get("General", "MacroRoot", @"E:\eplan_files\macros");
+        settings.Locations = ini.GetLocations(fallbackRoot);
+        settings.MacroRoot = settings.Locations.Count == 0 ? fallbackRoot : settings.Locations[0].Path;
         settings.MetadataSuffix = ini.Get("General", "MetadataSuffix", ".meta.cfg");
         settings.DefaultRepresentation = ini.Get("General", "DefaultRepresentation", "MultiLine");
         settings.PageMacroNumeration = ini.Get("General", "PageMacroNumeration", "Number");
@@ -193,14 +238,20 @@ internal sealed class MacroCatalog
     public List<MacroRecord> Load()
     {
         var result = new List<MacroRecord>();
-        if (!Directory.Exists(_settings.MacroRoot))
-            return result;
-
-        foreach (var path in Directory.GetFiles(_settings.MacroRoot, "*.ema", SearchOption.AllDirectories)
-            .Concat(Directory.GetFiles(_settings.MacroRoot, "*.emp", SearchOption.AllDirectories)))
+        var seenPaths = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+        foreach (var location in _settings.Locations)
         {
-            var record = ReadRecord(path);
-            result.Add(record);
+            if (!Directory.Exists(location.Path))
+                continue;
+            foreach (var path in Directory.GetFiles(location.Path, "*.ema", SearchOption.AllDirectories)
+                .Concat(Directory.GetFiles(location.Path, "*.emp", SearchOption.AllDirectories)))
+            {
+                if (!seenPaths.Add(Path.GetFullPath(path)))
+                    continue;
+                var record = ReadRecord(path);
+                record.LocationName = location.Name;
+                result.Add(record);
+            }
         }
         return result.OrderBy(x => x.Title, StringComparer.CurrentCultureIgnoreCase).ToList();
     }
@@ -219,7 +270,10 @@ internal sealed class MacroCatalog
         var sidecar = path + _settings.MetadataSuffix;
         var ini = MacroIni.Read(sidecar);
         record.Title = ini.Get("Macro", "Title", record.Title);
-        record.Type = ini.Get("Macro", "Type", record.Type);
+        record.Type = ini.Get("Macro", "MacroType", ini.Get("Macro", "Type", record.Type));
+        record.PropertyType = ini.Get("Macro", "MacroType", "").Length == 0
+            ? ""
+            : ini.Get("Macro", "Type", "");
         record.Category = ini.Get("Macro", "Category", record.Category);
         record.PartNumber = ini.Get("Macro", "PartNumber", "");
         record.Manufacturer = ini.Get("Macro", "Manufacturer", "");
@@ -246,10 +300,20 @@ internal sealed class MacroCatalog
         return records.Where(record =>
             IsInCategory(record, categoryFilter)
             && (text.Length == 0 || Contains(record.Title, text) || Contains(record.Type, text)
-                || Contains(record.Category, text) || Contains(record.PartNumber, text)
+                || Contains(record.PropertyType, text) || Contains(record.Category, text) || Contains(record.PartNumber, text)
                 || Contains(record.Manufacturer, text) || Contains(record.Family, text)
                 || Contains(record.Keywords, text) || Contains(record.Description, text)))
             .OrderBy(x => x.Title, StringComparer.CurrentCultureIgnoreCase)
+            .ToList();
+    }
+
+    public static List<MacroRecord> FilterByLocation(IEnumerable<MacroRecord> records, string query, string category,
+        string locationName)
+    {
+        return Filter(records, query, category).Where(record =>
+            String.IsNullOrWhiteSpace(locationName)
+            || String.Equals(locationName, "All locations", StringComparison.OrdinalIgnoreCase)
+            || String.Equals(record.LocationName, locationName, StringComparison.OrdinalIgnoreCase))
             .ToList();
     }
 
@@ -310,9 +374,10 @@ internal sealed class MacroSelectorForm : Form
     private readonly TreeView _categories = new TreeView();
     private readonly TextBox _search = new TextBox();
     private readonly DataGridView _results = new DataGridView();
+    private readonly ComboBox _location = new ComboBox();
     private readonly ComboBox _page = new ComboBox();
     private readonly ComboBox _representation = new ComboBox();
-    private readonly NumericUpDown _variant = new NumericUpDown();
+    private readonly ComboBox _variant = new ComboBox();
     private readonly NumericUpDown _x = new NumericUpDown();
     private readonly NumericUpDown _y = new NumericUpDown();
     private readonly ComboBox _module = new ComboBox();
@@ -332,6 +397,7 @@ internal sealed class MacroSelectorForm : Form
         MinimumSize = new System.Drawing.Size(900, 600);
         StartPosition = FormStartPosition.CenterScreen;
         BuildControls();
+        PopulateLocations();
         PopulatePages();
         PopulateModules();
         RefreshResults();
@@ -353,9 +419,10 @@ internal sealed class MacroSelectorForm : Form
         var browser = new TableLayoutPanel();
         browser.Dock = DockStyle.Fill;
         browser.ColumnCount = 2;
-        browser.RowCount = 2;
+        browser.RowCount = 3;
         browser.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 220));
         browser.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100));
+        browser.RowStyles.Add(new RowStyle(SizeType.Absolute, 32));
         browser.RowStyles.Add(new RowStyle(SizeType.Absolute, 32));
         browser.RowStyles.Add(new RowStyle(SizeType.Percent, 100));
         root.Controls.Add(browser, 0, 0);
@@ -365,11 +432,17 @@ internal sealed class MacroSelectorForm : Form
         browser.Controls.Add(new System.Windows.Forms.Label { Text = "Search", Dock = DockStyle.Fill, TextAlign = System.Drawing.ContentAlignment.MiddleLeft }, 0, 0);
         browser.Controls.Add(_search, 1, 0);
 
+        browser.Controls.Add(new System.Windows.Forms.Label { Text = "Macro location", Dock = DockStyle.Fill, TextAlign = System.Drawing.ContentAlignment.MiddleLeft }, 0, 1);
+        _location.Dock = DockStyle.Fill;
+        _location.DropDownStyle = ComboBoxStyle.DropDownList;
+        _location.SelectedIndexChanged += delegate { RefreshResults(); };
+        browser.Controls.Add(_location, 1, 1);
+
         _categories.Dock = DockStyle.Fill;
         _categories.HideSelection = false;
         _categories.AfterSelect += delegate { RefreshResults(); };
         BuildCategories();
-        browser.Controls.Add(_categories, 0, 1);
+        browser.Controls.Add(_categories, 0, 2);
 
         _results.Dock = DockStyle.Fill;
         _results.ReadOnly = true;
@@ -379,13 +452,13 @@ internal sealed class MacroSelectorForm : Form
         _results.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
         _results.AutoGenerateColumns = false;
         _results.Columns.Add(new DataGridViewTextBoxColumn { HeaderText = "Macro", DataPropertyName = "Title", Width = 230 });
-        _results.Columns.Add(new DataGridViewTextBoxColumn { HeaderText = "Type", DataPropertyName = "Type", Width = 125 });
-        _results.Columns.Add(new DataGridViewTextBoxColumn { HeaderText = "Part number", DataPropertyName = "PartNumber", Width = 130 });
+        _results.Columns.Add(new DataGridViewTextBoxColumn { HeaderText = "Macro category", DataPropertyName = "Type", Width = 125 });
+        _results.Columns.Add(new DataGridViewTextBoxColumn { HeaderText = "Type", DataPropertyName = "PropertyType", Width = 130 });
         _results.Columns.Add(new DataGridViewTextBoxColumn { HeaderText = "Manufacturer", DataPropertyName = "Manufacturer", Width = 130 });
         _results.Columns.Add(new DataGridViewTextBoxColumn { HeaderText = "File", DataPropertyName = "Path", AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill });
-        _results.SelectionChanged += delegate { ShowDetails(); };
+        _results.SelectionChanged += delegate { ShowDetails(); RefreshVariantOptions(); };
         _results.CellDoubleClick += delegate { ImportSingle(); };
-        browser.Controls.Add(_results, 1, 1);
+        browser.Controls.Add(_results, 1, 2);
 
         var insertOptions = new TableLayoutPanel();
         insertOptions.Dock = DockStyle.Fill;
@@ -402,14 +475,12 @@ internal sealed class MacroSelectorForm : Form
         insertOptions.RowStyles.Add(new RowStyle(SizeType.Percent, 100));
         root.Controls.Add(insertOptions, 0, 1);
 
-        insertOptions.Controls.Add(new System.Windows.Forms.Label { Text = "Destination page", Dock = DockStyle.Fill, TextAlign = System.Drawing.ContentAlignment.MiddleLeft }, 0, 0);
+        insertOptions.Controls.Add(new System.Windows.Forms.Label { Text = "Page / module target", Dock = DockStyle.Fill, TextAlign = System.Drawing.ContentAlignment.MiddleLeft }, 0, 0);
         _page.Dock = DockStyle.Fill;
         _page.DropDownStyle = ComboBoxStyle.DropDownList;
         insertOptions.Controls.Add(_page, 1, 0);
         insertOptions.Controls.Add(new System.Windows.Forms.Label { Text = "Variant", Dock = DockStyle.Fill, TextAlign = System.Drawing.ContentAlignment.MiddleLeft }, 2, 0);
-        _variant.Minimum = 0;
-        _variant.Maximum = 999;
-        _variant.Value = Math.Max(0, Math.Min(999, _settings.DefaultWindowVariant));
+        _variant.DropDownStyle = ComboBoxStyle.DropDownList;
         _variant.Dock = DockStyle.Fill;
         insertOptions.Controls.Add(_variant, 3, 0);
         insertOptions.Controls.Add(new System.Windows.Forms.Label { Text = "Representation", Dock = DockStyle.Fill, TextAlign = System.Drawing.ContentAlignment.MiddleLeft }, 4, 0);
@@ -417,6 +488,7 @@ internal sealed class MacroSelectorForm : Form
         _representation.Items.AddRange(new object[] { "MultiLine", "SingleLine", "Overview", "Graphics", "ArticlePlacement", "Functional" });
         var repIndex = _representation.Items.IndexOf(_settings.DefaultRepresentation);
         _representation.SelectedIndex = repIndex >= 0 ? repIndex : 0;
+        _representation.SelectedIndexChanged += delegate { RefreshVariantOptions(); };
         insertOptions.Controls.Add(_representation, 5, 0);
 
         insertOptions.Controls.Add(new System.Windows.Forms.Label { Text = "Insertion point (mm)", Dock = DockStyle.Fill, TextAlign = System.Drawing.ContentAlignment.MiddleLeft }, 0, 1);
@@ -458,16 +530,22 @@ internal sealed class MacroSelectorForm : Form
         bottom.Dock = DockStyle.Fill;
         bottom.ColumnCount = 2;
         bottom.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100));
-        bottom.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 145));
+        bottom.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 290));
         root.Controls.Add(bottom, 0, 2);
         _detail.Dock = DockStyle.Fill;
         _detail.AutoEllipsis = true;
         _detail.Padding = new Padding(4);
         bottom.Controls.Add(_detail, 0, 0);
+        var actions = new FlowLayoutPanel { Dock = DockStyle.Fill, FlowDirection = FlowDirection.RightToLeft, WrapContents = false };
+        var preview = new Button { Text = "Preview selected", Width = 135, Dock = DockStyle.Fill };
+        preview.Click += delegate { PreviewSelected(); };
+        actions.Controls.Add(preview);
         _import.Text = "Import selected";
+        _import.Width = 135;
         _import.Dock = DockStyle.Fill;
         _import.Click += delegate { ImportSingle(); };
-        bottom.Controls.Add(_import, 1, 0);
+        actions.Controls.Add(_import);
+        bottom.Controls.Add(actions, 1, 0);
 
         var footer = new TableLayoutPanel();
         footer.Dock = DockStyle.Fill;
@@ -525,6 +603,15 @@ internal sealed class MacroSelectorForm : Form
             _page.SelectedIndex = 0;
     }
 
+    private void PopulateLocations()
+    {
+        _location.Items.Clear();
+        _location.Items.Add("All locations");
+        foreach (var location in _settings.Locations)
+            _location.Items.Add(location);
+        _location.SelectedIndex = 0;
+    }
+
     private void PopulateModules()
     {
         _module.Items.Clear();
@@ -539,12 +626,14 @@ internal sealed class MacroSelectorForm : Form
         if (_results.IsDisposed)
             return;
         var category = SelectedCategory();
-        var filtered = MacroCatalog.Filter(_records, _search.Text, category);
+        var selectedLocation = _location.SelectedItem as MacroLibraryLocation;
+        var filtered = MacroCatalog.FilterByLocation(_records, _search.Text, category,
+            selectedLocation == null ? "All locations" : selectedLocation.Name);
         _results.DataSource = filtered;
         ShowDetails();
-        _status.Text = Directory.Exists(_settings.MacroRoot)
-            ? filtered.Count + " result(s) in " + _settings.MacroRoot
-            : "Macro library folder does not exist: " + _settings.MacroRoot;
+        var locationText = selectedLocation == null ? _settings.Locations.Count + " locations" :
+            selectedLocation.Name + " (" + selectedLocation.Path + ")";
+        _status.Text = filtered.Count + " result(s) in " + locationText;
     }
 
     private MacroRecord SelectedRecord()
@@ -561,7 +650,53 @@ internal sealed class MacroSelectorForm : Form
             return;
         }
         _detail.Text = record.Description + Environment.NewLine + "Keywords: " + record.Keywords
+            + Environment.NewLine + "Type: " + record.PropertyType + "   Location: " + record.LocationName
+            + Environment.NewLine + ".ema insertion uses the active EPLAN editor page; page target is for .emp macros and assemblies."
             + Environment.NewLine + record.Path;
+    }
+
+    private void RefreshVariantOptions()
+    {
+        _variant.Items.Clear();
+        var record = SelectedRecord();
+        if (record == null)
+        {
+            _variant.Enabled = false;
+            return;
+        }
+        if (String.Equals(Path.GetExtension(record.Path), ".emp", StringComparison.OrdinalIgnoreCase))
+        {
+            _variant.Items.Add("Not available for page macros");
+            _variant.SelectedIndex = 0;
+            _variant.Enabled = false;
+            _detail.Text += Environment.NewLine
+                + "This PageMacro insert API has no variant selector; placeholders are not used to swap nested macro variants.";
+            return;
+        }
+        try
+        {
+            var variants = EplanMacroApi.GetWindowMacroVariants(record.Path, _representation.Text);
+            foreach (var variant in variants)
+                _variant.Items.Add(variant);
+            if (_variant.Items.Count == 0)
+            {
+                _variant.Items.Add("No variant for this representation");
+                _variant.SelectedIndex = 0;
+                _variant.Enabled = false;
+                _detail.Text += Environment.NewLine + "No variant is available for this representation.";
+                return;
+            }
+            var defaultIndex = _variant.Items.IndexOf(_settings.DefaultWindowVariant);
+            _variant.SelectedIndex = defaultIndex >= 0 ? defaultIndex : 0;
+            _variant.Enabled = true;
+        }
+        catch (Exception ex)
+        {
+            _variant.Items.Add("Variant lookup failed");
+            _variant.SelectedIndex = 0;
+            _variant.Enabled = false;
+            _detail.Text += Environment.NewLine + "Could not read macro variants: " + ex.GetBaseException().Message;
+        }
     }
 
     private void ReloadLibrary()
@@ -570,6 +705,7 @@ internal sealed class MacroSelectorForm : Form
         {
             _settings = MacroSelectorSettings.Load();
             _records = new MacroCatalog(_settings).Load();
+            PopulateLocations();
             PopulatePages();
             PopulateModules();
             RefreshResults();
@@ -632,6 +768,25 @@ internal sealed class MacroSelectorForm : Form
             MessageBox.Show(this, "Select a macro first.", "Macro Selector", MessageBoxButtons.OK, MessageBoxIcon.Information);
             return;
         }
+        if (String.Equals(Path.GetExtension(record.Path), ".ema", StringComparison.OrdinalIgnoreCase))
+        {
+            if (!_variant.Enabled || !(_variant.SelectedItem is int))
+            {
+                MessageBox.Show(this, "A valid variant for the selected representation could not be loaded.",
+                    "Macro variant unavailable", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+            try
+            {
+                _status.Text = EplanMacroApi.StartInteractiveWindowMacro(record.Path, (int)_variant.SelectedItem);
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(this, ex.GetBaseException().Message, "Macro interaction could not start",
+                    MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+            return;
+        }
         var pageChoice = _page.SelectedItem as MacroPageChoice;
         if (pageChoice == null)
         {
@@ -642,12 +797,32 @@ internal sealed class MacroSelectorForm : Form
         try
         {
             var result = EplanMacroApi.Insert(record, pageChoice.Page, _settings, _representation.Text,
-                Decimal.ToInt32(_variant.Value), (double)_x.Value, (double)_y.Value);
+                _settings.DefaultWindowVariant, (double)_x.Value, (double)_y.Value);
             _status.Text = result;
         }
         catch (Exception ex)
         {
             MessageBox.Show(this, ex.GetBaseException().Message, "Macro import failed", MessageBoxButtons.OK, MessageBoxIcon.Error);
+        }
+    }
+
+    private void PreviewSelected()
+    {
+        var record = SelectedRecord();
+        if (record == null)
+        {
+            MessageBox.Show(this, "Select a macro first.", "Macro Selector",
+                MessageBoxButtons.OK, MessageBoxIcon.Information);
+            return;
+        }
+        try
+        {
+            _status.Text = EplanMacroApi.ShowMacroPreview(record.Path);
+        }
+        catch (Exception ex)
+        {
+            MessageBox.Show(this, ex.GetBaseException().Message, "Macro preview failed",
+                MessageBoxButtons.OK, MessageBoxIcon.Error);
         }
     }
 
@@ -680,7 +855,7 @@ internal sealed class MacroSelectorForm : Form
                 var slot = choice.Key;
                 var record = choice.Value;
                 EplanMacroApi.Insert(record, pageChoice.Page, _settings, _representation.Text,
-                    Decimal.ToInt32(_variant.Value), (double)_x.Value + slot.X, (double)_y.Value + slot.Y);
+                    _settings.DefaultWindowVariant, (double)_x.Value + slot.X, (double)_y.Value + slot.Y);
                 inserted++;
             }
             _status.Text = "Imported " + inserted + " component(s) for " + module.Name + ".";
@@ -751,6 +926,63 @@ internal static class EplanMacroApi
         {
             lockingStepType.GetMethod("Dispose").Invoke(lockingStep, null);
         }
+    }
+
+    public static int[] GetWindowMacroVariants(string path, string representationName)
+    {
+        var lockingStepType = FindType("Eplan.EplApi.DataModel.LockingStep");
+        var lockingStep = Activator.CreateInstance(lockingStepType);
+        object macro = null;
+        try
+        {
+            var macroType = FindType("Eplan.EplApi.DataModel.MasterData.WindowMacro");
+            macro = Activator.CreateInstance(macroType);
+            macroType.GetMethod("Open", new[] { typeof(string) }).Invoke(macro, new object[] { path });
+            var representationType = FindType("Eplan.EplApi.DataModel.MasterData.WindowMacro+Enums+RepresentationType");
+            var representation = Enum.Parse(representationType, representationName, true);
+            var variants = macroType.GetMethod("GetVariants", new[] { representationType })
+                .Invoke(macro, new[] { representation }) as int[];
+            return variants ?? new int[0];
+        }
+        finally
+        {
+            try
+            {
+                var disposable = macro as IDisposable;
+                if (disposable != null)
+                    disposable.Dispose();
+            }
+            finally
+            {
+                lockingStepType.GetMethod("Dispose").Invoke(lockingStep, null);
+            }
+        }
+    }
+
+    public static string StartInteractiveWindowMacro(string path, int variant)
+    {
+        using (var context = new ActionCallingContext())
+        {
+            context.AddParameter("Name", "XMIaInsertMacro");
+            context.AddParameter("filename", path);
+            context.AddParameter("variant", variant.ToString(CultureInfo.InvariantCulture));
+            if (!new CommandLineInterpreter().Execute("XGedStartInteractionAction", context))
+                throw new InvalidOperationException("EPLAN did not start the macro insertion interaction.");
+        }
+        return "Insertion armed for " + Path.GetFileName(path)
+            + ". Place it on the active EPLAN editor page; use EPLAN's Tab key to cycle variants if available.";
+    }
+
+    public static string ShowMacroPreview(string path)
+    {
+        using (var context = new ActionCallingContext())
+        {
+            context.AddParameter("MACRONAME", path);
+            context.AddParameter("SHOW", "1");
+            if (!new CommandLineInterpreter().Execute("XSDPreviewAction", context))
+                throw new InvalidOperationException("EPLAN did not open the macro preview.");
+        }
+        return "Opened EPLAN's native preview for " + Path.GetFileName(path) + ".";
     }
 
     public static string PageName(object page)

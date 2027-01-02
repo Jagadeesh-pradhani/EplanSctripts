@@ -27,6 +27,7 @@ internal sealed class CreatorSettings
     public string ConfigPath;
     public string MacroRoot;
     public string MetadataSuffix;
+    public List<CreatorMacroLocation> Locations;
 
     public static CreatorSettings Load()
     {
@@ -36,16 +37,30 @@ internal sealed class CreatorSettings
                 "EplanMacroToolkit", "macro_selector.cfg")
             : envPath;
         var values = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
+        var locationValues = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
+        var section = "General";
         if (File.Exists(configPath))
         {
             foreach (var raw in File.ReadAllLines(configPath, Encoding.UTF8))
             {
                 var line = raw.Trim();
-                if (line.Length == 0 || line.StartsWith(";") || line.StartsWith("#") || line.StartsWith("["))
+                if (line.Length == 0 || line.StartsWith(";") || line.StartsWith("#"))
                     continue;
+                if (line.StartsWith("[") && line.EndsWith("]"))
+                {
+                    section = line.Substring(1, line.Length - 2).Trim();
+                    continue;
+                }
                 var equals = line.IndexOf('=');
                 if (equals > 0)
-                    values[line.Substring(0, equals).Trim()] = line.Substring(equals + 1).Trim();
+                {
+                    var key = line.Substring(0, equals).Trim();
+                    var entryValue = line.Substring(equals + 1).Trim();
+                    if (String.Equals(section, "Locations", StringComparison.OrdinalIgnoreCase))
+                        locationValues[key] = entryValue;
+                    else if (String.Equals(section, "General", StringComparison.OrdinalIgnoreCase))
+                        values[key] = entryValue;
+                }
             }
         }
         string value;
@@ -53,7 +68,24 @@ internal sealed class CreatorSettings
         settings.ConfigPath = configPath;
         settings.MacroRoot = values.TryGetValue("MacroRoot", out value) ? value : @"E:\eplan_files\macros";
         settings.MetadataSuffix = values.TryGetValue("MetadataSuffix", out value) ? value : ".meta.cfg";
+        settings.Locations = locationValues.OrderBy(x => x.Key, StringComparer.OrdinalIgnoreCase)
+            .Select(x => new CreatorMacroLocation { Name = x.Key, Path = x.Value })
+            .Where(x => !String.IsNullOrWhiteSpace(x.Path))
+            .ToList();
+        if (settings.Locations.Count == 0)
+            settings.Locations.Add(new CreatorMacroLocation { Name = "Default", Path = settings.MacroRoot });
         return settings;
+    }
+}
+
+internal sealed class CreatorMacroLocation
+{
+    public string Name;
+    public string Path;
+
+    public override string ToString()
+    {
+        return Name;
     }
 }
 
@@ -61,10 +93,11 @@ internal sealed class MacroCreatorForm : Form
 {
     private readonly CreatorSettings _settings = CreatorSettings.Load();
     private readonly ComboBox _type = new ComboBox();
+    private readonly TextBox _propertyType = new TextBox();
+    private readonly ComboBox _saveLocation = new ComboBox();
     private readonly TextBox _title = new TextBox();
     private readonly TextBox _fileName = new TextBox();
     private readonly TextBox _category = new TextBox();
-    private readonly TextBox _partNumber = new TextBox();
     private readonly TextBox _manufacturer = new TextBox();
     private readonly TextBox _family = new TextBox();
     private readonly TextBox _keywords = new TextBox();
@@ -77,9 +110,9 @@ internal sealed class MacroCreatorForm : Form
     public MacroCreatorForm()
     {
         Text = "EPLAN Macro Creator";
-        Width = 700;
-        Height = 620;
-        MinimumSize = new System.Drawing.Size(620, 550);
+        Width = 720;
+        Height = 680;
+        MinimumSize = new System.Drawing.Size(640, 600);
         StartPosition = FormStartPosition.CenterScreen;
         BuildControls();
         LoadSelection();
@@ -108,7 +141,7 @@ internal sealed class MacroCreatorForm : Form
         fields.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 105));
         root.Controls.Add(fields, 0, 0);
 
-        fields.Controls.Add(new System.Windows.Forms.Label { Text = "Macro type", AutoSize = true, Anchor = AnchorStyles.Left }, 0, 0);
+        fields.Controls.Add(new System.Windows.Forms.Label { Text = "Macro category", AutoSize = true, Anchor = AnchorStyles.Left }, 0, 0);
         _type.Dock = DockStyle.Fill;
         _type.DropDownStyle = ComboBoxStyle.DropDown;
         _type.Items.AddRange(new object[] { "BasicDevice", "PowerInput", "MCB", "MPCB", "Contactor", "TerminalBlock", "Motor", "Socket", "OtherCircuitBreaker", "PageMacro" });
@@ -117,20 +150,31 @@ internal sealed class MacroCreatorForm : Form
         fields.Controls.Add(_type, 1, 0);
         fields.SetColumnSpan(_type, 2);
 
-        AddField(fields, 1, "Display title", _title);
-        AddField(fields, 2, "File name", _fileName);
-        AddField(fields, 3, "Category", _category);
-        AddField(fields, 4, "Part number", _partNumber);
-        AddField(fields, 5, "Manufacturer", _manufacturer);
-        AddField(fields, 6, "Family", _family);
-        AddField(fields, 7, "Search keywords", _keywords);
+        AddField(fields, 1, "Type", _propertyType);
+        fields.Controls.Add(new System.Windows.Forms.Label { Text = "Save location", AutoSize = true, Anchor = AnchorStyles.Left }, 0, 2);
+        _saveLocation.Dock = DockStyle.Fill;
+        _saveLocation.DropDownStyle = ComboBoxStyle.DropDownList;
+        foreach (var location in _settings.Locations)
+            _saveLocation.Items.Add(location);
+        if (_saveLocation.Items.Count > 0)
+            _saveLocation.SelectedIndex = 0;
+        _saveLocation.SelectedIndexChanged += delegate { UpdateLibraryPath(); };
+        fields.Controls.Add(_saveLocation, 1, 2);
+        fields.SetColumnSpan(_saveLocation, 2);
 
-        fields.Controls.Add(new System.Windows.Forms.Label { Text = "Description", AutoSize = true, Anchor = AnchorStyles.Left }, 0, 8);
+        AddField(fields, 3, "Display title", _title);
+        AddField(fields, 4, "File name", _fileName);
+        AddField(fields, 5, "Category", _category);
+        AddField(fields, 6, "Manufacturer", _manufacturer);
+        AddField(fields, 7, "Family", _family);
+        AddField(fields, 8, "Search keywords", _keywords);
+
+        fields.Controls.Add(new System.Windows.Forms.Label { Text = "Description", AutoSize = true, Anchor = AnchorStyles.Left }, 0, 9);
         _description.Dock = DockStyle.Fill;
         _description.Multiline = true;
         _description.Height = 75;
         _description.ScrollBars = ScrollBars.Vertical;
-        fields.Controls.Add(_description, 1, 8);
+        fields.Controls.Add(_description, 1, 9);
         fields.SetColumnSpan(_description, 2);
 
         var notes = new TableLayoutPanel();
@@ -146,7 +190,7 @@ internal sealed class MacroCreatorForm : Form
         _selectionInfo.MaximumSize = new System.Drawing.Size(640, 0);
         _selectionInfo.Padding = new Padding(0, 10, 0, 6);
         notes.Controls.Add(_selectionInfo, 0, 0);
-        var path = new System.Windows.Forms.Label { Text = "Library: " + _settings.MacroRoot, AutoSize = true };
+        var path = new System.Windows.Forms.Label { Text = "Library: " + SelectedLocationPath(), AutoSize = true, Name = "LibraryPath" };
         path.MaximumSize = new System.Drawing.Size(640, 0);
         path.ForeColor = System.Drawing.Color.DimGray;
         notes.Controls.Add(path, 0, 1);
@@ -173,6 +217,19 @@ internal sealed class MacroCreatorForm : Form
         var create = new Button { Text = "Create macro", Dock = DockStyle.Fill };
         create.Click += delegate { CreateMacro(); };
         footer.Controls.Add(create, 2, 0);
+    }
+
+    private string SelectedLocationPath()
+    {
+        var location = _saveLocation.SelectedItem as CreatorMacroLocation;
+        return location == null ? _settings.MacroRoot : location.Path;
+    }
+
+    private void UpdateLibraryPath()
+    {
+        var pathLabel = Controls.Find("LibraryPath", true).FirstOrDefault() as System.Windows.Forms.Label;
+        if (pathLabel != null)
+            pathLabel.Text = "Library: " + SelectedLocationPath();
     }
 
     private void AddField(TableLayoutPanel panel, int row, string labelText, Control editor)
@@ -229,7 +286,8 @@ internal sealed class MacroCreatorForm : Form
         }
         var isPageMacro = String.Equals(type, "PageMacro", StringComparison.OrdinalIgnoreCase);
         var extension = isPageMacro ? ".emp" : ".ema";
-        var output = Path.Combine(_settings.MacroRoot, fileBase + extension);
+        var outputRoot = SelectedLocationPath();
+        var output = Path.Combine(outputRoot, fileBase + extension);
         if (File.Exists(output))
         {
             MessageBox.Show(this, "The file already exists. Choose a different name; overwriting is disabled:\r\n" + output,
@@ -249,7 +307,7 @@ internal sealed class MacroCreatorForm : Form
 
         try
         {
-            Directory.CreateDirectory(_settings.MacroRoot);
+            Directory.CreateDirectory(outputRoot);
             var description = _description.Text.Trim();
             if (isPageMacro)
                 MacroCreatorApi.CreatePageMacro(output, pages, description);
@@ -284,9 +342,9 @@ internal sealed class MacroCreatorForm : Form
     {
         var fields = new Dictionary<string, string>();
         fields["Title"] = title;
-        fields["Type"] = type;
+        fields["MacroType"] = type;
+        fields["Type"] = _propertyType.Text.Trim();
         fields["Category"] = String.IsNullOrWhiteSpace(_category.Text) ? DefaultCategory(type) : _category.Text.Trim();
-        fields["PartNumber"] = _partNumber.Text.Trim();
         fields["Manufacturer"] = _manufacturer.Text.Trim();
         fields["Family"] = _family.Text.Trim();
         fields["Keywords"] = _keywords.Text.Trim();
